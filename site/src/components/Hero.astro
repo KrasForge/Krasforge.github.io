@@ -1,24 +1,29 @@
 ---
-// Home page from the design: statement hero and the latest article. The
-// article list itself is written in content/index.md and follows below.
-// Rendered only on pages whose frontmatter has a `hero` (the series overview).
+// Statement hero and the latest article, for pages whose frontmatter has a
+// `hero`: the personal home page (latest article from any blog) and each blog's
+// overview (latest article of that blog). The lists below the hero are written
+// by hand in content/home.md and content/index.md.
 import { getCollection } from 'astro:content';
-import { isoDate, readingMinutes } from '../lib/meta';
+import { isArticleId, isoDate, readingMinutes } from '../lib/meta';
 
-const { data } = Astro.locals.starlightRoute.entry;
+const { entry, id } = Astro.locals.starlightRoute;
+const { data } = entry;
+const isPersonalHome = id === '';
 const { title = data.title, tagline, actions = [] } = data.hero || {};
 const [primary, ...secondary] = actions;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const docs = await getCollection('docs', (entry) => entry.id.startsWith('articles/'));
+const articlePrefix = isPersonalHome ? '' : `${id}/articles/`;
+const docs = await getCollection('docs', (doc) => isArticleId(doc.id) && doc.id.startsWith(articlePrefix));
 
-const rows = docs.map((entry) => ({
-  part: entry.id.slice('articles/'.length, 'articles/'.length + 2),
-  href: `${base}/${entry.id}/`,
-  title: entry.data.title,
-  dek: entry.data.description,
-  published: isoDate(entry.data.published),
-  minutes: readingMinutes(entry.body)
+const rows = docs.map((doc) => ({
+  blog: doc.id.split('/')[0],
+  part: doc.id.match(/\/articles\/(\d{2})-/)![1],
+  href: `${base}/${doc.id}/`,
+  title: doc.data.title,
+  dek: doc.data.description,
+  published: isoDate(doc.data.published),
+  minutes: readingMinutes(doc.body)
 }));
 
 // Most recently published part; the latest part number breaks ties.
@@ -26,7 +31,7 @@ const latest = [...rows].sort((a, b) => (b.published ?? '').localeCompare(a.publ
 ---
 
 <section class="q-hero">
-  <p class="q-kicker">UNK_DeadDrop technical series</p>
+  <p class="q-kicker">{isPersonalHome ? 'KrasForge · Independent security research' : data.title}</p>
   <h1 id="_top" data-page-title set:html={title} />
   {tagline && <p class="q-hero-dek" set:html={tagline} />}
   {
@@ -50,7 +55,7 @@ const latest = [...rows].sort((a, b) => (b.published ?? '').localeCompare(a.publ
     <a class="q-latest" href={latest.href}>
       <div class="q-latest-head">
         <p class="q-mono">
-          Latest · Part {latest.part} · {latest.published} · {latest.minutes} min
+          Latest{isPersonalHome && ` · ${latest.blog}`} · Part {latest.part} · {latest.published} · {latest.minutes} min
         </p>
         <h2>{latest.title}</h2>
       </div>

@@ -1,34 +1,33 @@
 ---
-// Header: series wordmark, section navigation, search, theme and GitHub.
+// Header: name wordmark, section navigation, search, theme and GitHub.
 // On small screens Starlight's menu button (in PageFrame) opens the sidebar;
 // pages without a sidebar (the home page) get a small menu of the same links.
 import Search from 'virtual:starlight/components/Search';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import { Icon } from '@astrojs/starlight/components';
 
-const githubUrl = 'https://github.com/KrasForge/UNK_DeadDrop';
-/** `match` lists docs entry ids; an id ending in "/" matches as a prefix. */
+const githubUrl = 'https://github.com/KrasForge';
+/** `match(id)` marks the current section; every page outside the personal pages belongs to a blog. */
 const headerNav = [
-  { label: 'Research', href: '/', match: ['index', 'articles/'] },
-  { label: 'Indicators', href: '/indicators/', match: ['indicators'] },
-  { label: 'Artifacts', href: '/artifacts/', match: ['artifacts'] },
-  { label: 'Materials', href: '/research-materials/', match: ['research-materials'] },
-  { label: 'About', href: '/about/', match: ['about'] }
+  { label: 'Writing', href: '/#writing', match: (id: string) => !['', 'about', '404'].includes(id) },
+  { label: 'Papers', href: '/#papers', match: () => false },
+  { label: 'Tools', href: '/#tools-and-code', match: () => false },
+  { label: 'About', href: '/about/', match: (id: string) => id === 'about' }
 ];
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { id, hasSidebar } = Astro.locals.starlightRoute;
-const entryId = id === '' ? 'index' : id.replace(/\/$/, '');
+const entryId = id.replace(/\/$/, '');
 const nav = headerNav.map((item) => ({
   ...item,
   href: `${base}${item.href}`,
-  current: item.match.some((prefix) => (prefix.endsWith('/') ? entryId.startsWith(prefix) : entryId === prefix))
+  current: item.match(entryId)
 }));
 ---
 
 <div class="q-header">
   <a class="q-brand" href={`${base}/`}>
-    <span class="q-wordmark" translate="no">UNK_DeadDrop</span>
+    <span class="q-wordmark" translate="no">Ilja Krasnjanski</span>
   </a>
 
   <nav class="q-nav print:hidden" aria-label="Site">
@@ -40,7 +39,7 @@ const nav = headerNav.map((item) => ({
   <div class="q-tools print:hidden">
     <Search />
     <div class="q-theme"><ThemeSelect /></div>
-    <a class="q-icon-button q-github" href={githubUrl} aria-label="GitHub repository">
+    <a class="q-icon-button q-github" href={githubUrl} aria-label="GitHub profile">
       <Icon name="github" size="18px" />
     </a>
     {!hasSidebar && (

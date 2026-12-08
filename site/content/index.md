@@ -7,13 +7,13 @@ hero:
   tagline: Twenty-four articles following developer-targeted recruitment malware through its lures, collection tooling, infrastructure and personas, with detections built from the retained artifacts.
   actions:
     - text: Start with Part 1
-      link: __BASE_PATH__/articles/01-clickfix-clipboard-manipulation/
+      link: __SERIES_PATH__/articles/01-clickfix-clipboard-manipulation/
       icon: right-arrow
     - text: Read the technical paper
-      link: __BASE_PATH__/downloads/UNK_DeadDrop-Preprint.pdf
+      link: __SERIES_PATH__/downloads/UNK_DeadDrop-Preprint.pdf
       variant: minimal
     - text: Read the scanner paper
-      link: __BASE_PATH__/downloads/UNK-Scanner-Paper.pdf
+      link: __SERIES_PATH__/downloads/UNK-Scanner-Paper.pdf
       variant: minimal
     - text: Open Source Detection Rules
       link: https://github.com/KrasForge/unk-scanner
@@ -28,36 +28,36 @@ Parts 1 to 14 began with evidence ending on 24 July 2026 and have been brought u
 
 ### UNK_DeadDrop: delivery, collection and infrastructure
 
-1. [Anatomy of a Developer Lure: ClickFix Clipboard Manipulation](__BASE_PATH__/articles/01-clickfix-clipboard-manipulation/)
-2. [How a Malicious VSIX Uses the Signed Editor Runtime](__BASE_PATH__/articles/02-vsix-editor-execution/)
-3. [Parsing Without Executing: JavaScript Deobfuscation with Acorn](__BASE_PATH__/articles/03-acorn-deobfuscation/)
-4. [Inside the Collector: Browser Credentials and Wallet Files](__BASE_PATH__/articles/04-credential-wallet-collection/)
-5. [Beyond Screenshot Strings: Reconstructing Screen Capture](__BASE_PATH__/articles/05-screen-capture-analysis/)
-6. [Following the GitLab Dead Drop: Configuration Changes and C2 History](__BASE_PATH__/articles/06-gitlab-dead-drop-infrastructure/)
-7. [From Commit Metadata to a Developer Target List](__BASE_PATH__/articles/07-developer-target-harvesting/)
-8. [Inside rms-platform: Delivery Monitoring and Wallet Administration](__BASE_PATH__/articles/08-administration-platform/)
-9. [Tracing the ECHOES Archive: Payload Lineage and Image Provenance](__BASE_PATH__/articles/09-echoes-lineage-image-provenance/)
-10. [From Three Phishing Emails to a Connected Investigation](__BASE_PATH__/articles/10-investigation-connections/)
-11. [Building and Testing Detections for UNK_DeadDrop](__BASE_PATH__/articles/11-detection-engineering/)
-12. [Where Overlord Ends and the Collection Toolchain Begins](__BASE_PATH__/articles/12-framework-and-collection-boundary/)
-13. [What 2.8 Million Files Revealed About unk-scanner](__BASE_PATH__/articles/13-scanner-registry-benchmark/)
-14. [When a Decoder Returns the Wrong Strings](__BASE_PATH__/articles/14-scanner-recovery-and-bypasses/)
+1. [Anatomy of a Developer Lure: ClickFix Clipboard Manipulation](__SERIES_PATH__/articles/01-clickfix-clipboard-manipulation/)
+2. [How a Malicious VSIX Uses the Signed Editor Runtime](__SERIES_PATH__/articles/02-vsix-editor-execution/)
+3. [Parsing Without Executing: JavaScript Deobfuscation with Acorn](__SERIES_PATH__/articles/03-acorn-deobfuscation/)
+4. [Inside the Collector: Browser Credentials and Wallet Files](__SERIES_PATH__/articles/04-credential-wallet-collection/)
+5. [Beyond Screenshot Strings: Reconstructing Screen Capture](__SERIES_PATH__/articles/05-screen-capture-analysis/)
+6. [Following the GitLab Dead Drop: Configuration Changes and C2 History](__SERIES_PATH__/articles/06-gitlab-dead-drop-infrastructure/)
+7. [From Commit Metadata to a Developer Target List](__SERIES_PATH__/articles/07-developer-target-harvesting/)
+8. [Inside rms-platform: Delivery Monitoring and Wallet Administration](__SERIES_PATH__/articles/08-administration-platform/)
+9. [Tracing the ECHOES Archive: Payload Lineage and Image Provenance](__SERIES_PATH__/articles/09-echoes-lineage-image-provenance/)
+10. [From Three Phishing Emails to a Connected Investigation](__SERIES_PATH__/articles/10-investigation-connections/)
+11. [Building and Testing Detections for UNK_DeadDrop](__SERIES_PATH__/articles/11-detection-engineering/)
+12. [Where Overlord Ends and the Collection Toolchain Begins](__SERIES_PATH__/articles/12-framework-and-collection-boundary/)
+13. [What 2.8 Million Files Revealed About unk-scanner](__SERIES_PATH__/articles/13-scanner-registry-benchmark/)
+14. [When a Decoder Returns the Wrong Strings](__SERIES_PATH__/articles/14-scanner-recovery-and-bypasses/)
 
 ### UNK_DeadDrop: personas, control layer and attribution
 
-15. [The TronzitVeca Persona Farm: Borrowed Histories and Manufactured Developers](__BASE_PATH__/articles/15-persona-farm/)
-16. [After October: Dead-Drop Successors, Panel Lineage and One Hosting Provider](__BASE_PATH__/articles/16-control-layer-after-october/)
-17. [Two Operations, One Ecosystem: Separating UNK_DeadDrop from PolinRider](__BASE_PATH__/articles/17-two-operations-one-ecosystem/)
+15. [The TronzitVeca Persona Farm: Borrowed Histories and Manufactured Developers](__SERIES_PATH__/articles/15-persona-farm/)
+16. [After October: Dead-Drop Successors, Panel Lineage and One Hosting Provider](__SERIES_PATH__/articles/16-control-layer-after-october/)
+17. [Two Operations, One Ecosystem: Separating UNK_DeadDrop from PolinRider](__SERIES_PATH__/articles/17-two-operations-one-ecosystem/)
 
 ### PolinRider, a separate operation
 
-18. [Following a Developer from UNK_DeadDrop to PolinRider](__BASE_PATH__/articles/18-polinrider-following-a-developer/)
-19. [How PolinRider Uses Blockchains as an Address Book](__BASE_PATH__/articles/19-polinrider-ethereum-address-book/)
-20. [Three Resolver Wallets and Eleven Hosts](__BASE_PATH__/articles/20-polinrider-wallets-and-hosts/)
-21. [When One Assessment Reaches Nineteen Repositories](__BASE_PATH__/articles/21-polinrider-repository-spread/)
-22. [What 2,300 Affected Accounts Actually Means](__BASE_PATH__/articles/22-polinrider-counting-repositories/)
-23. [Detecting PolinRider Beyond a Filename](__BASE_PATH__/articles/23-polinrider-detection/)
-24. [Following PolinRider's Money: Gas, Bridges, Laundering and Cash-Out](__BASE_PATH__/articles/24-polinrider-money/)
+18. [Following a Developer from UNK_DeadDrop to PolinRider](__SERIES_PATH__/articles/18-polinrider-following-a-developer/)
+19. [How PolinRider Uses Blockchains as an Address Book](__SERIES_PATH__/articles/19-polinrider-ethereum-address-book/)
+20. [Three Resolver Wallets and Eleven Hosts](__SERIES_PATH__/articles/20-polinrider-wallets-and-hosts/)
+21. [When One Assessment Reaches Nineteen Repositories](__SERIES_PATH__/articles/21-polinrider-repository-spread/)
+22. [What 2,300 Affected Accounts Actually Means](__SERIES_PATH__/articles/22-polinrider-counting-repositories/)
+23. [Detecting PolinRider Beyond a Filename](__SERIES_PATH__/articles/23-polinrider-detection/)
+24. [Following PolinRider's Money: Gas, Bridges, Laundering and Cash-Out](__SERIES_PATH__/articles/24-polinrider-money/)
 
 ## Scope
 

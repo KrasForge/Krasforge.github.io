@@ -2,10 +2,10 @@
 """Draw the link-preview thumbnails: one per article, one for the home page, and the
 GitHub social preview for unk-scanner.
 
-Cards use the palette of the article diagrams (public/diagrams/*.svg) and show the
+Cards use the palette of the article diagrams (public/UNK_DeadDrop/diagrams/*.svg) and show the
 article's figure where it has one; articles without a figure get a text card.
-Output: public/og/home.png and public/og/NN.png (1200x630), and
-public/og/github-unk-scanner.png (1280x640, uploaded by hand in the repository settings).
+Output: public/UNK_DeadDrop/og/home.png and public/UNK_DeadDrop/og/NN.png (1200x630), and
+public/UNK_DeadDrop/og/github-unk-scanner.png (1280x640, uploaded by hand in the repository settings).
 
 Usage: python3 scripts/build_og.py   (scripts/sync-content.mjs adds the og:image tags at build time)
 """
@@ -18,8 +18,8 @@ from pathlib import Path
 from PIL import ImageFont
 
 SITE = Path(__file__).resolve().parents[1]
-DOCS = SITE / 'src/content/docs'
-OUT = SITE / 'public/og'
+DOCS = SITE / 'src/content/docs/UNK_DeadDrop'
+OUT = SITE / 'public/UNK_DeadDrop/og'
 BG, PANEL, LINE = '#ffffff', '#f4f6f4', '#b9c8be'
 TEXT, MUTED, GREEN = '#202a26', '#53615a', '#17634f'
 FONTS = '/usr/share/fonts/liberation-sans-fonts/LiberationSans-{}.ttf'
@@ -124,14 +124,14 @@ if __name__ == '__main__':
         n = int(part)
         label = f'PolinRider · Part {n - 17} of 7' if n >= 18 else f'UNK_DeadDrop · Part {n} of 17'
         if part in DIAGRAMS:
-            svg = card(1200, 630, label, title, '', footer, SITE / f'public/diagrams/{DIAGRAMS[part]}.png')
+            svg = card(1200, 630, label, title, '', footer, SITE / f'public/UNK_DeadDrop/diagrams/{DIAGRAMS[part]}.png')
         else:
             svg = text_card(1200, 630, label, title, description, footer)
         render(svg, OUT / f'{part}.png')
     render(card(1200, 630, 'Twenty-four-part technical series', 'UNK_DeadDrop',
                 'Fake job interviews that reach developer machines, reconstructed from the artifacts without running a sample.',
-                footer, SITE / 'public/diagrams/17-separation-map.png'), OUT / 'home.png')
+                footer, SITE / 'public/UNK_DeadDrop/diagrams/17-separation-map.png'), OUT / 'home.png')
     render(card(1280, 640, 'Open-source static scanner', 'unk-scanner',
                 'Parse-only triage of malicious JavaScript and VS Code extensions. Recovers obfuscated strings without running them.',
-                'github.com/KrasForge/unk-scanner', SITE / 'public/diagrams/14-rotation-failure.png', split=560),
+                'github.com/KrasForge/unk-scanner', SITE / 'public/UNK_DeadDrop/diagrams/14-rotation-failure.png', split=560),
            OUT / 'github-unk-scanner.png')

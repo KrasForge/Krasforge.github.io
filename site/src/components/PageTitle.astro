@@ -10,7 +10,7 @@ const { entry, id, sidebar } = Astro.locals.starlightRoute;
 const article = articleInfo(id.replace(/\/$/, ''), sidebar);
 const meta = article
   ? [`Part ${article.part} of ${article.totalParts}`, `${readingMinutes(entry.body)} min read`]
-  : [id.startsWith('about') ? 'About' : 'Reference'];
+  : [id.includes('/') ? `${id.split('/')[0]} · Reference` : id === 'about' ? 'About' : 'Page'];
 ---
 
 <header class="q-title">
@@ -18,7 +18,7 @@ const meta = article
   <h1 id={PAGE_TITLE_ID}>{entry.data.title}</h1>
   {entry.data.description && <p class="q-standfirst">{entry.data.description}</p>}
   {article?.section && (
-    <p class="q-details">UNK_DeadDrop series · Section <span>{article.section}</span></p>
+    <p class="q-details">{id.split('/')[0]} series · Section <span>{article.section}</span></p>
   )}
 </header>
 

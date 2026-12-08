@@ -3,9 +3,10 @@
 // screens keep Starlight's compact contents bar under the header.
 import MobileTableOfContents from 'virtual:starlight/components/MobileTableOfContents';
 import TableOfContents from 'virtual:starlight/components/TableOfContents';
+import { isArticleId } from '../lib/meta';
 
 const { toc, id } = Astro.locals.starlightRoute;
-const isArticle = id.startsWith('articles/');
+const isArticle = isArticleId(id);
 ---
 
 {

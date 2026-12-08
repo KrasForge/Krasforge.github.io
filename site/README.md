@@ -1,6 +1,6 @@
-# UNK_DeadDrop website
+# Site
 
-Astro + Starlight site for the fourteen-part technical series. The editable article sources remain in `deliverables/blog-series/`; the site generates its article collection from them before every local or CI build.
+Astro + Starlight source for Ilja Krasnjanski's personal site at `https://krasforge.github.io/`. The root holds the personal pages (`content/home.md`, `content/about.md`); the UNK_DeadDrop series lives under `/UNK_DeadDrop/`, the addresses it was first published at. The editable article sources remain in `deliverables/blog-series/`; the site generates its article collection from them before every local or CI build.
 
 ## Local preview
 
@@ -18,13 +18,11 @@ npm ci
 npm run build
 ```
 
-The build is written to `site/dist/`. Set `SITE_URL` and `BASE_PATH` to preview a specific deployment URL. In GitHub Actions, the Astro configuration derives both from `GITHUB_REPOSITORY`.
+The build is written to `site/dist/` for the site root. Set `SITE_URL` and `BASE_PATH` to preview a different deployment URL.
 
-## GitHub Pages
+## Publishing
 
-The repository workflow builds from `site/` and deploys through GitHub Pages. In the repository settings, choose **GitHub Actions** as the Pages source. The workflow responds to pushes on `master` and `main`, and can also be started manually.
-
-For a custom domain, set `SITE_URL` and `BASE_PATH` in the workflow environment and add the domain through the repository's Pages settings.
+The site is published from the `KrasForge/KrasForge.github.io` repository, whose workflow builds it from this repository's `main` branch. This repository's workflow (`.github/workflows/site-build.yml`) checks the build and asks that repository to redeploy. The one-time switch-over steps, the workflow template and how to add another blog are in [`deploy/krasforge.github.io/`](deploy/krasforge.github.io/README.md).
 
 ## Design
 

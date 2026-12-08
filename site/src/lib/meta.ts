@@ -19,12 +19,15 @@ export const readingMinutes = (body = '') => {
 const links = (entries: SidebarEntry[]): Extract<SidebarEntry, { type: 'link' }>[] =>
   entries.flatMap((entry) => (entry.type === 'link' ? [entry] : links(entry.entries)));
 
+/** Whether a docs entry id is a blog article, e.g. "UNK_DeadDrop/articles/07-developer-target-harvesting". */
+export const isArticleId = (id: string) => /^[^/]+\/articles\/\d{2}-[a-z0-9-]+\/?$/.test(id);
+
 /**
- * Series details for a docs entry id such as "articles/07-developer-target-harvesting".
- * The section and the part count come from the sidebar in astro.config.mjs.
+ * Series details for a blog article id. The section and the part count come
+ * from the blog's sidebar (astro.config.mjs, narrowed by src/routeData.ts).
  */
 export const articleInfo = (id: string, sidebar: SidebarEntry[]) => {
-  const match = id.match(/^articles\/(\d{2})-[a-z0-9-]+$/);
+  const match = id.match(/^[^/]+\/articles\/(\d{2})-[a-z0-9-]+\/?$/);
   if (!match) return undefined;
   const section = sidebar.find((entry) => entry.type === 'group' && links(entry.entries).some((link) => link.isCurrent));
   const totalParts = links(sidebar).filter((link) => /\/articles\/\d{2}-/.test(link.href)).length;

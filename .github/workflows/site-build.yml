@@ -1,0 +1,62 @@
+name: Check the site build and update krasforge.github.io
+
+# The site (Ilja Krasnjanski's personal site, with the UNK_DeadDrop series under
+# /UNK_DeadDrop/) is published from the KrasForge/KrasForge.github.io repository,
+# whose workflow builds it from this repository's main branch. This workflow
+# only checks that the site builds, then asks that repository to redeploy.
+# The template for that workflow is site/deploy/krasforge.github.io/deploy.yml.
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - 'site/**'
+      - 'deliverables/blog-series/**'
+      - 'deliverables/preprint/**'
+      - 'deliverables/scanner-paper/**'
+      - 'deliverables/unk-deaddrop-companion/**'
+      - '.github/workflows/site-build.yml'
+  pull_request:
+    paths:
+      - 'site/**'
+      - '.github/workflows/site-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Package the current article series
+        run: python3 deliverables/blog-series/package.py
+
+      - name: Install and build the site
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+
+  update-site:
+    needs: build
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    runs-on: ubuntu-latest
+    env:
+      # Optional. A fine-grained token with "Contents: read and write" on
+      # KrasForge/KrasForge.github.io. Without it, that repository's daily
+      # scheduled build picks up changes instead.
+      SITE_DISPATCH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+    steps:
+      - name: Ask krasforge.github.io to redeploy
+        if: env.SITE_DISPATCH_TOKEN != ''
+        env:
+          GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+        run: gh api repos/KrasForge/KrasForge.github.io/dispatches -f event_type=site-source-updated
+
+      - name: Note the scheduled rebuild
+        if: env.SITE_DISPATCH_TOKEN == ''
+        run: echo "SITE_DISPATCH_TOKEN is not set; krasforge.github.io will rebuild on its daily schedule."

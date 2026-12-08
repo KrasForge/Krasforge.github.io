@@ -1,0 +1,54 @@
+# Copy this file to .github/workflows/deploy.yml in the KrasForge/KrasForge.github.io
+# repository. It builds the site from KrasForge/UNK_DeadDrop (main) and publishes
+# it at https://krasforge.github.io/. See site/deploy/krasforge.github.io/README.md.
+
+name: Deploy krasforge.github.io
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [site-source-updated]
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the site source
+        uses: actions/checkout@v7
+        with:
+          repository: KrasForge/UNK_DeadDrop
+          ref: main
+
+      - name: Package the current article series
+        run: python3 deliverables/blog-series/package.py
+
+      - name: Install, build, and upload site
+        uses: withastro/action@v6
+        with:
+          path: ./site
+          node-version: 24
+          package-manager: npm@latest
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

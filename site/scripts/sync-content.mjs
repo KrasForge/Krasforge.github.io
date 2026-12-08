@@ -6,22 +6,25 @@ const siteRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const workspaceRoot = resolve(siteRoot, '..');
 const seriesRoot = resolve(workspaceRoot, 'deliverables/blog-series');
 const companionRoot = resolve(workspaceRoot, 'deliverables/unk-deaddrop-companion');
-const docsRoot = resolve(siteRoot, 'src/content/docs');
+// The site root is the author's personal site. Each blog lives under its own
+// folder; the UNK_DeadDrop series keeps the /UNK_DeadDrop/ addresses it was
+// first published at, so existing links, DOIs and canonical URLs still resolve.
+const seriesFolder = 'UNK_DeadDrop';
+const siteDocsRoot = resolve(siteRoot, 'src/content/docs');
+const docsRoot = resolve(siteDocsRoot, seriesFolder);
 const contentRoot = resolve(siteRoot, 'content');
 const generatedRoot = resolve(docsRoot, 'articles');
-const publicRoot = resolve(siteRoot, 'public');
-const repository = process.env.GITHUB_REPOSITORY ?? '';
-const [repositoryOwnerPart, repositoryNamePart] = repository.split('/');
-const repositoryOwner = repositoryOwnerPart || 'example';
-const repositoryName = repositoryNamePart || 'UNK_DeadDrop';
-const isRootPagesRepository = repositoryName.toLowerCase() === `${repositoryOwner}.github.io`.toLowerCase();
-const configuredBase = process.env.BASE_PATH ?? (isRootPagesRepository ? '/' : `/${repositoryName}`);
-const basePrefix = configuredBase === '/' ? '' : configuredBase;
+const publicRoot = resolve(siteRoot, 'public', seriesFolder);
+// Keep in step with astro.config.mjs: the site is built for the root of
+// krasforge.github.io unless BASE_PATH says otherwise.
+const configuredBase = process.env.BASE_PATH ?? '/';
+const basePrefix = configuredBase === '/' ? '' : configuredBase.replace(/\/$/, '');
+const seriesPrefix = `${basePrefix}/${seriesFolder}`;
 
 // Link-preview image tags for a card drawn by scripts/build_og.py into public/og/.
-const siteUrl = process.env.SITE_URL ?? `https://${repositoryOwner.toLowerCase()}.github.io`;
+const siteUrl = process.env.SITE_URL ?? 'https://krasforge.github.io';
 const previewHead = (image, alt) => {
-  const url = `${siteUrl}${basePrefix}/og/${image}`;
+  const url = `${siteUrl}${seriesPrefix}/og/${image}`;
   const tags = [['property', 'og:image', url], ['property', 'og:image:width', '1200'], ['property', 'og:image:height', '630'],
     ['property', 'og:image:alt', alt], ['name', 'twitter:image', url]];
   return `head:\n${tags.map(([attr, name, value]) =>
@@ -32,9 +35,19 @@ const sourceFiles = (await readdir(seriesRoot))
   .filter((name) => /^\d{2}-.*\.md$/.test(name))
   .sort();
 
+const fillPaths = (text) => text.replaceAll('__SERIES_PATH__', seriesPrefix).replaceAll('__BASE_PATH__', basePrefix);
+
 await mkdir(docsRoot, { recursive: true });
-for (const page of ['index.md', 'research-materials.md', 'about.md']) {
-  let template = (await readFile(resolve(contentRoot, page), 'utf8')).replaceAll('__BASE_PATH__', basePrefix);
+// Personal pages at the site root.
+await writeFile(resolve(siteDocsRoot, 'index.md'), fillPaths(await readFile(resolve(contentRoot, 'home.md'), 'utf8')));
+await writeFile(resolve(siteDocsRoot, 'about.md'), fillPaths(await readFile(resolve(contentRoot, 'about.md'), 'utf8')));
+// Series pages under /UNK_DeadDrop/.
+// Starlight lowercases folder names in URLs; an explicit slug keeps the
+// original /UNK_DeadDrop/ capitalisation that published links use.
+const seriesSlug = (path) => `slug: ${path ? `${seriesFolder}/${path}` : seriesFolder}\n`;
+for (const page of ['index.md', 'research-materials.md']) {
+  let template = fillPaths(await readFile(resolve(contentRoot, page), 'utf8'));
+  template = template.replace(/^---\n/, `---\n${seriesSlug(page === 'index.md' ? '' : page.replace(/\.md$/, ''))}`);
   if (page === 'index.md') template = template.replace(/^---\n/, `---\n${previewHead('home.png', 'UNK_DeadDrop technical series')}`);
   await writeFile(resolve(docsRoot, page), template);
 }
@@ -48,7 +61,7 @@ const yamlValue = (frontmatter, key) => {
 };
 
 const rewriteLinks = (body) => body
-  .replace(/\]\(assets\/([^\s)]+\.svg)\)/g, `](${basePrefix}/diagrams/$1)`)
+  .replace(/\]\(assets\/([^\s)]+\.svg)\)/g, `](${seriesPrefix}/diagrams/$1)`)
   .replaceAll('](assets/', '](../assets/')
   .replaceAll('](../preprint/evidence/', '](../../evidence/')
   .replaceAll('](../preprint/UNK_DeadDrop-Preprint.pdf)', '](../../downloads/UNK_DeadDrop-Preprint.pdf)')
@@ -58,7 +71,7 @@ const rewriteLinks = (body) => body
   .replaceAll('](../public-repository/', '](../../companion/')
   .replaceAll('```yara', '```text')
   .replace(/\]\((\d{2}-[a-z0-9-]+)\.md\)/g, '](../$1/)')
-  .replaceAll('](README.md)', '](/)');
+  .replaceAll('](README.md)', `](${seriesPrefix}/)`);
 
 for (const [index, fileName] of sourceFiles.entries()) {
   const source = await readFile(resolve(seriesRoot, fileName), 'utf8');
@@ -73,7 +86,7 @@ for (const [index, fileName] of sourceFiles.entries()) {
   const slug = fileName.replace(/\.md$/, '');
   const part = slug.slice(0, 2);
   const preview = previewHead(`${part}.png`, `Part ${Number(part)}: ${title}`);
-  const output = `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\nlastUpdated: ${date}\n${published ? `published: ${published}\n` : ''}sidebar:\n  order: ${index + 1}\n${preview}---\n\n${rewriteLinks(body)}`;
+  const output = `---\n${seriesSlug(`articles/${slug}`)}title: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\nlastUpdated: ${date}\n${published ? `published: ${published}\n` : ''}sidebar:\n  order: ${index + 1}\n${preview}---\n\n${rewriteLinks(body)}`;
   await writeFile(resolve(generatedRoot, `${slug}.md`), output);
 }
 

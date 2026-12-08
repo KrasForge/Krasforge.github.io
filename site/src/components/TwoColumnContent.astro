@@ -3,8 +3,10 @@
 // it (to the right, since the series sidebar holds the left edge). Pages
 // without contents use the reading column alone; the home page (which has a
 // hero) uses the full container width.
+import { isArticleId } from '../lib/meta';
+
 const { toc, entry, id } = Astro.locals.starlightRoute;
-const isArticle = id.startsWith('articles/');
+const isArticle = isArticleId(id);
 // Reference pages (indicators, artifacts) are mostly wide tables: no reading measure.
 const layout = entry.data.hero ? 'wide' : !toc ? 'single' : isArticle ? 'rail' : 'rail-wide';
 ---

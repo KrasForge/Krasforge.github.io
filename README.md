@@ -6,4 +6,4 @@ Read the [fourteen-part research series](https://krasforge.github.io/UNK_DeadDro
 
 The companion repository supports defensive review with a parse-only AST scanner, experimental Sigma and YARA rules, and inert fixtures. It contains no live malware payloads or active credentials. Similarities to tradecraft reported under Contagious Interview and MITRE ATT&CK G1052 do not establish common operator identity.
 
-The site source and local preview instructions are in [`site/`](site/README.md). The Pages workflow builds the site from the article sources, paper, public evidence reports and selected companion files.
+The site source and local preview instructions are in [`site/`](site/README.md). The series is part of the author's site at [krasforge.github.io](https://krasforge.github.io/), built from the article sources, paper, public evidence reports and selected companion files in this repository.
