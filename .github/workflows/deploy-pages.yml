@@ -1,0 +1,64 @@
+name: Build and deploy krasforge.github.io
+
+# The site (Ilja Krasnjanski's personal site and blog, with the UNK_DeadDrop
+# series under /UNK_DeadDrop/) is published at the root of krasforge.github.io,
+# which GitHub serves only from a repository named KrasForge.github.io. Every
+# run checks that the site builds; the deploy job runs only in that repository,
+# so the workflow is safe to run under any other name.
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - 'site/**'
+      - 'deliverables/blog-series/**'
+      - 'deliverables/preprint/**'
+      - 'deliverables/scanner-paper/**'
+      - 'deliverables/unk-deaddrop-companion/**'
+      - '.github/workflows/deploy-pages.yml'
+  pull_request:
+    paths:
+      - 'site/**'
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Package the current article series
+        run: python3 deliverables/blog-series/package.py
+
+      - name: Install, build and upload the site
+        uses: withastro/action@v6
+        with:
+          path: ./site
+          node-version: 24
+          package-manager: npm@latest
+
+  deploy:
+    needs: build
+    if: >-
+      github.repository == 'KrasForge/KrasForge.github.io' &&
+      github.event_name != 'pull_request' &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -22,7 +22,13 @@ The build is written to `site/dist/` for the site root. Set `SITE_URL` and `BASE
 
 ## Publishing
 
-The site is published from the `KrasForge/KrasForge.github.io` repository, whose workflow builds it from this repository's `main` branch. This repository's workflow (`.github/workflows/site-build.yml`) checks the build and asks that repository to redeploy. The one-time switch-over steps, the workflow template and how to add another blog are in [`deploy/krasforge.github.io/`](deploy/krasforge.github.io/README.md).
+GitHub serves `https://krasforge.github.io/` only from a repository named `KrasForge.github.io`, so this repository carries that name. `.github/workflows/deploy-pages.yml` builds the site on every push to `main` and deploys it to GitHub Pages (Settings → Pages → Source: GitHub Actions). Pull requests only check the build, and the deploy job is skipped if the repository has any other name.
+
+## Adding another blog
+
+1. Put its pages in `src/content/docs/<Folder>/`: an `index.md` overview (with a `hero` and `template: splash`, like `content/index.md`) and articles in `articles/NN-slug.md`. Give each file a `slug:` with the folder's exact capitalisation, because Starlight lowercases folder names otherwise.
+2. Add one top-level group for it to `sidebar` in `astro.config.mjs`, with `{ label: 'Series overview', link: '/<Folder>/' }` as its first entry. `src/routeData.ts` then shows only that group on the blog's pages and keeps previous/next links inside the blog.
+3. Add a section for it to `content/blog.md` (a heading, a short description and a `<!-- series-list: <Folder> -->` marker for its article list; see `scripts/sync-content.mjs`), and an entry under *Writing* in `content/about.md`.
 
 ## Design
 
