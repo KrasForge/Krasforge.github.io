@@ -499,7 +499,7 @@ mobile-starlight-toc .isMobile a {
 }
 .sl-menu-button:hover { color: var(--fg-1) !important; border-color: var(--border-2) !important; }
 
-/* ---------- Personal home: hand-written entries in content/home.md ----------
+/* ---------- Personal page (/about/): hand-written entries in content/about.md ----------
    Each entry is a list item of up to three paragraphs: title link, a mono
    meta line, then a description. */
 [data-has-hero] .sl-markdown-content .level-h2 + ul {

@@ -38,8 +38,20 @@ const sourceFiles = (await readdir(seriesRoot))
 const fillPaths = (text) => text.replaceAll('__SERIES_PATH__', seriesPrefix).replaceAll('__BASE_PATH__', basePrefix);
 
 await mkdir(docsRoot, { recursive: true });
-// Personal pages at the site root.
-await writeFile(resolve(siteDocsRoot, 'index.md'), fillPaths(await readFile(resolve(contentRoot, 'home.md'), 'utf8')));
+// The site root is the blog home page. A `<!-- series-list: Folder -->` marker
+// takes the hand-written article list ("Read the investigation") from that
+// series' overview, so each list is maintained in one place.
+const seriesOverview = await readFile(resolve(contentRoot, 'index.md'), 'utf8');
+const seriesList = (() => {
+  const start = seriesOverview.indexOf('## Read the investigation');
+  const end = seriesOverview.indexOf('\n## ', start + 1);
+  if (start < 0) throw new Error('content/index.md has no "## Read the investigation" section');
+  return seriesOverview.slice(seriesOverview.indexOf('\n', start) + 1, end < 0 ? undefined : end).trim();
+})();
+const blogHome = (await readFile(resolve(contentRoot, 'blog.md'), 'utf8'))
+  .replace(`<!-- series-list: ${seriesFolder} -->`, seriesList);
+await writeFile(resolve(siteDocsRoot, 'index.md'), fillPaths(blogHome));
+// The author's personal page.
 await writeFile(resolve(siteDocsRoot, 'about.md'), fillPaths(await readFile(resolve(contentRoot, 'about.md'), 'utf8')));
 // Series pages under /UNK_DeadDrop/.
 // Starlight lowercases folder names in URLs; an explicit slug keeps the

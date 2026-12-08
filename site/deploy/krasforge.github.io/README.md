@@ -1,7 +1,8 @@
 # Publishing at krasforge.github.io
 
-The site is Ilja Krasnjanski's personal site. Its root holds the personal pages
-(`content/home.md`, `content/about.md`); each blog lives in its own folder. The
+The site is Ilja Krasnjanski's blog. Its root is the blog home page
+(`content/blog.md`), the personal page is at `/about/` (`content/about.md`), and
+each series lives in its own folder. The
 UNK_DeadDrop series stays at `/UNK_DeadDrop/`, the addresses it was first
 published at, so the preprint, Zenodo records, canonical links and shared links
 keep working. `/UNK_DeadDrop/about/` redirects to `/about/`.
@@ -41,4 +42,6 @@ KrasForge.github.io and save it in this repository as the Actions secret
    `{ label: 'Series overview', link: '/<Folder>/' }` as its first entry.
    `src/routeData.ts` then shows the blog's pages only that group, and keeps
    previous/next links inside the blog.
-3. Add an entry under *Writing* in `content/home.md`.
+3. Add a section for it to `content/blog.md` (a heading, a short description and
+   a `<!-- series-list: <Folder> -->` marker for its article list; see
+   `scripts/sync-content.mjs`), and an entry under *Writing* in `content/about.md`.
