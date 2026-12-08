@@ -1,0 +1,65 @@
+---
+// Quaesitor page frame: sticky blurred header, a single content frame (the
+// series is navigated from the home index, the article rail and previous/next
+// links rather than a sidebar) and the site footer.
+---
+
+<div class="page">
+  <header class="header"><slot name="header" /></header>
+  <div class="main-frame"><slot /></div>
+  <footer class="q-site-footer print:hidden">
+    <div class="q-site-footer-inner">
+      <span>quaesitor — independent threat research</span>
+      <span>Series and indicators published TLP:CLEAR</span>
+      <a href="https://starlight.astro.build">Built with Starlight</a>
+    </div>
+  </footer>
+</div>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .header {
+    z-index: var(--sl-z-index-navbar);
+    position: fixed;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    width: 100%;
+    height: var(--sl-nav-height);
+    padding: 0 var(--gutter);
+    border-bottom: 1px solid var(--border-1);
+    background-color: color-mix(in srgb, var(--bg-page) 86%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .main-frame {
+    flex: 1;
+    padding-top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height));
+  }
+
+  .q-site-footer {
+    margin-top: 120px;
+    border-top: 1px solid var(--border-1);
+  }
+  .q-site-footer-inner {
+    max-width: var(--container);
+    margin-inline: auto;
+    padding: 32px var(--gutter);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    font: 400 13px/1.5 var(--font-mono);
+    color: var(--fg-4);
+  }
+  .q-site-footer-inner > :first-child { margin-inline-end: auto; }
+  .q-site-footer a {
+    color: var(--fg-4);
+    text-decoration: none;
+  }
+  .q-site-footer a:hover { color: var(--fg-1); }
+</style>

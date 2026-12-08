@@ -1,0 +1,78 @@
+/* Quaesitor design system tokens (colors, type, spacing, effects).
+   Copied from the design system's tokens/ folder. Two adaptations for this site:
+   - Starlight's light theme ([data-theme='light']) uses the design system's paper scope.
+   - Font families follow the website design: Newsreader, Geist and Geist Mono. */
+
+:root{
+/* Ink — sampled from logo ground #0f1318 */
+--ink-950:#0a0d11;--ink-900:#0f1318;--ink-850:#141920;--ink-800:#1a2028;--ink-700:#252c36;--ink-600:#343d49;--ink-500:#525d6a;--ink-400:#7a8591;--ink-300:#a6aeb6;--ink-200:#cfd2d2;--ink-100:#e6e5df;
+/* Bone — sampled from logo lens #f2f1ec */
+--bone-50:#f9f8f5;--bone-100:#f2f1ec;--bone-200:#e4e2da;--bone-300:#cfccc0;
+/* Signal — sampled from logo chain/handle #4fd1a5 */
+--signal-100:#d4f5ea;--signal-200:#a8ebd4;--signal-300:#7ddfbe;--signal-400:#4fd1a5;--signal-500:#2fb889;--signal-600:#1f9470;--signal-700:#176f55;--signal-800:#114d3c;--signal-900:#0c3328;
+/* Severity */
+--sev-critical:#f26464;--sev-high:#f0904f;--sev-medium:#e8c45c;--sev-low:#6aaee8;--sev-info:#4fd1a5;
+--sev-critical-bg:#3a1a1c;--sev-high-bg:#3a2518;--sev-medium-bg:#362f18;--sev-low-bg:#16283a;--sev-info-bg:#0f2e25;
+/* TLP 2.0 (FIRST spec) */
+--tlp-red:#ff2b2b;--tlp-amber:#ffc000;--tlp-green:#33ff00;--tlp-clear:#ffffff;--tlp-ground:#000000;
+
+/* Semantic — dark (default) */
+--bg-page:var(--ink-900);--bg-sunken:var(--ink-950);--surface-1:var(--ink-850);--surface-2:var(--ink-800);--surface-3:var(--ink-700);
+--surface-code:var(--ink-950);--surface-overlay:rgba(10,13,17,.72);
+--fg-1:var(--bone-100);--fg-2:var(--ink-200);--fg-3:var(--ink-300);--fg-4:var(--ink-400);--fg-inverse:var(--ink-900);
+--border-1:var(--ink-700);--border-2:var(--ink-600);--border-strong:var(--ink-500);
+--accent:var(--signal-400);--accent-hover:var(--signal-300);--accent-press:var(--signal-500);--accent-fg:var(--ink-900);--accent-soft:var(--signal-900);--accent-text:var(--signal-400);
+--link:var(--signal-400);--link-hover:var(--signal-300);
+--focus-ring:0 0 0 2px var(--ink-900),0 0 0 4px var(--signal-400);
+--selection:rgba(79,209,165,.28);
+}
+/* Light — "paper" scope for printable reports */
+:root[data-theme="light"],[data-theme="paper"]{
+--bg-page:var(--bone-100);--bg-sunken:var(--bone-200);--surface-1:var(--bone-50);--surface-2:#ffffff;--surface-3:var(--bone-200);
+--surface-code:var(--ink-900);--surface-overlay:rgba(15,19,24,.48);
+--fg-1:var(--ink-900);--fg-2:var(--ink-700);--fg-3:var(--ink-500);--fg-4:var(--ink-400);--fg-inverse:var(--bone-100);
+--border-1:var(--bone-300);--border-2:#bdb9ab;--border-strong:var(--ink-500);
+--accent:var(--signal-600);--accent-hover:var(--signal-700);--accent-press:var(--signal-800);--accent-fg:#ffffff;--accent-soft:var(--signal-100);--accent-text:var(--signal-700);
+--link:var(--signal-700);--link-hover:var(--signal-800);
+--focus-ring:0 0 0 2px var(--bone-100),0 0 0 4px var(--signal-600);
+}
+
+:root{
+--font-display:'Newsreader',Georgia,serif;
+--font-sans:'Geist',ui-sans-serif,system-ui,sans-serif;
+--font-serif:'Newsreader',Georgia,serif;
+--font-mono:'Geist Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+--fs-display:56px;--fs-h1:40px;--fs-h2:28px;--fs-h3:21px;--fs-h4:17px;--fs-body-lg:19px;--fs-body:17px;--fs-ui:15px;--fs-small:13px;--fs-micro:11px;--fs-code:14px;
+--lh-tight:1.08;/* @kind font */--lh-heading:1.2;/* @kind font */--lh-body:1.65;/* @kind font */--lh-ui:1.4;/* @kind font */--lh-code:1.6;/* @kind font */
+--fw-regular:400;/* @kind font */--fw-medium:500;/* @kind font */--fw-semibold:600;/* @kind font */--fw-bold:700;/* @kind font */--fw-black:800;/* @kind font */
+--tracking-display:-0.025em;/* @kind font */--tracking-heading:-0.015em;/* @kind font */--tracking-label:0.08em;/* @kind font */
+--measure:68ch;/* @kind spacing */
+/* semantic */
+--text-display:var(--fw-bold) var(--fs-display)/var(--lh-tight) var(--font-display);
+--text-h1:var(--fw-bold) var(--fs-h1)/var(--lh-heading) var(--font-display);
+--text-h2:var(--fw-semibold) var(--fs-h2)/var(--lh-heading) var(--font-display);
+--text-h3:var(--fw-semibold) var(--fs-h3)/var(--lh-heading) var(--font-display);
+--text-body:var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-serif);
+--text-ui:var(--fw-medium) var(--fs-ui)/var(--lh-ui) var(--font-sans);
+--text-label:var(--fw-semibold) var(--fs-micro)/1 var(--font-mono);
+--text-code:var(--fw-regular) var(--fs-code)/var(--lh-code) var(--font-mono);
+}
+
+:root{
+--space-0:0;--space-1:2px;--space-2:4px;--space-3:8px;--space-4:12px;--space-5:16px;--space-6:24px;--space-7:32px;--space-8:48px;--space-9:64px;--space-10:96px;--space-11:128px;
+--radius-0:0;--radius-1:2px;--radius-2:4px;--radius-3:6px;--radius-4:10px;--radius-pill:999px;
+--border-w:1px;--border-w-strong:2px;
+--container:1200px;--container-article:760px;--gutter:24px;--header-h:64px;
+--control-h-sm:28px;--control-h:36px;--control-h-lg:44px;
+}
+
+:root{
+--shadow-1:0 1px 0 rgba(0,0,0,.35);
+--shadow-2:0 8px 24px -8px rgba(0,0,0,.55),0 0 0 1px var(--border-1);
+--shadow-3:0 24px 64px -16px rgba(0,0,0,.7),0 0 0 1px var(--border-2);
+--glow-signal:0 0 0 1px var(--signal-700),0 0 24px -6px rgba(79,209,165,.45);
+--ease-out:cubic-bezier(.2,.7,.2,1);/* @kind other */--ease-in-out:cubic-bezier(.6,0,.3,1);/* @kind other */
+--dur-1:90ms;/* @kind other */--dur-2:160ms;/* @kind other */--dur-3:260ms;/* @kind other */
+--grid-dots:radial-gradient(circle at 1px 1px,rgba(242,241,236,.07) 1px,transparent 0);/* @kind other */
+--grid-dots-size:16px 16px;/* @kind other */
+}

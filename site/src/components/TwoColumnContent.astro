@@ -1,0 +1,62 @@
+---
+// Article layout from the design: a sticky contents rail on the left of a
+// 720px reading column. Pages without contents use the reading column alone;
+// the home page (which has a hero) uses the full 1200px container.
+const { toc, entry, id } = Astro.locals.starlightRoute;
+const isArticle = id.startsWith('articles/');
+// Reference pages (indicators, artifacts) are mostly wide tables: no reading measure.
+const layout = entry.data.hero ? 'wide' : !toc ? 'single' : isArticle ? 'rail' : 'rail-wide';
+---
+
+<div class="q-layout" data-layout={layout}>
+  {
+    toc && (
+      <aside class="q-rail-container print:hidden">
+        <slot name="right-sidebar" />
+      </aside>
+    )
+  }
+  <div class="main-pane"><slot /></div>
+</div>
+
+<style>
+  .q-layout {
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .main-pane {
+    isolation: isolate;
+    min-width: 0;
+  }
+  .q-layout[data-layout='single'] .main-pane,
+  .q-layout[data-layout='rail'] .main-pane {
+    max-width: 720px;
+  }
+  .q-layout[data-layout='rail-wide'] .main-pane :global(.sl-markdown-content > :is(p, ul, ol, blockquote)) {
+    max-width: 720px;
+  }
+  .q-layout[data-layout='single'] .main-pane {
+    margin-inline: auto;
+  }
+
+  @media (min-width: 72rem) {
+    .q-layout[data-layout='rail'],
+    .q-layout[data-layout='rail-wide'] {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 720px);
+      gap: 64px;
+      align-items: start;
+    }
+    .q-layout[data-layout='rail-wide'] {
+      grid-template-columns: 200px minmax(0, 1fr);
+    }
+    .q-rail-container {
+      position: sticky;
+      top: calc(var(--sl-nav-height) + 40px);
+      max-height: calc(100vh - var(--sl-nav-height) - 56px);
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+  }
+</style>
