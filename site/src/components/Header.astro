@@ -1,9 +1,19 @@
 ---
-// Quaesitor header: mark and wordmark, section navigation, search, theme and GitHub.
+// Header: series wordmark, section navigation, search, theme and GitHub.
+// On small screens Starlight's menu button (in PageFrame) opens the sidebar.
 import Search from 'virtual:starlight/components/Search';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import { Icon } from '@astrojs/starlight/components';
-import { headerNav, githubUrl } from '../series.mjs';
+
+const githubUrl = 'https://github.com/KrasForge/UNK_DeadDrop';
+/** `match` lists docs entry ids; an id ending in "/" matches as a prefix. */
+const headerNav = [
+  { label: 'Research', href: '/', match: ['index', 'articles/'] },
+  { label: 'Indicators', href: '/indicators/', match: ['indicators'] },
+  { label: 'Artifacts', href: '/artifacts/', match: ['artifacts'] },
+  { label: 'Materials', href: '/research-materials/', match: ['research-materials'] },
+  { label: 'About', href: '/about/', match: ['about'] }
+];
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { id } = Astro.locals.starlightRoute;
@@ -17,9 +27,7 @@ const nav = headerNav.map((item) => ({
 
 <div class="q-header">
   <a class="q-brand" href={`${base}/`}>
-    <img src={`${base}/brand/quaesitor-mark.png`} alt="" width="28" height="28" />
-    <span class="q-wordmark" translate="no">quaesitor</span>
-    <span class="sr-only">— UNK_DeadDrop series home</span>
+    <span class="q-wordmark" translate="no">UNK_DeadDrop</span>
   </a>
 
   <nav class="q-nav print:hidden" aria-label="Site">
@@ -34,45 +42,12 @@ const nav = headerNav.map((item) => ({
     <a class="q-icon-button q-github" href={githubUrl} aria-label="GitHub repository">
       <Icon name="github" size="18px" />
     </a>
-    <details class="q-menu">
-      <summary class="q-icon-button" aria-label="Menu">
-        <Icon name="bars" size="20px" class="q-menu-open" />
-        <Icon name="close" size="20px" class="q-menu-close" />
-      </summary>
-      <div class="q-menu-panel">
-        <nav aria-label="Site (mobile)">
-          {nav.map((item) => (
-            <a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a>
-          ))}
-          <a href={githubUrl}>GitHub</a>
-        </nav>
-        <div class="q-menu-theme"><ThemeSelect /></div>
-      </div>
-    </details>
   </div>
 </div>
 
-<script>
-  // Close the mobile menu on outside click or Escape.
-  const menu = document.querySelector<HTMLDetailsElement>('.q-menu');
-  if (menu) {
-    window.addEventListener('click', (e) => {
-      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
-    });
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && menu.open) {
-        menu.open = false;
-        menu.querySelector('summary')?.focus();
-      }
-    });
-  }
-</script>
-
 <style>
   .q-header {
-    max-width: var(--container);
     height: 100%;
-    margin-inline: auto;
     display: flex;
     align-items: center;
     gap: 36px;
@@ -87,23 +62,16 @@ const nav = headerNav.map((item) => ({
     text-decoration: none;
   }
   .q-brand:hover { color: var(--fg-1); }
-  .q-brand img {
-    display: block;
-    width: 28px;
-    height: 28px;
-    border-radius: var(--radius-2);
-  }
   .q-wordmark {
-    font: italic 500 24px/1 var(--font-display);
-    letter-spacing: -0.01em;
+    font: 500 23px/1 var(--font-display);
+    letter-spacing: -0.015em;
   }
 
   .q-nav {
     display: none;
     gap: 24px;
   }
-  .q-nav a,
-  .q-menu-panel nav a {
+  .q-nav a {
     font: 500 14px/1 var(--font-sans);
     color: var(--fg-3);
     text-decoration: none;
@@ -142,36 +110,14 @@ const nav = headerNav.map((item) => ({
   .q-theme,
   .q-github { display: none; }
 
-  .q-menu summary { list-style: none; }
-  .q-menu summary::-webkit-details-marker { display: none; }
-  .q-menu-close { display: none; }
-  .q-menu[open] .q-menu-open { display: none; }
-  .q-menu[open] .q-menu-close { display: block; }
-  .q-menu-panel {
-    position: fixed;
-    inset: var(--sl-nav-height) 0 auto 0;
-    padding: 8px var(--gutter) 24px;
-    background: var(--bg-page);
-    border-bottom: 1px solid var(--border-1);
-    box-shadow: var(--shadow-2);
+  @media (max-width: 49.99rem) {
+    .q-header { gap: 16px; }
   }
-  .q-menu-panel nav {
-    display: flex;
-    flex-direction: column;
-  }
-  .q-menu-panel nav a {
-    font-size: 17px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--border-1);
-  }
-  .q-menu-panel nav a[aria-current='page'] { color: var(--fg-1); }
-  .q-menu-theme { margin-top: 16px; }
 
   @media (min-width: 50rem) {
     .q-nav { display: flex; }
     .q-theme,
     .q-github { display: inline-grid; }
     .q-theme { display: block; }
-    .q-menu { display: none; }
   }
 </style>

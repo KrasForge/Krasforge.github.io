@@ -1,7 +1,8 @@
 /* Quaesitor design system tokens (colors, type, spacing, effects).
    Copied from the design system's tokens/ folder. Two adaptations for this site:
    - Starlight's light theme ([data-theme='light']) uses the design system's paper scope.
-   - Font families follow the website design: Newsreader, Geist and Geist Mono. */
+   - Font families follow the website design: Newsreader, Geist and Geist Mono,
+     self-hosted from the @fontsource-variable packages listed in astro.config.mjs. */
 
 :root{
 /* Ink — sampled from logo ground #0f1318 */
@@ -13,8 +14,6 @@
 /* Severity */
 --sev-critical:#f26464;--sev-high:#f0904f;--sev-medium:#e8c45c;--sev-low:#6aaee8;--sev-info:#4fd1a5;
 --sev-critical-bg:#3a1a1c;--sev-high-bg:#3a2518;--sev-medium-bg:#362f18;--sev-low-bg:#16283a;--sev-info-bg:#0f2e25;
-/* TLP 2.0 (FIRST spec) */
---tlp-red:#ff2b2b;--tlp-amber:#ffc000;--tlp-green:#33ff00;--tlp-clear:#ffffff;--tlp-ground:#000000;
 
 /* Semantic — dark (default) */
 --bg-page:var(--ink-900);--bg-sunken:var(--ink-950);--surface-1:var(--ink-850);--surface-2:var(--ink-800);--surface-3:var(--ink-700);
@@ -38,10 +37,10 @@
 }
 
 :root{
---font-display:'Newsreader',Georgia,serif;
---font-sans:'Geist',ui-sans-serif,system-ui,sans-serif;
---font-serif:'Newsreader',Georgia,serif;
---font-mono:'Geist Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+--font-display:'Newsreader Variable','Newsreader',Georgia,serif;
+--font-sans:'Geist Variable','Geist',ui-sans-serif,system-ui,sans-serif;
+--font-serif:'Newsreader Variable','Newsreader',Georgia,serif;
+--font-mono:'Geist Mono Variable','Geist Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
 --fs-display:56px;--fs-h1:40px;--fs-h2:28px;--fs-h3:21px;--fs-h4:17px;--fs-body-lg:19px;--fs-body:17px;--fs-ui:15px;--fs-small:13px;--fs-micro:11px;--fs-code:14px;
 --lh-tight:1.08;/* @kind font */--lh-heading:1.2;/* @kind font */--lh-body:1.65;/* @kind font */--lh-ui:1.4;/* @kind font */--lh-code:1.6;/* @kind font */
 --fw-regular:400;/* @kind font */--fw-medium:500;/* @kind font */--fw-semibold:600;/* @kind font */--fw-bold:700;/* @kind font */--fw-black:800;/* @kind font */

@@ -30,7 +30,6 @@
   --sl-nav-height: var(--header-h);
   --sl-content-width: 100%;
   --sl-content-pad-x: 0;
-  --sl-content-inline-start: 0rem;
 
   --q-code-border: var(--ink-700);
   --q-figure-plate: #ffffff;
@@ -350,7 +349,6 @@ starlight-theme-select label:hover { color: var(--fg-1); }
 
 /* Mobile contents bar under the header. */
 mobile-starlight-toc nav {
-  inset-inline-start: 0 !important;
   border-top: 0;
   background: color-mix(in srgb, var(--bg-page) 92%, transparent);
   -webkit-backdrop-filter: blur(10px);
@@ -414,3 +412,89 @@ mobile-starlight-toc .isMobile a {
   .main-frame { padding-top: 0 !important; }
   .sl-markdown-content { font-size: 11.5pt; }
 }
+
+/* ---------- Home: the hand-written article list in content/index.md ---------- */
+[data-has-hero] .sl-markdown-content .level-h3 {
+  margin-top: 48px;
+  margin-bottom: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-1);
+}
+[data-has-hero] .sl-markdown-content h3 {
+  font: 500 12px/1.4 var(--font-mono);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+[data-has-hero] .sl-markdown-content .level-h3 + ol {
+  margin-top: 0;
+  padding-inline-start: 56px;
+  list-style-type: decimal-leading-zero;
+}
+[data-has-hero] .sl-markdown-content .level-h3 + ol > li {
+  position: relative;
+  margin: 0;
+  padding: 16px 0;
+}
+/* Row rule spans the number column too. */
+[data-has-hero] .sl-markdown-content .level-h3 + ol > li::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 -56px;
+  border-bottom: 1px solid var(--border-1);
+}
+[data-has-hero] .sl-markdown-content .level-h3 + ol > li::marker {
+  font: 400 13px var(--font-mono);
+  color: var(--accent-text);
+}
+[data-has-hero] .sl-markdown-content .level-h3 + ol > li > a {
+  font: 400 22px/1.25 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--fg-1);
+  text-decoration: none;
+}
+[data-has-hero] .sl-markdown-content .level-h3 + ol > li > a:hover { color: var(--accent-hover); }
+
+/* ---------- Series sidebar ---------- */
+.sidebar-content {
+  font-family: var(--font-sans);
+}
+.sidebar-content .top-level > li > a,
+.sidebar-content summary .group-label .large {
+  font: 500 11px/1.4 var(--font-mono);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--fg-4);
+}
+.sidebar-content .top-level > li > a { color: var(--fg-2); }
+.sidebar-content summary { padding-block: 8px 4px; }
+.sidebar-content summary:hover .group-label .large { color: var(--fg-1); }
+.sidebar-content .caret { color: var(--fg-4); }
+.sidebar-content a {
+  border-radius: var(--radius-2);
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--fg-3);
+}
+.sidebar-content a:hover { color: var(--fg-1); }
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+  background: var(--surface-2);
+  color: var(--fg-1);
+  font-weight: 500;
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.sidebar-content ul ul { border-inline-start-color: var(--border-1); }
+.sl-menu-button {
+  inset-inline-end: var(--gutter) !important;
+  width: var(--control-h) !important;
+  height: var(--control-h) !important;
+  top: calc((var(--sl-nav-height) - var(--control-h)) / 2) !important;
+  border: 1px solid var(--border-1) !important;
+  border-radius: var(--radius-2) !important;
+  background: transparent !important;
+  color: var(--fg-2) !important;
+  box-shadow: none !important;
+}
+.sl-menu-button:hover { color: var(--fg-1) !important; border-color: var(--border-2) !important; }

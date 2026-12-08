@@ -1,19 +1,57 @@
 ---
-// Quaesitor page frame: sticky blurred header, a single content frame (the
-// series is navigated from the home index, the article rail and previous/next
-// links rather than a sidebar) and the site footer.
+// Page frame: sticky blurred header, Starlight's series sidebar (a popover
+// menu on small screens) restyled for the Quaesitor design, the content frame
+// and the site footer.
+import MobileMenuToggle from 'virtual:starlight/components/MobileMenuToggle';
+
+const { hasSidebar } = Astro.locals.starlightRoute;
 ---
 
 <div class="page">
   <header class="header"><slot name="header" /></header>
-  <div class="main-frame"><slot /></div>
-  <footer class="q-site-footer print:hidden">
-    <div class="q-site-footer-inner">
-      <span>quaesitor — independent threat research</span>
-      <span>Series and indicators published TLP:CLEAR</span>
-      <a href="https://starlight.astro.build">Built with Starlight</a>
-    </div>
-  </footer>
+  {
+    hasSidebar && (
+      <nav class="sidebar print:hidden" aria-label={Astro.locals.t('sidebarNav.accessibleLabel')}>
+        <MobileMenuToggle />
+        <script>
+          // Same behaviour as Starlight's own frame: the sidebar is a popover on
+          // small screens, with focus kept inside it while it is open.
+          class StarlightSidebarPane extends HTMLElement {
+            constructor() {
+              super();
+              const desktopMediaQuery = matchMedia('(min-width: 50em)');
+              const resetPopoverAttribute = () => {
+                this.popover = desktopMediaQuery.matches ? null : 'auto';
+              };
+              resetPopoverAttribute();
+              desktopMediaQuery.addEventListener('change', () => resetPopoverAttribute());
+              this.addEventListener('toggle', ({ newState }) => this.trapFocus(newState === 'open'));
+            }
+            trapFocus(shouldTrap: boolean) {
+              document.querySelectorAll<HTMLElement>('.main-frame, .sl-skip-link').forEach((el) => {
+                el.toggleAttribute('inert', shouldTrap);
+              });
+            }
+          }
+          customElements.define('sl-sidebar-pane', StarlightSidebarPane);
+        </script>
+        <sl-sidebar-pane popover="" id="starlight__sidebar" class="sidebar-pane">
+          <div class="sidebar-content">
+            <slot name="sidebar" />
+          </div>
+        </sl-sidebar-pane>
+      </nav>
+    )
+  }
+  <div class="main-frame">
+    <slot />
+    <footer class="q-site-footer print:hidden">
+      <div class="q-site-footer-inner">
+        <span>UNK_DeadDrop technical series</span>
+        <a href="https://starlight.astro.build">Built with Starlight</a>
+      </div>
+    </footer>
+  </div>
 </div>
 
 <style>
@@ -36,10 +74,50 @@
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
   }
+  :global([data-has-sidebar]) .header {
+    padding-inline-end: calc(var(--gutter) + var(--control-h) + 8px);
+  }
+
+  .sidebar-pane {
+    border: unset;
+    padding: unset;
+    height: unset;
+    color: unset;
+    position: fixed;
+    z-index: var(--sl-z-index-menu);
+    inset-block: var(--sl-nav-height) 0;
+    inset-inline-start: 0;
+    width: 100%;
+    background-color: var(--bg-page);
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+  }
+  .sidebar-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: max-content;
+    padding: 24px var(--gutter) 32px;
+  }
 
   .main-frame {
     flex: 1;
+    display: flex;
+    flex-direction: column;
     padding-top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height));
+  }
+  .main-frame > :first-child { flex: 1; }
+
+  @media (min-width: 50rem) {
+    :global([data-has-sidebar]) .header { padding-inline-end: var(--gutter); }
+    .sidebar-pane {
+      display: block;
+      width: var(--sl-sidebar-width);
+      border-inline-end: 1px solid var(--border-1);
+    }
+    :global([data-has-sidebar]) .main-frame {
+      padding-inline-start: var(--sl-sidebar-width);
+    }
   }
 
   .q-site-footer {

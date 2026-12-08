@@ -1,9 +1,8 @@
 ---
-// Home page from the design: statement hero, the latest article, then the
-// full research index with section filters. Rendered only on pages whose
-// frontmatter has a `hero` (the series overview).
+// Home page from the design: statement hero and the latest article. The
+// article list itself is written in content/index.md and follows below.
+// Rendered only on pages whose frontmatter has a `hero` (the series overview).
 import { getCollection } from 'astro:content';
-import { seriesGroups } from '../series.mjs';
 import { isoDate, readingMinutes } from '../lib/meta';
 
 const { data } = Astro.locals.starlightRoute.entry;
@@ -12,31 +11,22 @@ const [primary, ...secondary] = actions;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const docs = await getCollection('docs', (entry) => entry.id.startsWith('articles/'));
-const bySlug = new Map(docs.map((entry) => [entry.id.replace(/^articles\//, ''), entry]));
 
-const rows = seriesGroups.flatMap((group) =>
-  group.items.flatMap(([slug]) => {
-    const entry = bySlug.get(slug);
-    if (!entry) return [];
-    return [{
-      slug,
-      part: slug.slice(0, 2),
-      group,
-      href: `${base}/articles/${slug}/`,
-      title: entry.data.title,
-      dek: entry.data.description,
-      published: isoDate(entry.data.published) ?? isoDate(entry.data.lastUpdated instanceof Date ? entry.data.lastUpdated : undefined),
-      minutes: readingMinutes(entry.body)
-    }];
-  })
-);
+const rows = docs.map((entry) => ({
+  part: entry.id.slice('articles/'.length, 'articles/'.length + 2),
+  href: `${base}/${entry.id}/`,
+  title: entry.data.title,
+  dek: entry.data.description,
+  published: isoDate(entry.data.published),
+  minutes: readingMinutes(entry.body)
+}));
 
 // Most recently published part; the latest part number breaks ties.
 const latest = [...rows].sort((a, b) => (b.published ?? '').localeCompare(a.published ?? '') || b.part.localeCompare(a.part))[0];
 ---
 
 <section class="q-hero">
-  <p class="q-kicker">Independent threat research · UNK_DeadDrop</p>
+  <p class="q-kicker">UNK_DeadDrop technical series</p>
   <h1 id="_top" data-page-title>
     Artifact-led research into the people who <em>phish developers.</em>
   </h1>
@@ -73,49 +63,6 @@ const latest = [...rows].sort((a, b) => (b.published ?? '').localeCompare(a.publ
     </a>
   )
 }
-
-<section class="q-index" aria-labelledby="all-research">
-  <div class="q-index-head">
-    <h2 id="all-research">All research</h2>
-    <div class="q-filters" role="group" aria-label="Filter by section">
-      <button type="button" data-filter="all" aria-pressed="true">All <span>{rows.length}</span></button>
-      {seriesGroups.map((group) => (
-        <button type="button" data-filter={group.key} aria-pressed="false">
-          {group.label} <span>{group.items.length}</span>
-        </button>
-      ))}
-    </div>
-  </div>
-  <ol class="q-rows">
-    {rows.map((row) => (
-      <li data-group={row.group.key}>
-        <a href={row.href}>
-          <span class="q-row-meta">
-            <span class="q-row-part">Part {row.part}</span>
-            <span>{row.published}</span>
-          </span>
-          <span class="q-row-text">
-            <span class="q-row-title">{row.title}</span>
-            <span class="q-row-dek">{row.dek}</span>
-          </span>
-          <span class="q-row-time">{row.minutes} min</span>
-        </a>
-      </li>
-    ))}
-  </ol>
-</section>
-
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.q-filters [data-filter]');
-  const rows = document.querySelectorAll<HTMLElement>('.q-rows > li');
-  buttons.forEach((button) =>
-    button.addEventListener('click', () => {
-      const key = button.dataset.filter;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-      rows.forEach((row) => (row.hidden = key !== 'all' && row.dataset.group !== key));
-    })
-  );
-</script>
 
 <style>
   .q-hero {
@@ -231,103 +178,11 @@ const latest = [...rows].sort((a, b) => (b.published ?? '').localeCompare(a.publ
     color: var(--accent-text);
   }
 
-  .q-index { padding-top: 64px; }
-  .q-index-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 16px 24px;
-    padding-bottom: 16px;
-  }
-  .q-index-head h2 {
-    margin: 0;
-    font: 400 28px/1.1 var(--font-display);
-    letter-spacing: -0.01em;
-    color: var(--fg-1);
-  }
-  .q-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    margin-inline-start: auto;
-  }
-  .q-filters button {
-    padding: 4px 0;
-    border: 0;
-    background: none;
-    font: 500 13px/1 var(--font-sans);
-    color: var(--fg-4);
-    text-underline-offset: 6px;
-    cursor: pointer;
-  }
-  .q-filters button span {
-    font: 400 12px var(--font-mono);
-    color: var(--fg-4);
-  }
-  .q-filters button:hover { color: var(--fg-2); }
-  .q-filters button[aria-pressed='true'] {
-    color: var(--fg-1);
-    text-decoration: underline;
-  }
-
-  .q-rows {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--border-1);
-  }
-  .q-rows li { margin: 0; }
-  .q-rows li[hidden] { display: none; }
-  .q-rows a {
-    display: grid;
-    grid-template-columns: 110px minmax(0, 1fr) auto;
-    gap: 8px 32px;
-    align-items: baseline;
-    padding: 24px 0;
-    border-bottom: 1px solid var(--border-1);
-    color: inherit;
-    text-decoration: none;
-  }
-  .q-row-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font: 400 13px/1.4 var(--font-mono);
-    color: var(--fg-4);
-  }
-  .q-row-part { color: var(--accent-text); }
-  .q-row-text {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-width: 0;
-  }
-  .q-row-title {
-    font: 400 24px/1.2 var(--font-display);
-    letter-spacing: -0.01em;
-    color: var(--fg-1);
-    transition: color var(--dur-2) var(--ease-out);
-  }
-  .q-rows a:hover .q-row-title { color: var(--accent-hover); }
-  .q-row-dek {
-    font: 400 16px/1.55 var(--font-serif);
-    color: var(--fg-3);
-    text-wrap: pretty;
-  }
-  .q-row-time {
-    font: 400 13px/1.4 var(--font-mono);
-    color: var(--fg-4);
-  }
-
   @media (max-width: 40rem) {
     .q-hero { padding: 56px 0 48px; }
-    .q-rows a { grid-template-columns: minmax(0, 1fr); }
-    .q-row-meta { flex-direction: row; gap: 12px; }
-    .q-row-time { display: none; }
-    .q-row-title { font-size: 21px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .q-button, .q-latest h2, .q-row-title { transition: none; }
+    .q-button, .q-latest h2 { transition: none; }
   }
 </style>

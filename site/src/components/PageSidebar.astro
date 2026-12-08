@@ -1,15 +1,11 @@
 ---
-// Left rail on wide screens: back link, numbered contents, the other parts of
-// the same section and a print link. Narrow screens keep Starlight's compact
-// contents bar under the header.
+// Contents rail on wide screens: numbered contents and a print link. Narrow
+// screens keep Starlight's compact contents bar under the header.
 import MobileTableOfContents from 'virtual:starlight/components/MobileTableOfContents';
 import TableOfContents from 'virtual:starlight/components/TableOfContents';
-import { articleInfo } from '../lib/meta';
 
 const { toc, id } = Astro.locals.starlightRoute;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const article = articleInfo(id.replace(/\/$/, ''));
-const group = article?.group;
+const isArticle = id.startsWith('articles/');
 ---
 
 {
@@ -19,32 +15,12 @@ const group = article?.group;
         <MobileTableOfContents />
       </div>
       <div class="q-rail sl-hidden lg:sl-block">
-        <a class="q-back" href={`${base}/`}>← All research</a>
         <p class="q-rail-label">Contents</p>
         <div class="q-toc">
           <TableOfContents />
         </div>
 
-        {group && (
-          <nav class="q-rail-section" aria-label={`Section: ${group.label}`}>
-            <p class="q-rail-label">{group.label}</p>
-            <ul>
-              {group.items.map(([slug, label]) => (
-                <li>
-                  <a
-                    href={`${base}/articles/${slug}/`}
-                    aria-current={slug === article?.slug ? 'page' : undefined}
-                  >
-                    <span>{slug.slice(0, 2)}</span>
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
-
-        <button class="q-print" type="button" data-print>Print {article ? 'article' : 'page'}</button>
+        <button class="q-print" type="button" data-print>Print {isArticle ? 'article' : 'page'}</button>
       </div>
     </>
   )
@@ -62,14 +38,6 @@ const group = article?.group;
   @media (min-width: 72rem) {
     .q-rail { display: flex; }
   }
-  .q-back {
-    font: 500 13px/1 var(--font-sans);
-    color: var(--fg-3);
-    text-decoration: none;
-    margin-bottom: 28px;
-  }
-  .q-back:hover { color: var(--fg-1); }
-
   .q-rail-label {
     margin: 0 0 6px;
     font: 500 11px/1 var(--font-mono);
@@ -108,31 +76,6 @@ const group = article?.group;
   .q-toc :global(a:hover) { color: var(--fg-2); }
   .q-toc :global(a[aria-current='true']) { color: var(--fg-1); }
   .q-toc :global(a[aria-current='true']::before) { color: var(--accent-text); }
-
-  .q-rail-section {
-    margin-top: 32px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border-1);
-  }
-  .q-rail-section ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .q-rail-section a {
-    display: flex;
-    gap: 10px;
-    padding: 5px 0;
-    font: 400 13px/1.35 var(--font-sans);
-    color: var(--fg-4);
-    text-decoration: none;
-  }
-  .q-rail-section a span {
-    font: 400 12px/1.5 var(--font-mono);
-  }
-  .q-rail-section a:hover { color: var(--fg-2); }
-  .q-rail-section a[aria-current='page'] { color: var(--fg-1); }
-  .q-rail-section a[aria-current='page'] span { color: var(--accent-text); }
 
   .q-print {
     margin-top: 28px;

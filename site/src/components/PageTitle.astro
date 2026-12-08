@@ -1,51 +1,25 @@
 ---
 // Report header from the design: a mono metadata line, a serif title, an
-// italic standfirst and a hairline-separated line of series details.
-import { articleInfo, isoDate, readingMinutes } from '../lib/meta';
-import { seriesGroups } from '../series.mjs';
+// italic standfirst and, for articles, the series section.
+import { articleInfo, readingMinutes } from '../lib/meta';
 
 // Starlight links the contents' "Overview" entry to this id.
 const PAGE_TITLE_ID = '_top';
-const totalParts = seriesGroups.reduce((sum, group) => sum + group.items.length, 0);
 
-const { entry, id, lastUpdated } = Astro.locals.starlightRoute;
-const article = articleInfo(id.replace(/\/$/, ''));
-const published = isoDate(entry.data.published);
-const updated = isoDate(lastUpdated);
-const minutes = readingMinutes(entry.body);
-
+const { entry, id, sidebar } = Astro.locals.starlightRoute;
+const article = articleInfo(id.replace(/\/$/, ''), sidebar);
 const meta = article
-  ? [`Part ${article.part} of ${totalParts}`, published, `${minutes} min read`, 'TLP:CLEAR']
-  : [id.startsWith('about') ? 'About' : 'Reference', updated && `Updated ${updated}`, 'TLP:CLEAR'];
+  ? [`Part ${article.part} of ${article.totalParts}`, `${readingMinutes(entry.body)} min read`]
+  : [id.startsWith('about') ? 'About' : 'Reference'];
 ---
 
 <header class="q-title">
-  <p class="q-meta">{meta.filter(Boolean).join(' · ')}</p>
+  <p class="q-meta">{meta.join(' · ')}</p>
   <h1 id={PAGE_TITLE_ID}>{entry.data.title}</h1>
   {entry.data.description && <p class="q-standfirst">{entry.data.description}</p>}
-  {
-    article && (
-      <p class="q-details">
-        {article.group && (
-          <>
-            Section <span>{article.group.label}</span>
-            {' · '}
-          </>
-        )}
-        {published && (
-          <>
-            Published <time datetime={published}>{published}</time>
-            {' · '}
-          </>
-        )}
-        {updated && (
-          <>
-            Updated <time datetime={updated}>{updated}</time>
-          </>
-        )}
-      </p>
-    )
-  }
+  {article?.section && (
+    <p class="q-details">UNK_DeadDrop series · Section <span>{article.section}</span></p>
+  )}
 </header>
 
 <style>
@@ -77,8 +51,7 @@ const meta = article
     font: 400 14px/1.7 var(--font-sans);
     color: var(--fg-3);
   }
-  .q-details span,
-  .q-details time {
+  .q-details span {
     font-family: var(--font-mono);
     font-size: 13px;
     color: var(--fg-1);

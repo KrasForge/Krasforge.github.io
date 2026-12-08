@@ -28,6 +28,6 @@ For a custom domain, set `SITE_URL` and `BASE_PATH` in the workflow environment 
 
 ## Design
 
-The site uses the Quaesitor design system: ink and bone surfaces with a single signal-green accent, Newsreader for reading, Geist for interface text and Geist Mono for evidence, labels and dates. The tokens are in `src/styles/quaesitor-tokens.css` and their application to Starlight is in `src/styles/custom.css`. Starlight's light theme uses the design system's paper scope.
+The site uses the Quaesitor design system: ink and bone surfaces with a single signal-green accent, Newsreader for reading, Geist for interface text and Geist Mono for evidence, labels and dates. The typefaces are self-hosted from the `@fontsource-variable` packages, so pages make no font requests to third parties. The tokens are in `src/styles/quaesitor-tokens.css` and their application to Starlight is in `src/styles/custom.css`. Starlight's light theme uses the design system's paper scope.
 
-The layout comes from component overrides in `src/components/`: the header, a page frame without the Starlight sidebar, a left contents rail for articles, the report-style page title, the home index (`Hero.astro`) and previous/next links. The series order and section names live in `src/series.mjs`, which feeds both the home index and Starlight's navigation data.
+The layout comes from component overrides in `src/components/`: the header, the page frame (series sidebar and site footer), a contents rail beside articles, the report-style page title, the home hero (`Hero.astro`), and the page footer with publication dates and previous/next links. The sidebar in `astro.config.mjs` and the article list in `content/index.md` remain the hand-written sources for the series order.

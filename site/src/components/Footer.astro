@@ -1,6 +1,8 @@
 ---
-// End of a page: previous and next entries in reading order. Dates moved to
-// the page header; the site footer lives in PageFrame.
+// End of a page: publication and update dates, then previous and next
+// entries in reading order. The site footer lives in PageFrame.
+import LastUpdated from 'virtual:starlight/components/LastUpdated';
+
 const { pagination, entry } = Astro.locals.starlightRoute;
 const { prev, next } = pagination;
 const strip = (label: string) => label.replace(/^\d+\.\s*/, '');
@@ -8,30 +10,50 @@ const partOf = (href: string) => href.match(/\/articles\/(\d{2})-/)?.[1];
 ---
 
 {
-  !entry.data.hero && (prev || next) && (
-    <nav class="q-pager print:hidden" aria-label="Series">
-      {prev ? (
-        <a href={prev.href} rel="prev">
-          <span class="q-pager-label">← Previous{partOf(prev.href) && ` · Part ${partOf(prev.href)}`}</span>
-          <span class="q-pager-title">{strip(prev.label)}</span>
-        </a>
-      ) : <span />}
-      {next && (
-        <a href={next.href} rel="next" class="q-pager-next">
-          <span class="q-pager-label">Next{partOf(next.href) && ` · Part ${partOf(next.href)}`} →</span>
-          <span class="q-pager-title">{strip(next.label)}</span>
-        </a>
+  !entry.data.hero && (
+    <footer class="q-page-footer">
+      <div class="q-dates">
+        <LastUpdated />
+      </div>
+      {(prev || next) && (
+        <nav class="q-pager print:hidden" aria-label="Series">
+          {prev ? (
+            <a href={prev.href} rel="prev">
+              <span class="q-pager-label">← Previous{partOf(prev.href) && ` · Part ${partOf(prev.href)}`}</span>
+              <span class="q-pager-title">{strip(prev.label)}</span>
+            </a>
+          ) : <span />}
+          {next && (
+            <a href={next.href} rel="next" class="q-pager-next">
+              <span class="q-pager-label">Next{partOf(next.href) && ` · Part ${partOf(next.href)}`} →</span>
+              <span class="q-pager-title">{strip(next.label)}</span>
+            </a>
+          )}
+        </nav>
       )}
-    </nav>
+    </footer>
   )
 }
 
 <style>
+  .q-dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 32px;
+    margin-top: 64px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-1);
+    font: 400 13px/1.6 var(--font-mono);
+    color: var(--fg-4);
+  }
+  .q-dates :global(p) { margin: 0; }
+  .q-dates :global(time) { color: var(--fg-2); }
+
   .q-pager {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: 16px 32px;
-    margin-top: 72px;
+    margin-top: 40px;
     padding-top: 24px;
     border-top: 1px solid var(--border-1);
   }
