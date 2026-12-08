@@ -30,7 +30,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Ilja Krasnjanski',
-      description: 'Ilja Krasnjanski (KrasForge), independent security researcher: investigations, papers and detection tools.',
+      description: 'Ilja Krasnjanski (Quaesitor), independent security researcher: investigations, papers and detection tools.',
       favicon: 'favicon.svg',
       head: [...themeHead, ...analyticsHead],
       customCss: [

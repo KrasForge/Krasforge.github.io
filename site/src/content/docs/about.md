@@ -1,10 +1,10 @@
 ---
 title: About me
-description: Ilja Krasnjanski, independent security researcher publishing as KrasForge. Writing, papers, tools and contact.
+description: Ilja Krasnjanski, independent security researcher publishing as Quaesitor. Writing, papers, tools and contact.
 template: splash
 hero:
   title: Ilja Krasnjanski
-  tagline: I'm an independent security researcher publishing as KrasForge. I study developer recruitment lures, malware and detection methods, and publish the evidence behind each finding.
+  tagline: I'm an independent security researcher publishing as Quaesitor. I study developer recruitment lures, malware and detection methods, and publish the evidence behind each finding.
   actions:
     - text: Read the blog
       link: /

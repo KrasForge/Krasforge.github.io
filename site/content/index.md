@@ -65,4 +65,4 @@ The published material excludes raw contact databases, credentials, and a comple
 
 ## About the author
 
-Ilja Krasnjanski is an independent security researcher publishing as KrasForge. He studies developer recruitment lures, malware and detection methods. [More about the author](__BASE_PATH__/about/).
+Ilja Krasnjanski is an independent security researcher publishing as Quaesitor. He studies developer recruitment lures, malware and detection methods. [More about the author](__BASE_PATH__/about/).
