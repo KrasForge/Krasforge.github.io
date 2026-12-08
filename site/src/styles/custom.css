@@ -456,23 +456,25 @@ mobile-starlight-toc .isMobile a {
 [data-has-hero] .sl-markdown-content .level-h3 + ol > li > a:hover { color: var(--accent-hover); }
 
 /* ---------- Series sidebar ---------- */
+/* Entries in the reading serif, group labels in the interface sans; no rules
+   or accent bars, the current page is marked by its background alone. */
 .sidebar-content {
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
 }
 .sidebar-content .top-level > li > a,
 .sidebar-content summary .group-label .large {
-  font: 500 11px/1.4 var(--font-mono);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--fg-4);
+  font: 600 13px/1.4 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-2);
 }
-.sidebar-content .top-level > li > a { color: var(--fg-2); }
 .sidebar-content summary { padding-block: 8px 4px; }
 .sidebar-content summary:hover .group-label .large { color: var(--fg-1); }
 .sidebar-content .caret { color: var(--fg-4); }
 .sidebar-content a {
   border-radius: var(--radius-2);
-  font-size: 14px;
+  font-family: var(--font-serif);
+  font-size: 16px;
   line-height: 1.35;
   color: var(--fg-3);
 }
@@ -483,9 +485,10 @@ mobile-starlight-toc .isMobile a {
   background: var(--surface-2);
   color: var(--fg-1);
   font-weight: 500;
-  box-shadow: inset 2px 0 0 var(--accent);
+  box-shadow: none;
 }
-.sidebar-content ul ul { border-inline-start-color: var(--border-1); }
+.sidebar-content ul ul,
+.sidebar-content ul ul li { border-inline-start: none; }
 .sl-menu-button {
   inset-inline-end: var(--gutter) !important;
   width: var(--control-h) !important;
