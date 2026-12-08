@@ -24,7 +24,8 @@ title: UNK_DeadDrop technical series
 description: Twenty-four articles tracing developer-targeted recruitment malware from delivery artifacts through collection, infrastructure, personas, attribution and the separate PolinRider operation.
 template: splash
 hero:
-  tagline: An artifact-led investigation of developer-targeted phishing and its supporting collection infrastructure.
+  title: From three phishing emails <em>to two operations.</em>
+  tagline: Twenty-four articles following developer-targeted recruitment malware through its lures, collection tooling, infrastructure and personas, with detections built from the retained artifacts.
   actions:
     - text: Start with Part 1
       link: /UNK_DeadDrop/articles/01-clickfix-clipboard-manipulation/

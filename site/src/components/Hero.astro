@@ -6,7 +6,7 @@ import { getCollection } from 'astro:content';
 import { isoDate, readingMinutes } from '../lib/meta';
 
 const { data } = Astro.locals.starlightRoute.entry;
-const { tagline, actions = [] } = data.hero || {};
+const { title = data.title, tagline, actions = [] } = data.hero || {};
 const [primary, ...secondary] = actions;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -27,9 +27,7 @@ const latest = [...rows].sort((a, b) => (b.published ?? '').localeCompare(a.publ
 
 <section class="q-hero">
   <p class="q-kicker">UNK_DeadDrop technical series</p>
-  <h1 id="_top" data-page-title>
-    Artifact-led research into the people who <em>phish developers.</em>
-  </h1>
+  <h1 id="_top" data-page-title set:html={title} />
   {tagline && <p class="q-hero-dek" set:html={tagline} />}
   {
     actions.length > 0 && (
@@ -87,7 +85,7 @@ const latest = [...rows].sort((a, b) => (b.published ?? '').localeCompare(a.publ
     color: var(--fg-1);
     text-wrap: balance;
   }
-  .q-hero h1 em {
+  .q-hero h1 :global(em) {
     font-style: italic;
     color: var(--accent-text);
   }

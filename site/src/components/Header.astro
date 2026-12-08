@@ -1,6 +1,7 @@
 ---
 // Header: series wordmark, section navigation, search, theme and GitHub.
-// On small screens Starlight's menu button (in PageFrame) opens the sidebar.
+// On small screens Starlight's menu button (in PageFrame) opens the sidebar;
+// pages without a sidebar (the home page) get a small menu of the same links.
 import Search from 'virtual:starlight/components/Search';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import { Icon } from '@astrojs/starlight/components';
@@ -16,7 +17,7 @@ const headerNav = [
 ];
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const { id } = Astro.locals.starlightRoute;
+const { id, hasSidebar } = Astro.locals.starlightRoute;
 const entryId = id === '' ? 'index' : id.replace(/\/$/, '');
 const nav = headerNav.map((item) => ({
   ...item,
@@ -42,8 +43,41 @@ const nav = headerNav.map((item) => ({
     <a class="q-icon-button q-github" href={githubUrl} aria-label="GitHub repository">
       <Icon name="github" size="18px" />
     </a>
+    {!hasSidebar && (
+    <details class="q-menu">
+        <summary class="q-icon-button" aria-label="Menu">
+          <Icon name="bars" size="20px" class="q-menu-open" />
+          <Icon name="close" size="20px" class="q-menu-close" />
+        </summary>
+        <div class="q-menu-panel">
+          <nav aria-label="Site (mobile)">
+            {nav.map((item) => (
+              <a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a>
+            ))}
+            <a href={githubUrl}>GitHub</a>
+          </nav>
+          <div class="q-menu-theme"><ThemeSelect /></div>
+        </div>
+      </details>
+    )}
   </div>
 </div>
+
+<script>
+  // Close the mobile menu on outside click or Escape.
+  const menu = document.querySelector<HTMLDetailsElement>('.q-menu');
+  if (menu) {
+    window.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>
 
 <style>
   .q-header {
@@ -114,10 +148,38 @@ const nav = headerNav.map((item) => ({
     .q-header { gap: 16px; }
   }
 
+  .q-menu summary { list-style: none; }
+  .q-menu summary::-webkit-details-marker { display: none; }
+  .q-menu-close { display: none; }
+  .q-menu[open] .q-menu-open { display: none; }
+  .q-menu[open] .q-menu-close { display: block; }
+  .q-menu-panel {
+    position: fixed;
+    inset: var(--sl-nav-height) 0 auto 0;
+    padding: 8px var(--gutter) 24px;
+    background: var(--bg-page);
+    border-bottom: 1px solid var(--border-1);
+    box-shadow: var(--shadow-2);
+  }
+  .q-menu-panel nav {
+    display: flex;
+    flex-direction: column;
+  }
+  .q-menu-panel nav a {
+    font: 500 17px/1 var(--font-sans);
+    color: var(--fg-3);
+    text-decoration: none;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-1);
+  }
+  .q-menu-panel nav a[aria-current='page'] { color: var(--fg-1); }
+  .q-menu-theme { margin-top: 16px; }
+
   @media (min-width: 50rem) {
     .q-nav { display: flex; }
     .q-theme,
     .q-github { display: inline-grid; }
     .q-theme { display: block; }
+    .q-menu { display: none; }
   }
 </style>
