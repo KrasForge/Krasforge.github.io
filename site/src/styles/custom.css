@@ -357,16 +357,14 @@ mobile-starlight-toc nav {
 mobile-starlight-toc summary {
   padding-inline: var(--gutter);
   border-bottom-color: var(--border-1);
-  font: 400 13px/1 var(--font-sans);
+  font: 400 15px/1 var(--font-serif);
 }
 mobile-starlight-toc .toggle {
   border-color: var(--border-1);
   border-radius: var(--radius-2);
   background: transparent;
-  font: 500 11px/1 var(--font-mono);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--fg-3);
+  font: 600 13px/1 var(--font-sans);
+  color: var(--fg-2);
 }
 mobile-starlight-toc .display-current { color: var(--fg-1); }
 mobile-starlight-toc .dropdown {
@@ -376,7 +374,7 @@ mobile-starlight-toc .dropdown {
 mobile-starlight-toc .isMobile a {
   padding-inline: var(--gutter);
   border-top-color: var(--border-1);
-  font: 400 15px/1.35 var(--font-sans);
+  font: 400 16px/1.35 var(--font-serif);
   color: var(--fg-3);
 }
 
