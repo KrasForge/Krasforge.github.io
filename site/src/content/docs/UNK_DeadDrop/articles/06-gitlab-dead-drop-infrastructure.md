@@ -84,7 +84,7 @@ The certificate for `api.domatisc[.]ink` was issued on 26 May, the morning the d
 
 That independent clock matters because the operators control the repository. Commit dates and author fields are arbitrary strings that neither git nor the platform verifies. The commit history records the first three hosts at 01:57 UTC on 26 May and the switch to `api.` subdomains at 02:17, five commits within about half an hour. Certificate issuance is logged by third parties, and it lines up with that sequence, which is what lets the commit-derived timeline and the addresses inside those commits carry weight. The same logs show that the generations overlapped rather than replaced one another cleanly: `api.domatisc[.]ink` received a new certificate on 22 June, about three weeks after the alternative file appeared.
 
-The server side came up the same morning. The operators' first Overlord server generated its self-signed certificate at 04:00:32 UTC on 26 May, about two hours after the first dead-drop commits, on `45.61.162[.]155` at RouterHosting (AS14956). [Part 16](../16-control-layer-after-october/) explains how that certificate names its own host.
+The server side came up the same morning. The operators' first Overlord server generated its self-signed certificate at 04:00:32 UTC on 26 May, about two hours after the first dead-drop commits, on `45.61.162[.]155` at Advin Services (AS206216). [Part 16](../16-control-layer-after-october/) explains how that certificate names its own host.
 
 ### The alternative file was never maintained
 
@@ -171,7 +171,7 @@ The July observations associated three addresses with distinct roles:
 
 These roles describe the recorded periods, but the first address proved durable. In November `api.cerysoi[.]ink`, the host the third repository names, was served from `207.241.172[.]222` as well.
 
-All three addresses, and every other serving and command address I observed from July to November, sit with one provider, Advin Services, across its two autonomous systems AS22295 and AS206216. The operators' first Overlord server stood at another provider from 26 May. Advin is ordinary shared hosting, so that concentration organizes a provider request but does not prove control of a range.
+All three addresses, and every other serving and command address I observed from July to November, sit with one provider, Advin Services, across its two autonomous systems AS22295 and AS206216. The operators' first Overlord server was there from 26 May: RIPEstat routing history shows AS206216 originating `45.61.162[.]0/24` throughout May 2026, and RouterHosting (AS14956) originates the prefix only from 19 August. Advin is ordinary shared hosting, so that concentration organizes a provider request but does not prove control of a range.
 
 ### The SSH host-key search found no new address
 

@@ -151,7 +151,7 @@ The operators changed the wording, the crown icon, an inline favicon, an added B
 
 A framework-level fingerprint does not find the operator. Faceting the crown-logo login markup returned twenty-three hosts of the public framework on dynamic-DNS names and hobbyist hosting, none of them the operator's.
 
-The address `142.248.82[.]155`, found through a panel-title search with no domain pointing at it, is a second production Overlord server. Its port 5173 is Overlord's own production default, not a sign of a staging role. Its self-signed certificate, `O=Google, OU=IT, CN=localhost`, is the framework's March template with the organization edited. The framework's certificate generator adds every address of the machine's own interfaces, so its alternative name `45.61.162[.]155` shows that the server was first stood up on that RouterHosting address on 26 May and later moved, certificate and all.
+The address `142.248.82[.]155`, found through a panel-title search with no domain pointing at it, is a second production Overlord server. Its port 5173 is Overlord's own production default, not a sign of a staging role. Its self-signed certificate, `O=Google, OU=IT, CN=localhost`, is the framework's March template with the organization edited. The framework's certificate generator adds every address of the machine's own interfaces, so its alternative name `45.61.162[.]155` shows that the server was first stood up on that address on 26 May and later moved, certificate and all. That first address was also Advin's: AS206216 originated its prefix in May, and RouterHosting (AS14956) only from 19 August.
 
 ### A persistent agent token
 
@@ -230,7 +230,7 @@ Every serving and command address of the estate that I observed from July to Nov
 - The launcher host `193.160.32[.]10`.
 - The back-office dashboard from 29 June.
 
-Before July the picture differed. The first Overlord server stood at RouterHosting (AS14956) from 26 May, and the dashboard spent about three weeks at Liga Hosting from 8 June before moving to Advin on 29 June.
+Before July only the dashboard broke the pattern. The first Overlord server was at Advin from 26 May, while the dashboard spent about three weeks at Liga Hosting from 8 June before moving to Advin on 29 June.
 
 ### Fronting leaked the origins
 
