@@ -143,7 +143,7 @@ Preserve the package and project configuration together. A VSIX hash identifies 
 
 The token is also the most durable link I found. The same server-side agent token appears in the settings of a repository pushed on 19 May and in an agent log line quoted by a developer targeted in a different campaign six days later. That places one server instance behind both. The token in the newest stage-three build is still byte-identical.
 
-The same independent write-up, from a sample two months older than mine, corroborated much of the chain from outside: the C2 address and port, the implant's module path and embedded WebAssembly runtime, the disabled TLS verification, the masquerading extension identity and activation event, the macOS fake password prompt, the wallet and credential target list, the folder-open task with workspace trust suppressed, and the hosting provider. A reused server-side credential is a stronger link than shared hosting, because it is the operator's own configuration and survives exactly the rotations that break indicator-based links.
+The same independent write-up, from a sample two months older than mine, corroborated much of the chain from outside: the C2 address and port, the implant's module path and embedded WebAssembly runtime, the disabled TLS verification, the masquerading extension identity and activation event, the macOS fake password prompt, the wallet and credential target list, the folder-open task with its attempted trust suppression, and the hosting provider. A reused server-side credential is a stronger link than shared hosting, because it is the operator's own configuration and survives exactly the rotations that break indicator-based links.
 
 ### Native agents for macOS and Linux
 
