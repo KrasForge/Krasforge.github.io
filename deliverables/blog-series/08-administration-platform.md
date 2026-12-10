@@ -130,7 +130,7 @@ No transaction records accompanied the frontend, and the client could not have y
 
 *Figure 4. The client decides who may drain but not where the funds go. A single claim sends only an address id, and Claim All asks to send every balance "to the claim recipients in .env" on the server.*
 
-The routes that need no victim are exhausted as well. No public source has published a receiving address for this operation. The campaign's domains and the operator wallets I knew returned no hits in the public scam and phishing databases I could query, and the published indicator sets carry no address. Searches for 2026 Bittensor coldkey drains found only the compromised PyPI `bittensor` package of July 2024, a different vector at a different time. Any route to the receiving address now starts from a confirmed victim wallet.
+The routes that need no victim are exhausted as well. No public source has published a receiving address for this operation. The campaign's domains and the operator wallets I knew returned no hits in the public scam and phishing databases I could query, and the published indicator sets carry no address. Searches for 2026 Bittensor coldkey drains found only compromised PyPI packages: `bittensor` in July 2024, and [`bittensor-wallet` 4.0.2](https://www.stepsecurity.io/blog/bittensor-wallet-4-0-2-compromised-on-pypi---backdoor-exfiltrates-private-keys), live for about 48 hours from 15 March 2026 with a backdoor that exfiltrated private keys. Both are different vectors, and neither yields a receiving address for this operation. Any route to the receiving address now starts from a confirmed victim wallet.
 
 ### The mail side turns the list into conversations
 

@@ -68,7 +68,7 @@ Code search separates two kinds of marker. The campaign-specific ones, the setti
 
 I checked the negatives structurally. Thirty-seven candidates from broader queries were each verified by fetching the tree and checking for a folder-open task together with a staging payload, and all were clean. A later sweep with authentication covered 166 repositories across six accounts and flagged three, two of which were ordinary Solidity editor settings. An earlier sweep without authentication had hit the rate limit after a few requests and returned "tree unavailable" for about 150 of 160 repositories, an answer that looks the same as "clean" in the output.
 
-A file-tree sweep of all 172 public repositories of the five live operator accounts, at path level, found the kit only in the two known weaponized GitHub repositories. A payload inside an innocuously named source file or an archive would not show at path level, and accounts that went private or were deleted are outside that sweep.
+A file-tree sweep of all 172 public repositories of the five live operator accounts, at path level, found the folder-open kit only in the two known weaponized GitHub repositories. The third repository with a delivery kit, the ECHOES branch of [Part 9](09-echoes-lineage-image-provenance.md), delivers a lure archive rather than a folder-open task. A payload inside an innocuously named source file or an archive would not show at path level, and accounts that went private or were deleted are outside that sweep.
 
 The repository route also reached further than these copies. The operator's mail toolkit names two more campaigns whose codenames correspond to real companies, impersonated with their own taglines, logos and marketing figures. Both delivered through a repository presented as a take-home assignment on a second delivery account not seen anywhere else, which now returns 404 along with both repositories. The sender configuration names one of them as the current project and carries per-campaign tracking columns for both, so they were run, not planned. Their repository contents were never captured, so that they used the folder-open technique is a strong inference, not a finding.
 
@@ -222,9 +222,10 @@ The repository's `.gitignore` also excludes `.vscode/`. The copy with the folder
 
 That split holds across the operator's public estate. Of 172 public repositories across five live operator accounts:
 
-- three were weaponized;
+- three carried delivery kits: the two folder-open copies above and the ECHOES branch in [Part 9](09-echoes-lineage-image-provenance.md);
 - three were clean take-home bait;
 - five were lure funnels;
+- one held the harvesting and sending toolkit of [Part 7](07-developer-target-harvesting.md);
 - seven were seeding forks;
 - the remaining 153 credibility props showed no indicator in two content sweeps.
 

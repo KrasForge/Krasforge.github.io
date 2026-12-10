@@ -289,7 +289,7 @@ Read together, the outside reports confirm the core chain, each for part of it:
 | [Hopkins](https://brhopkins.uk/posts/foxtopia/) | The GitLab dead drop and the in-memory AES-256-GCM stage, from a JavaScript stage rather than the Go binaries |
 | [SafeDep](https://safedep.io/blog/antd-img-crop-forged-commit-overlord-stealer) | The ClickFix branch, the stage three behind the dead drop, the Go agent and the October addresses |
 
-None documents the administration panel, and Hopkins and SafeDep build on Proofpoint's cluster definition without adding independent attribution. Everything after July is in my record only: the rebranded panel on three hosts, the Cortex console, the August to October lure families, the targeting databases and the build-host signals.
+None documents the administration panel, and Hopkins and SafeDep build on Proofpoint's cluster definition without adding independent attribution. Outside those reports, five post-July areas are in my record only: the rebranded panel on three hosts, the Cortex console, the August to October lure families, the targeting databases and the build-host signals.
 
 ### Re-deriving third-party indicators
 
@@ -313,7 +313,7 @@ The shared markers make this a probable continuation lead, and the `deepfake_gua
 - Missing send logs and endpoint records prevent a count of recipients contacted or systems compromised.
 - The infrastructure observations are dated associations on a shared-hosting provider, and the July observations have not been refreshed since 24 July.
 - The integration of the targeting pools, mail system and wallet workflow remains unverified.
-- The `1030109` link rests on self-asserted DNS and git strings, and the D2S and Category Labs clusters each rest on one or two observation paths.
+- The `1030109` link rests mainly on self-asserted DNS and git strings. The exception is `apollo1030109@gmail[.]com`, which matches GitLab's avatar hash for the dead-drop account's registered e-mail address. The D2S and Category Labs clusters each rest on one or two observation paths.
 
 ## Conclusion
 

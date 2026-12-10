@@ -183,7 +183,7 @@ The evaluated engine identifies the decoder variant from its syntax, reimplement
 - For the extension, it reaches rotation 391 and decodes 2,139 of 2,140 call sites.
 - For the bootstrap, it reaches rotation 261 and decodes 15 of 17.
 
-These agree with the manually established rotations without executing the extension. The revised engine described below goes further on the same files: 4,048 of 4,048 call sites in the extension and 1,038 of 1,038 in the bootstrap. The decoder also refuses to run unless two independent anchors decode to the expected module names, so a rotation that merely reads as text is not enough.
+These agree with the manually established rotations without executing the extension. The revised engine described below goes further on the same files: 4,048 of 4,048 call sites in the extension and 1,038 of 1,038 in the bootstrap. The totals are larger because the newer engine follows decoder calls made through aliases and object members, which the evaluated engine did not recognize as call sites at all; the files are the same. The decoder also refuses to run unless two independent anchors decode to the expected module names, so a rotation that merely reads as text is not enough.
 
 Recovered strings become available to other rules, including calls whose module names are hidden behind decoders. If the checksum cannot be solved, a printable-consensus heuristic may help. Otherwise the array remains unresolved.
 
@@ -234,7 +234,7 @@ A tool that matches a decoder's shape is exact until the shape changes. After th
 
 ### Bypass test and hardening
 
-A later test replaced `push(shift())` rotation with `splice`. It was one of nineteen single-change variants I wrote against my own rules, of which eighteen evaded or degraded the evaluated engine. The evaluated engine missed the loop and incorrectly accepted rotation zero.
+A later test replaced `push(shift())` rotation with `splice`. It was one of nineteen single-change variants I wrote against my own rules, which with four baseline fixtures make twenty-three fixtures in total. Eighteen of the nineteen variants evaded or degraded the evaluated engine. The evaluated engine missed the loop and incorrectly accepted rotation zero.
 
 A hardened engine now recognizes more rotation steps and accepts stored order only when the decoded call sites read as text. Hardening raised the fixtures handled from five of twenty-three to twenty-two without adding an error-level finding anywhere. The fixtures were written together with the fixes, so that is regression coverage rather than robustness against an adaptive author. [Part 14](../14-scanner-recovery-and-bypasses/) covers the defect and subsequent tests.
 

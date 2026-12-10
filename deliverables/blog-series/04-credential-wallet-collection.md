@@ -15,11 +15,11 @@ og_image_alt: "Part 4 of the UNK_DeadDrop series: Inside the Collector: Browser 
 ---
 
 
-I found that the collector's third upload variant takes every text, image and key file in the user's main and development folders whatever it is called, then searches further for files named after seeds, recovery material, credentials and tokens. Its Python component also fully bypasses the App-Bound Encryption that Chrome has used on Windows since version 127.
+I found that the collector's third upload variant takes every text, image and key file in the user's main and development folders whatever it is called, then searches further for files named after seeds, recovery material, credentials and tokens. Its Python component also fully bypasses the App-Bound Encryption that Chrome has used on Windows since version 127, once the chain has the administrator rights that protection was never meant to withstand.
 
 ## Key takeaways
 
-- An up-to-date Chrome does not protect saved credentials here: the collector unwraps the browser key through its COM elevation service for Chrome, Edge and Brave.
+- An up-to-date Chrome does not protect saved credentials once the chain has elevated: the collector unwraps the browser key through its COM elevation service for Chrome, Edge and Brave. Blocking the silent elevation of [Part 2](02-vsix-editor-execution.md) also blocks this path.
 - In the main and development folders, a recovery note saved as a plain-text file or screenshot is taken whatever it is called, so renaming a file is no protection.
 - Encrypted KeePass databases are collected through a generic `.kdbx` selector; I found no parser, so any cracking would happen on the operator's side.
 - Uploads skip certificate validation and retry indefinitely, so disconnecting the network does not help; stop the process and remove its persistence.
@@ -52,9 +52,11 @@ The July component alone makes 284 references to the mechanism. An advisory that
 
 The bypass has to satisfy the browser's check on the calling binary's path. That explains the pipeline's elevation attempts and one placement that is as useful to a defender as the bypass itself. The chain plants an embedded Python interpreter and a stock cryptography library inside Chrome's own program folder and leaves a standalone-agent log behind.
 
+This is where the protection's design boundary matters. [App-Bound Encryption](https://security.googleblog.com/2024/07/improving-security-of-chrome-cookies-on.html) is meant to stop an unprivileged stealer running as the same user, not an attacker who can write to `Program Files`, and placing files in Chrome's program folder takes administrator rights. The silent CMSTPLUA elevation of [Part 2](02-vsix-editor-execution.md) is what makes the placement possible, so setting UAC to always notify, or keeping everyday users out of the local Administrators group, breaks this browser-decryption path as well.
+
 Python site-packages under Chrome's installation directory are hard to explain innocently. The interpreter and library are unmodified official builds whose hashes match every legitimate copy. The malicious content is confined to the scripts beside them, and a hunt for a trojanized runtime looks in the wrong place.
 
-The same holds for indicators. The `chrome_decrypt_sitepackages_amd64.zip` blob is a stock pycryptodome 3.23.0 wheel for Windows, consistent with its own file record and with zero detections, and `python-3.12.8-embed-amd64.zip` matches the official embeddable package as far as I fetched it (8,060,928 of 11,094,114 bytes). The member files' names and hashes match every legitimate installation and must not become indicators. The operator did unpack and re-zip the pycryptodome archive, so 1.79 of its 1.80 million bytes differ from the wheel although all 352 members match: that archive's own hash, beginning `d7d2854c`, and its re-zip stamps are operator-specific.
+The same holds for indicators. The `chrome_decrypt_sitepackages_amd64.zip` blob is a stock pycryptodome 3.23.0 wheel for Windows, consistent with its own file record and with zero detections, and `python-3.12.8-embed-amd64.zip` matches the official embeddable package as far as I fetched it (8,060,928 of 11,094,114 bytes). The remaining 3,033,186 bytes, which hold the archive's central directory, were not compared, so an added member in that part cannot be excluded. The member files' names and hashes match every legitimate installation and must not become indicators. The operator did unpack and re-zip the pycryptodome archive, so 1.79 of its 1.80 million bytes differ from the wheel although all 352 members match: that archive's own hash, beginning `d7d2854c`, and its re-zip stamps are operator-specific.
 
 A copied `Login Data` file is not a set of plaintext passwords, and an elevated process does not prove browser decryption succeeded. The investigation found no endpoint telemetry showing what the attempts yielded.
 
@@ -70,9 +72,9 @@ Wallet selectors extend the scope beyond browser stores. The operator's list hol
 
 The large JavaScript collector accepts `main`, `pass` and `phase3` upload variants. The `phase3` branch runs three searches in turn:
 
-1. The first takes fixed developer-credential locations, among them the SSH, GnuPG, Ethereum and cloud-provider configuration directories and the shell histories. It also takes environment files in the home directory and, on each data drive, environment and configuration files under any name, to depth 4 on Windows drives and 5 on macOS volumes and at most 80 files per drive or volume.
-2. The second walks the desktop, documents and downloads folders, their OneDrive copies on Windows and the development folders (twelve of them on Windows), to a depth of 7 and up to 1,500 files. It takes every text, JSON, CSV, property-list, environment, image and key file of at most 2 MiB whatever its name.
-3. The third applies the same rule to a depth of 5 and up to 2,000 files, over the same folders on Windows and macOS and over the whole home directory on Linux. It adds credential-named files of further types such as Markdown, notes, logs and word-processor documents.
+1. **Fixed credential locations and drive configuration.** The first takes fixed developer-credential locations, among them the SSH, GnuPG, Ethereum and cloud-provider configuration directories and the shell histories. It also takes environment files in the home directory and, on each data drive, environment and configuration files under any name, to depth 4 on Windows drives and 5 on macOS volumes and at most 80 files per drive or volume.
+2. **Broad extension sweep of the main and development folders.** The second walks the desktop, documents and downloads folders, their OneDrive copies on Windows and the development folders (twelve of them on Windows), to a depth of 7 and up to 1,500 files. It takes every text, JSON, CSV, property-list, environment, image and key file of at most 2 MiB whatever its name.
+3. **Credential-named documents and the whole Linux home.** The third applies the same rule to a depth of 5 and up to 2,000 files, over the same folders on Windows and macOS and over the whole home directory on Linux. It adds credential-named files of further types such as Markdown, notes, logs and word-processor documents.
 
 The recorded name expression includes:
 

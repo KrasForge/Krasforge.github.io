@@ -22,8 +22,16 @@ I found that a fake recruitment verification page copies a different command tha
 - When the candidate presses copy, the page replaces the selected text with a command that prints a `VERIFY-` result and starts an installer in the background.
 - The installer is downloaded from the lure page's own origin, so the bundle contains no hostname literal and a search for known C2 domains misses it.
 - One kit served every lure I recovered, and by 12 November it ran on a generation of 142 operator-named hostnames, of which 54 were live. The pretext changes freely; the funnel endpoints and the pasted command do not.
-- Later builds show a 565-byte "Coming Soon" shell to clients that do not run JavaScript and block AI browsing agents, so a clean automated verdict on these hosts is weak evidence.
+- Later builds show a 565-byte "Coming Soon" shell to clients that do not run JavaScript and serve a "device-blocked" page to the browsing agents of ChatGPT, Perplexity and others. Asking an AI assistant to vet one of these recruitment links therefore fails, and a clean automated verdict on these hosts is weak evidence.
+- A later build widened the roles on offer to designers, product managers, marketers, HR and technical writers, and added a 524,918-byte "How it works" video that walks the applicant through pasting the command. The kit is not aimed at developers alone.
 - Defenders should hunt for a shell or PowerShell download shortly after a terminal paste, from a host the browser had just been visiting.
+
+The chain in four steps:
+
+1. **Lure page.** A recruitment site asks the candidate to copy a verification command and run it in a terminal.
+2. **Copy event.** Pressing copy puts a different command on the clipboard than the one on screen.
+3. **Origin fetch.** The pasted command downloads `verify_m` or `verify_w` from the lure site's own origin.
+4. **Two results.** The terminal prints the expected `VERIFY-` code while an installer runs in the background.
 
 ## Context: one entry point in a larger cluster
 
@@ -128,9 +136,11 @@ The size lineage is mechanical. The hostname is embedded four times, so each dro
 
 The `apexsyshire[.]ink` pair has exactly the sizes of the retired `check_env` pair. That is not a shared build: the hostname is one character shorter than `joincategory[.]xyz`, which gives 41,104 minus 4. Size therefore places a new sample in the sequence and says which host it was built for, but two builds can collide on size, so size orders a build and never identifies it.
 
-Later launchers moved on. The pair served on `hyperlanecouncil[.]xyz` on 12 November was 56,175 bytes for `v.cmd` and 52,212 bytes for `verify_m`, both unknown to VirusTotal at the time. The macOS and Linux paths were unchanged, while the Windows path now fetched a stager, `botchk.js`, from the dead-drop host. That 47,841-byte stager resolves its server through the dead drop and posts to `/botchk/fetch` with `X-Bc-*` headers and an HMAC-SHA256 signature computed from an embedded key and the stager's own file hash. The server hands the next component only to a correctly signed request from an unmodified stager, which is why no public source holds it and neither do I. The command-and-control layer behind it is the subject of [Part 16](16-control-layer-after-october.md).
-
 Public scan archives rarely hold the droppers at all. The pasted `curl` command fetches them, not a browser, so a crawler that renders the page never requests them. Where someone scanned a dropper URL directly, the archive kept the record but not the body, and the one stored dropper body I found was a Cloudflare 522 error page. The page bundles, an installer and an operator login script were recoverable from the same archive after the fleet went dark.
+
+### Signed stagers gate later stages
+
+Later launchers moved on. The pair served on `hyperlanecouncil[.]xyz` on 12 November was 56,175 bytes for `v.cmd` and 52,212 bytes for `verify_m`, both unknown to VirusTotal at the time. The macOS and Linux paths were unchanged, while the Windows path now fetched a stager, `botchk.js`, from the dead-drop host. That 47,841-byte stager resolves its server through the dead drop and posts to `/botchk/fetch` with `X-Bc-*` headers and an HMAC-SHA256 signature computed from an embedded key and the stager's own file hash. The server hands the next component only to a correctly signed request from an unmodified stager, which is why no public source holds it and neither do I. The command-and-control layer behind it is the subject of [Part 16](16-control-layer-after-october.md).
 
 Later collection code obtains its destination through a separate mechanism, including the GitLab resolver examined in Part 6. The lure host and collection destination therefore belong at different points in the chain.
 

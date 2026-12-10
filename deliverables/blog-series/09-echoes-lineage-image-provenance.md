@@ -70,7 +70,7 @@ Repository-held retrieval settings change across revisions. ClickFix instead rel
 
 ### One account, two delivery kits
 
-The delivery repositories do have a documented connection. The restricted catalog of 172 public repositories examined on 24 July placed ECHOES and the weaponized `predict-together` copy under the same account. Those two and one further assessment repository were the only three catalogd repositories carrying delivery kits. The catalog is discussed in the [paper](../preprint/UNK_DeadDrop-Preprint.pdf) but is not reproduced in the public evidence exhibits.
+The delivery repositories do have a documented connection. The restricted catalog of 172 public repositories examined on 24 July placed ECHOES and the weaponized `predict-together` copy under the same account. Those two and one further assessment repository were the only three cataloged repositories carrying delivery kits. The catalog is discussed in the [paper](../preprint/UNK_DeadDrop-Preprint.pdf) but is not reproduced in the public evidence exhibits.
 
 That connects account control and delivery staging, not the missing final payload. One delivery account ran two delivery kits, the folder-open repository and ECHOES. ECHOES contributes a distinct entry route.
 
@@ -195,7 +195,7 @@ Recorded certificate subject fields:
 OpenAI / Sora signing-pipeline references
 ```
 
-The leaf signing certificate names OpenAI's Sora organizational unit with the common name `Truepic Lens CLI in Sora` and serial `6C29A373FBDCC1D6BB48FC34BA5EFA4004E0C446`. It chains through Truepic's `WebClaimSigningCA` to a Truepic root. The active manifest is `urn:c2pa:92fa8ea8-de24-4770-aa06-c7a895427c59` and its parent is `urn:c2pa:9da8c6fd-ce4c-48d6-bcc6-a181727db5ff`. Only the provider can map those values to the account that generated the image, which is why the manifest is worth reporting even though it names no one. A defender can check every future lure image for the same certificate chain before the operator learns to strip it.
+The leaf signing certificate names OpenAI's Sora organizational unit with the common name `Truepic Lens CLI in Sora` and serial `6C29A373FBDCC1D6BB48FC34BA5EFA4004E0C446`. It chains through Truepic's `WebClaimSigningCA` to a Truepic root. The active manifest is `urn:c2pa:92fa8ea8-de24-4770-aa06-c7a895427c59` and its parent is `urn:c2pa:9da8c6fd-ce4c-48d6-bcc6-a181727db5ff`. Only the provider can map those manifest URNs to the account that generated the image, which is why they are worth reporting even though they name no one. The certificate chain is not such a marker: it is the provider's general signing chain, shared by every image the service signs, so a match shows which service made an image, not who asked for it. Defenders should check future lure images for unstripped C2PA manifests and preserve any fresh manifest URNs before the operator learns to strip provenance data.
 
 The manifest history records creation, conversion and ingredient-opening actions across two manifests. Its embedded thumbnail was described as a lower-resolution version of the poster. The fields describe an image pipeline. They contain no identity for the person who generated or distributed the poster.
 
