@@ -237,7 +237,8 @@ The applied controls are recorded in the output. A hostile rule module that atte
 ## 4. Implementation
 
 `unk-scanner` runs on Node.js 22 or later. It pins Acorn 8.17.0 and `@babel/parser` 8.0.8,
-uses the MIT license, and is published on npm and PyPI. The Python wheel bundles the engine.
+uses the MIT license, and is published as 0.2.0 on npm and PyPI. Release 0.3.0, published on
+GitHub only, adds the TypeScript and JSX fallback and a workspace configuration pass. The Python wheel bundles the engine.
 The JavaScript implementation has about 2,500 lines across fifteen modules for parsing,
 evaluation, string-array recovery, loader recognition, isolation, the CLI, SARIF output and
 rules.

@@ -37,7 +37,7 @@ The scanner raised two error-level findings among nearly 2.4 million files from 
 - Two error findings in 19,976 recently changed npm packages amount to about 0.01% of packages needing error review in this scan; both were benign.
 - The frozen engine raised warnings on 62 of 2,122 known-malicious samples and no errors; a later revision raised warnings on 128, still with none at error level, and no engine change added an error-level finding in any collection.
 - About nineteen in twenty known-malicious samples still received no warning, so a clean result cannot clear a package.
-- Release 0.2.0 on npm and PyPI rejected 31,964 of 143,153 calibration files, and 31,292 of those were valid source, overwhelmingly TypeScript.
+- Release 0.2.0 on npm and PyPI rejected 31,964 of 143,153 calibration files, and 31,292 of those were valid source, overwhelmingly TypeScript. Release 0.3.0, published on [GitHub](https://github.com/KrasForge/unk-scanner/releases/tag/v2.3.0) only, includes the TypeScript and JSX fallback and a workspace configuration pass.
 - The scanner reads only JavaScript and TypeScript files, so code started from an editor task, an agent hook, a package script or a font-named file is outside its view.
 
 ## Results: few false alarms, few detections
@@ -166,7 +166,7 @@ I screened the newly decoded strings in the registry collections and found nothi
 
 ## Parsing: Acorn and Babel read 330,473 files
 
-I measured parser failures separately to distinguish unreadable inputs from code the rules missed. The evaluated engine tries Acorn first, then an AST-only Babel fallback for supported TypeScript and JSX syntax. That fallback exists only in the [companion repository](https://github.com/KrasForge/unk-scanner); the release on npm and PyPI is still 0.2.0, which has none.
+I measured parser failures separately to distinguish unreadable inputs from code the rules missed. The evaluated engine tries Acorn first, then an AST-only Babel fallback for supported TypeScript and JSX syntax. That fallback ships in release 0.3.0 of the [companion repository](https://github.com/KrasForge/unk-scanner), published on [GitHub](https://github.com/KrasForge/unk-scanner/releases/tag/v2.3.0) only together with a workspace configuration pass; the release on npm and PyPI is still 0.2.0, which has none.
 
 - Release 0.2.0 rejected 31,964 of the 143,153 calibration files. When I checked every rejection with an independent parser, 31,292 were valid source, overwhelmingly TypeScript. For that release, more than a fifth of the calibration corpus is unexamined rather than examined and found clean.
 - By extension, the 31,964 rejections are 28,864 `.ts`, 2,039 `.mts`, 751 `.cts`, 206 `.tsx`, one `.jsx` and 103 JavaScript files.

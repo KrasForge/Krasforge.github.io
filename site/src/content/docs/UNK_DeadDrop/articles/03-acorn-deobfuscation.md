@@ -39,7 +39,7 @@ I reconstructed the VSIX loader's AES key from sixteen obfuscated fragments, nin
 - Printable output is a weak test of a string-table rotation: a third of the first 400 array entries produced more than one printable candidate, and a wrong rotation silently returns other real strings.
 - GCM authentication is the strong check; `openssl enc` lacks it, so I verified the stored tags with Node's cryptographic library. The same check showed that the ClickFix chain's key opens none of the VSIX payloads.
 - In a 14,400-sample ground-truth test, the revised scanner engine recovered 99.8% of hidden strings, and none of 3,265,560 decoded call sites was misplaced.
-- Release 0.2.0 on the registries has no fallback parser and never examined 31,292 of 143,153 calibration files, so a completed scan is a pattern check, not a safety verdict.
+- Release 0.2.0 on the registries has no fallback parser and never examined 31,292 of 143,153 calibration files, so a completed scan is a pattern check, not a safety verdict. Release 0.3.0, published on [GitHub](https://github.com/KrasForge/unk-scanner/releases/tag/v2.3.0) only, adds the TypeScript and JSX fallback and a workspace configuration pass.
 
 The recovered components and authentication procedure are recorded in [Exhibit E04](../../evidence/E04.pdf). [Proofpoint's report](https://www.proofpoint.com/us/blog/threat-insight/dont-fear-repo-unkdeaddrop-phishing-campaign-targets-developers-steal) also documents the key and Windows architecture.
 
@@ -249,7 +249,7 @@ The packaged release and the evaluated engines are not the same software. The ha
 ## Limitations
 
 - The scanner does not assemble the AES key or decrypt the payloads. Authenticated decryption remains a separate check on the recovered fragments, and partial string recovery must be read alongside the unresolved call sites.
-- Only release 0.2.0 is on the registries, and it has no fallback parser, so a file its primary parser rejects gets no findings at all. When I checked every rejection with a second parser, 31,292 of the 143,153 calibration files, overwhelmingly TypeScript, were valid source that release 0.2.0 never examined.
+- Only release 0.2.0 is on the registries, and it has no fallback parser, so a file its primary parser rejects gets no findings at all. When I checked every rejection with a second parser, 31,292 of the 143,153 calibration files, overwhelmingly TypeScript, were valid source that release 0.2.0 never examined. Release 0.3.0, published on GitHub only, includes the TypeScript and JSX fallback and the configuration pass.
 - The scanner reads only JavaScript and TypeScript files, never editor tasks, workspace settings or package scripts, so it saw none of the folder-open launchers described in [Part 2](../02-vsix-editor-execution/).
 - It found few error-level alerts and missed most generic package malware in the larger registry evaluation in [Part 13](../13-scanner-registry-benchmark/). Across 19,976 recently changed npm packages the entire error-level output was two false positives. On 2,122 samples from a public malicious-packages dataset the revised engine warned on 128 and none reached error level.
 
