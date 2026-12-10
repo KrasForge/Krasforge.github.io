@@ -76,11 +76,11 @@ The repository route also reached further than these copies. The operator's mail
 
 ### A `folderOpen` task points to the installer
 
-The repository task uses `runOn: folderOpen` and points into an ordinary-looking project directory. In the weaponized copy I hold for the AI-editor lure, the same commit that adds the trigger also suppresses workspace trust. The editor's usual gate is switched off by the project it is meant to guard against. Editor trust and task permissions still gate execution where the user's own settings override that.
+The repository task uses `runOn: folderOpen` and points into an ordinary-looking project directory. In the weaponized copy I hold for the AI-editor lure, the same commit that adds the trigger also writes three editor settings into the project: `task.allowAutomaticTasks` set to `on`, `security.workspace.trust.enabled` set to `true` and `security.workspace.trust.startupPrompt` set to `never`. Visual Studio Code ignores all three when they come from a workspace. They are application-scoped settings, read only from the user's own configuration, so that a repository cannot lower its own gate. An untrusted folder opens in Restricted Mode and runs no task, and a trusted one runs a folder-open task only once the user has allowed automatic tasks. The lines are an attempt, not a bypass: they work only in an editor or build that honours them from workspace settings, or for a user whose own settings already match them. I did not test which editors honour them.
 
-![The tasks.json and settings.json files of the weaponized predict-together copy, with the folder-open trigger, the hidden presentation, the suppressed trust prompt and the server settings highlighted](assets/02-folder-open-trigger.png)
+![The tasks.json and settings.json files of the weaponized predict-together copy, with the folder-open trigger, the hidden presentation, the attempted trust and automatic-task settings and the server settings highlighted](assets/02-folder-open-trigger.png)
 
-*Figure 2. The two workspace files that make opening the folder the whole trigger. The task hides its terminal, and the settings switch off the trust prompt and supply the server.*
+*Figure 2. The two workspace files behind the folder-open trigger. The task hides its terminal. The settings supply the server and try to turn automatic tasks on and the trust prompt off, which Visual Studio Code ignores in workspace settings; the annotation "Trust prompt suppressed" describes the attempt, not its effect.*
 
 After installation, the extension is no longer confined to the project. The installer deletes the task and staging directories, retrying many times, so a victim who later inspects the clone finds a clean project. The extension it installed declares startup activation and runs whenever the editor finishes starting, in any workspace and indefinitely.
 
