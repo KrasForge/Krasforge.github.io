@@ -120,7 +120,11 @@ hero:
 
 ## Talks and appearances
 
-None listed yet.
+- Before the Agent Opens the Folder: Static Triage of AI-Editor Recruitment Lures
+
+  Talk · CARO Workshop 2027 · Brussels · 9 to 11 March 2027
+
+  How recruitment lures reach developers through the configuration an editor or coding agent acts on when a folder is opened, and what static triage can catch before anything runs.
 
 ## Contact and profiles
 

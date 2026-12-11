@@ -499,7 +499,7 @@ mobile-starlight-toc .isMobile a {
 }
 .sl-menu-button:hover { color: var(--fg-1) !important; border-color: var(--border-2) !important; }
 
-/* ---------- Personal page (/about/): hand-written entries in content/about.md ----------
+/* ---------- Personal pages (/ and /about/): hand-written entries in content/home.md and content/about.md ----------
    Each entry is a list item of up to three paragraphs: title link, a mono
    meta line, then a description. */
 [data-has-hero] .sl-markdown-content .level-h2 + ul {
@@ -514,6 +514,7 @@ mobile-starlight-toc .isMobile a {
   border-bottom: 1px solid var(--border-1);
 }
 [data-has-hero] .sl-markdown-content .level-h2 + ul > li > p { margin: 0; }
+[data-has-hero] .sl-markdown-content .level-h2 + ul > li > p:first-child,
 [data-has-hero] .sl-markdown-content .level-h2 + ul > li > p:first-child a {
   font: 400 24px/1.25 var(--font-display);
   letter-spacing: -0.01em;
