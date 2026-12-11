@@ -24,13 +24,43 @@ hero:
 
 ## Papers
 
-- [UNK_DeadDrop: An Artifact-Based Study of Recruitment Malware, Credential Collection, and Operator Infrastructure](/UNK_DeadDrop/downloads/UNK_DeadDrop-Preprint.pdf)
+*Recruitment Malware Against Software Developers, 2024–2026* is a series of nine papers on UNK_DeadDrop and the separate PolinRider operation. Paper I connects the stages, and Papers II to IX treat each one in depth. All nine are preprints dated 19 November 2026, with an evidence cutoff of 17 November 2026.
 
-  Preprint · 2026 · [Zenodo, current version](https://doi.org/10.5281/zenodo.23829170) · [Concept DOI](https://doi.org/10.5281/zenodo.23652297) · CC BY 4.0
+- [UNK_DeadDrop: An Overview of a Recruitment-Malware Operation Against Software Developers, from Target Harvesting to Cash-Out](/papers/Paper-01-I-Overview.pdf)
 
-- [Static AST-Based Triage of Socially-Engineered Developer Lures: Proving Obfuscator Rotations Without Execution](/UNK_DeadDrop/downloads/UNK-Scanner-Paper.pdf)
+  Paper I · Preprint · 19 November 2026 · PDF, 14 pages
 
-  Preprint · 2026 · [Zenodo record](https://doi.org/10.5281/zenodo.23826671) · [Concept DOI](https://doi.org/10.5281/zenodo.23823715) · CC BY 4.0
+- [Initial Access in UNK_DeadDrop: ClickFix Pages, a Malicious Editor Extension and Auto-Executing Repositories](/papers/Paper-02-II-Initial-Access.pdf)
+
+  Paper II · Preprint · 19 November 2026 · PDF, 19 pages
+
+- [The UNK_DeadDrop Implant: Credential Collection, Screen Streaming and COM-Based Privilege Elevation in an Overlord-Derived Toolkit](/papers/Paper-03-III-Implant.pdf)
+
+  Paper III · Preprint · 19 November 2026 · PDF, 19 pages
+
+- [Command-and-Control Infrastructure of UNK_DeadDrop, 2025–2026: GitLab Dead Drops, Administration Panels and Hosting](/papers/Paper-04-IV-C2-Infrastructure.pdf)
+
+  Paper IV · Preprint · 19 November 2026 · PDF, 22 pages
+
+- [Financial Flows Behind Blockchain-Resolved Command and Control: Funding, Laundering and Cash-Out in PolinRider, with Observations on UNK_DeadDrop](/papers/Paper-05-V-Financial-Flows.pdf)
+
+  Paper V · Preprint · 19 November 2026 · PDF, 21 pages
+
+- [The TronzitVeca Persona Farm: Fabricated Developer Identities and Copied Commit Histories on GitHub](/papers/Paper-06-VI-Persona-Farm.pdf)
+
+  Paper VI · Preprint · 19 November 2026 · PDF, 15 pages
+
+- [PolinRider: Repository Propagation and Blockchain-Resolved Command and Control Across TRON, BNB Smart Chain and Ethereum](/papers/Paper-07-VII-PolinRider.pdf)
+
+  Paper VII · Preprint · 19 November 2026 · PDF, 23 pages
+
+- [Distinguishing UNK_DeadDrop, PolinRider and the Contagious Interview Ecosystem: Linking Criteria and External Attribution](/papers/Paper-08-VIII-Separation-and-Attribution.pdf)
+
+  Paper VIII · Preprint · 19 November 2026 · PDF, 21 pages
+
+- [Static Detection of Developer-Targeted Lures: String Recovery, Configuration-Initiated Execution and the Limits of Source Scanning](/papers/Paper-09-IX-Static-Detection.pdf)
+
+  Paper IX · Preprint · 19 November 2026 · PDF, 20 pages
 
 ## Tools and code
 

@@ -9,11 +9,8 @@ hero:
     - text: Start with Part 1
       link: __SERIES_PATH__/articles/01-clickfix-clipboard-manipulation/
       icon: right-arrow
-    - text: Read the technical paper
-      link: __SERIES_PATH__/downloads/UNK_DeadDrop-Preprint.pdf
-      variant: minimal
-    - text: Read the scanner paper
-      link: __SERIES_PATH__/downloads/UNK-Scanner-Paper.pdf
+    - text: Read the nine papers
+      link: __BASE_PATH__/about/#papers
       variant: minimal
     - text: Open Source Detection Rules
       link: https://github.com/KrasForge/unk-scanner
