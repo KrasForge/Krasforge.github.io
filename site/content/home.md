@@ -120,7 +120,7 @@ hero:
 
 ## Talks and appearances
 
-- Before the Agent Opens the Folder: Static Triage of AI-Editor Recruitment Lures
+- [Before the Agent Opens the Folder: Static Triage of AI-Editor Recruitment Lures](https://caro2027.org/programme/)
 
   Talk · CARO Workshop 2027 · Brussels · 9 to 11 March 2027
 
