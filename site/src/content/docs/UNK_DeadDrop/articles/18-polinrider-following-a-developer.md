@@ -91,7 +91,7 @@ The obvious strings turned out to be useless for finding anyone else:
 
 The discriminator is the payload's blob hash or its deobfuscated content and nothing shorter, so scoping has to run on content rather than on code search.
 
-The developer's account did not stop at the take-home. Nineteen of its 26 public repositories carry loader artifacts, the take-home copy and eighteen others, which [Part 4](../21-polinrider-repository-spread/) reads as spread from the developer's own workstation.
+The developer's account did not stop at the take-home. Nineteen of its 26 public repositories carry loader artifacts, the take-home copy and eighteen others, which [Part 21](../21-polinrider-repository-spread/) reads as spread from the developer's own workstation.
 
 ## Forensics: how the loader entered the copy
 
@@ -130,7 +130,7 @@ The campaign's name, the existence of its resolver branches, the later stealer s
 - the loader generations of a second blockchain branch;
 - the way the kit moves from one infected workstation into every repository it can reach.
 
-Parts 2 to 6 follow those threads in order, and [Part 7](../24-polinrider-money/) follows the money in depth. Where a step in them rests on my inference rather than on a record, I say so at that step. A reader who has to separate an observation from a conclusion should not have to reconstruct the distinction from a footnote.
+Parts 19 to 23 follow those threads in order, and [Part 24](../24-polinrider-money/) follows the money in depth. Where a step in them rests on my inference rather than on a record, I say so at that step. A reader who has to separate an observation from a conclusion should not have to reconstruct the distinction from a footnote.
 
 ## Separation: why PolinRider is a separate operation
 
@@ -175,7 +175,7 @@ The assessment carries a chronology I cannot close:
 
 *Figure 1. The loader commit's self-asserted date falls 94 days before the hard-coded wallet's first beacon. The 1 November push changed nothing.*
 
-Those dates fit a dormant implant sitting in the repository with a wallet that was generated in advance and switched on later. They equally fit a commit date that is simply misleading. As [Part 4](../21-polinrider-repository-spread/) shows, this kit is written into repositories by amending existing commits whose author dates it inherits.
+Those dates fit a dormant implant sitting in the repository with a wallet that was generated in advance and switched on later. They equally fit a commit date that is simply misleading. As [Part 21](../21-polinrider-repository-spread/) shows, this kit is written into repositories by amending existing commits whose author dates it inherits.
 
 Two things favor dormancy slightly. A run in early June would have found no transaction to decode and no server to reach, and a sibling sample in public sample services is tagged for long sleeps, which fits the family's patient staging. Against a forged date, the repository's creation time fits a candidate working that afternoon, the author is the developer's own verified address, and the later re-push demonstrably added nothing. I therefore hold designed dormancy as the likelier of the two readings, not as an established one. The developer's own account of when the files were received and run would settle it.
 
@@ -187,4 +187,4 @@ The loader gave me firmer ground than its commit did. Its recovered strings desc
 
 For defenders, the useful checks are structural rather than string-based: an extensionless `init` beside a package manifest, and `node init` prepended to development, build and start scripts. Only one of the 28 copies I read carries the dropper, so notification should go to that developer and not to every candidate who received the assignment.
 
-[Part 2](../19-polinrider-ethereum-address-book/) explains how the Ethereum branch uses a transaction's recipient field as an address book, and how the campaign's older TRON and BNB Smart Chain branch does the same with payloads.
+[Part 19](../19-polinrider-ethereum-address-book/) explains how the Ethereum branch uses a transaction's recipient field as an address book, and how the campaign's older TRON and BNB Smart Chain branch does the same with payloads.

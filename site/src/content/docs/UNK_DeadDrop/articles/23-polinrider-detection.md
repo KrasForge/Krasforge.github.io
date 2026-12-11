@@ -173,7 +173,7 @@ For a developer the practical rule is to treat configuration that a tool acts on
 
 A trigger that runs a file from a fonts or asset directory, or under a font, image or invented extension, should stop the opening.
 
-Visual Studio Code already provides most of the protection through [Workspace Trust and Restricted Mode](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust), which runs no task and trusts no workspace settings until a folder is trusted. The `task.allowAutomaticTasks` setting can keep automatic tasks off by default. Any commit that adds or changes `.vscode/`, `.claude/`, `.gemini/`, `.cursor/`, the `scripts` of `package.json` or `binding.gyp` deserves review, especially when it appears under another person's name or inside a force-push. That is exactly how [Part 4](../21-polinrider-repository-spread/) showed the kit arriving.
+Visual Studio Code already provides most of the protection through [Workspace Trust and Restricted Mode](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust), which runs no task and trusts no workspace settings until a folder is trusted. The `task.allowAutomaticTasks` setting can keep automatic tasks off by default. Any commit that adds or changes `.vscode/`, `.claude/`, `.gemini/`, `.cursor/`, the `scripts` of `package.json` or `binding.gyp` deserves review, especially when it appears under another person's name or inside a force-push. That is exactly how [Part 21](../21-polinrider-repository-spread/) showed the kit arriving.
 
 Three further habits close most of the remaining gap:
 
@@ -185,7 +185,7 @@ Three further habits close most of the remaining gap:
 
 On the network the stable steps are the lookups and the fetch. A Node process started from a workspace that queries a blockchain transaction list or a TronGrid account endpoint, followed by cleartext HTTP to port 443 on a bare address under a path beginning `/0x/`, is far more telling than any host the chain names today. I hold no endpoint telemetry from an affected machine, so I offer that pairing as a hypothesis derived from the recovered chain rather than as a validated rule.
 
-- **Ethereum branch:** the closed wallet set of [Part 3](../20-polinrider-wallets-and-hosts/) lets a defender compute the current server directly from the chain. A poll of the three wallets every two hours is adequate for the rotation behavior observed so far. Nine rotations came at intervals of 1.85 to 38.78 days, with a median of 11.27, which is no schedule, and none followed a disclosure closely enough to read as a response.
+- **Ethereum branch:** the closed wallet set of [Part 20](../20-polinrider-wallets-and-hosts/) lets a defender compute the current server directly from the chain. A poll of the three wallets every two hours is adequate for the rotation behavior observed so far. Nine rotation events, counting wallet A's setup-day placeholders of 12 July as the first, came at intervals of 1.85 to 38.78 days, with a median of 11.27, which is no schedule, and none followed a disclosure closely enough to read as a response.
 - **TRON branch:** a watch on known pointers sees them stop but cannot see a replacement created under a new name, so it needs a discovery channel beside it.
 
 ## Emulation: copies that match on public values
@@ -195,12 +195,11 @@ The hardest detection case in this ecosystem is a cluster that reuses an operati
 The stealer carries PolinRider's resolver design, both published TRON wallets with their Aptos fallback accounts, the exact TronGrid query string and the worm's force-push propagation. Three observations point the other way:
 
 - every one of those constants had already been printed by OpenSourceMalware or [JFrog](https://research.jfrog.com/post/hijacked-npm-vscode-tasks-blockchain/);
-- the code names itself after the analysts' label rather than the operator's;
+- the code names itself after the analysts' label rather than the operator's, with a lab marker, a generator name and a staging log path all built on the researchers' name for the actor;
 - it fetches no next stage.
 
-Five further observations favor the same reading:
+Four further observations favor the same reading:
 
-- the code names itself after the analysts' label rather than the operator's, with a lab marker, a generator name and a staging log path all built on the researchers' name for the actor;
 - it carries local test endpoints, a loopback relay and a private address;
 - the genuine dead drops it reads were last updated in June, and nothing was updated for this cluster's October and November activity;
 - its commits run on a clock three hours ahead of UTC, where every git host of the real operation runs at UTC;
@@ -224,10 +223,10 @@ The same logic applies to GhostAction. On [GitGuardian's](https://blog.gitguardi
 Several questions remain open, each with a specific test:
 
 - The second stage I retrieved on 6 November is still undecrypted and unexecuted, so the later browser and wallet stealer stages rest on other researchers' reporting. Decrypting it or obtaining the stealer would show whether the keys drained from wallets came from this operation.
-- The Hiring777 chronology of [Part 1](../18-polinrider-following-a-developer/) needs the developer's own account to decide between a dormant implant and a misleading commit date.
+- The Hiring777 chronology of [Part 18](../18-polinrider-following-a-developer/) needs the developer's own account to decide between a dormant implant and a misleading commit date.
 - The body of the Python sample tied to the newest Ethereum-branch host would test the host-level link between the two branches.
 - Loaders from advisory packages that cite none of the three known wallets would show whether resolver wallets exist outside the closed set.
-- The 19,156-byte root `api.js` of the infected client websites in [Part 4](../21-polinrider-repository-spread/) is a probable second loader that I have not analyzed, and the 18,563-byte fake font beside it may reference the resolver wallet; both need analysis before either claim is more than probable.
+- The 19,156-byte root `api.js` of the infected client websites in [Part 21](../21-polinrider-repository-spread/) is a probable second loader that I have not analyzed, and the 18,563-byte fake font beside it may reference the resolver wallet; both need analysis before either claim is more than probable.
 
 ## Conclusion
 
@@ -235,4 +234,4 @@ PolinRider passes through tools that choose files by name, because the name is t
 
 For a developer who suspects exposure, the repository is where scoping begins rather than proof of its extent. Preserve the files and history, follow each execution path to the file it actually runs, and check every repository and credential the machine could reach, because a cleaned task file establishes nothing about the rest.
 
-[Part 7](../24-polinrider-money/) follows the money that pays for the resolvers, from gas funding through laundering to a small observed cash-out.
+[Part 24](../24-polinrider-money/) follows the money that pays for the resolvers, from gas funding through laundering to a small observed cash-out.

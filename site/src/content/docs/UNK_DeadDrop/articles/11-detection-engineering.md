@@ -79,7 +79,7 @@ The [companion repository](https://github.com/KrasForge/unk-scanner) contains fi
 
 ## Rule design: the wallet-agent rule matched the held Go binary
 
-The wallet-agent rule initially matched marker-rich research prose, and requiring ELF magic at byte zero rejects that text fixture. It checks the header, not the executable's behavior.
+The wallet-agent rule initially matched marker-rich research prose, and requiring ELF magic at byte zero rejects that text fixture. It checks the header, not the executable's behavior. The ELF requirement also limits the rule to the Linux Go agent: the macOS builds of [Part 2](../02-vsix-editor-execution/) are Mach-O files, and no rule in the published set covers them.
 
 The rule now requires all of the following:
 

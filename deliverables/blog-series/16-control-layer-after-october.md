@@ -188,7 +188,7 @@ Certificates and registrations record when the operators act, and they record di
 | Concentration | 53 of 73 sessions (73%) inside 00:00 to 10:00 UTC | 62% of the lure fleet inside 14:00 to 24:00 UTC |
 | Weekdays | 57 of 73 sessions Monday to Thursday, 5 on a Friday | |
 
-The gap between the two medians is about nine hours, so one shift covering both would have to span about nineteen. I therefore read buying domains and provisioning hosts as distinct activities.
+The two medians are about nine hours apart, and each activity spreads well beyond its median. One shift covering both concentration windows, 00:00 to 10:00 UTC and 14:00 to 24:00 UTC, would have to run from 14:00 to 10:00 the next day, about twenty hours. I therefore read buying domains and provisioning hosts as distinct activities.
 
 ![Histogram by UTC hour of 73 certificate session starts and 99 domain registrations, with medians at 06:55 and 15:46 UTC](assets/16-two-clocks.png)
 

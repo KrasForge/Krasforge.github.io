@@ -60,7 +60,7 @@ That chain reaches from a public professional persona into the control infrastru
 
 The GitHub side has its own chronology. Platform-generated commit addresses bracket the account's rename from `0xed123` to `0xapp123` in April 2024, between 5 and 9 April. Archive visits bracket the period in which its repositories stopped being reachable, between 28 April and 5 October 2026. The account is platform-suppressed rather than deleted: its profile returns not-found while repository listings still answer and its addresses still resolve to it. Its numeric identifier and dated artifacts therefore outlast whichever handle a search happens to return.
 
-A software archive holds 78 of the account's repositories. A merge made in GitHub's web interface is committed by GitHub, so a merge commit whose committer is its author has been rebuilt. In 29 of the 78, every merge commit is committed by its author, `0xed123` at the operator's address, while the merge messages still name the pull-request branches of accounts that no longer exist. Eight are unrewritten, with merges committed by GitHub, and in every one of those the author is not the operator's address but other identities the account later dropped. The account's flagship work was re-signed onto itself. The check proves the history was rebuilt, not why, so I hold the reading that this was deliberate at moderate confidence.
+A software archive holds 78 of the account's repositories. A merge made in GitHub's web interface is committed by GitHub, so a commit that carries GitHub's pull-request merge message but whose committer is its author has been rebuilt. A pull request merged locally with `git merge` would carry an ordinary merge message instead. In 29 of the 78, every merge commit is committed by its author, `0xed123` at the operator's address, while the merge messages still name the pull-request branches of accounts that no longer exist. Eight are unrewritten, with merges committed by GitHub, and in every one of those the author is not the operator's address but other identities the account later dropped. The account's flagship work was re-signed onto itself. The check proves the history was rebuilt, not why, so I hold the reading that this was deliberate at moderate confidence.
 
 ### Recruitment on both sides
 
@@ -176,7 +176,7 @@ Copying and rewritten credit are separate observations, and I checked the second
 - A partial result in two.
 - Unresolved in 32.
 
-One detail is telling. A web-interface merge is committed by the platform itself, so a merge commit whose committer equals its author has been rewritten after the fact. In four of the upstream-confirmed copies, six commits that named developers had authored upstream now carry a farm address as both author and committer. That is their work signed over, in numbers too small to cross my acceptance threshold.
+One detail is telling. A web-interface merge is committed by the platform itself, so a pull-request merge commit whose committer equals its author has been rewritten after the fact. In four of the upstream-confirmed copies, six commits that named developers had authored upstream now carry a farm address as both author and committer. That is their work signed over, in numbers too small to cross my acceptance threshold.
 
 Later rounds settled the 32 unresolved copies. The final count is 110 of 130 verified commit by commit, carrying 2,907 re-attributed commits from more than 85 real author identities, with none left unresolved. Of the rest, three re-attribute only bot commits, one was never a farm copy, and one is a persona's own unrewritten work on a hiring assignment. A shared root carrying only a handful of unrewritten commits is a take-home test, not a copy, and I do not score it as re-attribution.
 
@@ -187,7 +187,7 @@ The comparison also exposed two techniques rather than one:
 - **Address only.** Most accounts keep the real author dates and rewrite only the address. That is what makes the forgery detectable by date.
 - **Address and date.** Part of one account's portfolio backdates as well. In one example, eleven commits whose messages appear verbatim upstream in late 2021 all carry a single fabricated timestamp in October 2017, before the upstream project existed.
 
-The second technique defeats any match keyed on date, so I re-matched on messages alone and then on tree hashes, which survive the rewriting of author, address and date. A commit's tree hash locates a laundered repository's original in one query. A forgery can also be proved without the original at all: one archived copy carries committer timestamps forty seconds before the repository existed, a time the repository cannot have had.
+The second technique defeats any match keyed on date, so I re-matched on messages alone and then on tree hashes, which survive the rewriting of author, address and date. A commit's tree hash locates a laundered repository's original in one query. Without the original, timestamps alone prove little: one archived copy carries committer timestamps forty seconds before the repository existed, but a commit made locally and pushed to a newly created repository looks the same.
 
 ## Method: the direction-and-date test
 

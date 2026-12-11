@@ -50,7 +50,7 @@ Everything here belongs to PolinRider, which, as [Part 17](17-two-operations-one
 
 ## Cost: a small daily gas bill
 
-PolinRider's on-chain C2 is cheap to run. Each write by the signal wallet `0x33ff3eda`, whose mechanics [Part 2](19-polinrider-ethereum-address-book.md) and [Part 3](20-polinrider-wallets-and-hosts.md) describe, is a transfer of zero or dust value, typically 150 wei. The recipient is an address that is really twenty bytes of data decoding as two IPv4 address and port pairs. A loader reads the newest transaction and takes its C2 from the recipient field.
+PolinRider's on-chain C2 is cheap to run. Each write by the signal wallet `0x33ff3eda`, whose mechanics [Part 19](19-polinrider-ethereum-address-book.md) and [Part 20](20-polinrider-wallets-and-hosts.md) describe, is a transfer of zero or dust value, typically 150 wei. The recipient is an address that is really twenty bytes of data decoding as two IPv4 address and port pairs. A loader reads the newest transaction and takes its C2 from the recipient field.
 
 - In the sixty days to 16 November 2026 the signal wallet advertised eleven records, ranging from 586 writes for one host to three writes over less than two hours for another, and its whole history since June decodes as 4,179.
 - Over its whole life from 23 June to 15 November 2026 the signal wallet sent 4,181 transactions, none failed, for 0.0211 ETH of gas in all, about 0.00015 ETH a day.
@@ -63,7 +63,7 @@ The value carried is also what separates a record from a payment. The signal wal
 
 ### One process behind both channels
 
-The pointer sender `0x596dcc9f`, which writes payload pointers, ties the signal wallet to the carrier side. Its only funding is two payments of 0.01 ETH from the signal wallet. Between 16 September and 16 November 2026 the two channels each had a transaction in the same Ethereum block 315 times, out of 1,696 and 1,135 blocks with a transaction from each. One process scheduling both explains that; shared infrastructure does not.
+The pointer sender `0x596dcc9f`, which writes payload pointers, ties the signal wallet to the carrier side. Its only funding is two payments of 0.01 ETH from the signal wallet. Between 16 September and 16 November 2026 the two channels each had a transaction in the same Ethereum block 315 times, out of 1,696 and 1,135 blocks with a transaction from each. The pointer sender made its first write on 6 October, inside that window, so its count covers only the later part of it. One process scheduling both explains that; shared infrastructure does not.
 
 ![Bar chart of the distance in blocks from each of the pointer sender's 1,135 blocks to the nearest signal-wallet write: 315 in the same block against 4.4 expected by chance, and almost all within ten blocks](assets/24-same-block-writes.png)
 
@@ -162,9 +162,9 @@ A second register incident sits in the same money operation. On 27 February 2024
 
 ### Drained wallets behind the resolver fees
 
-The resolver side is paid for in the same way. The wallet that pays PolinRider's resolver fees, `0xf97062cb`, is a drain collection address into which about twenty-two established personal wallets were emptied, about twenty-one of them sending it their last outgoing transaction ever, nine within eleven minutes on 3 September. The clearest case is an ordinary user's wallet active since 2021, emptied in nineteen minutes, whose key a second, unrelated party later used. The link runs both ways: resolver wallet B returned its remaining 0.0293 ETH to the collection wallet on 14 October, the day both wallets addressed the same C2 host.
+The resolver side is paid for in the same way. The wallet that pays PolinRider's resolver fees, `0xf97062cb`, is a drain collection address into which about twenty-two established personal wallets were emptied, about twenty-one of them sending it their last outgoing transaction ever, nine within eleven minutes on 3 September. The clearest case is an ordinary user's wallet active since 2021, emptied in nineteen minutes, whose key a second, unrelated party later used. The link runs both ways: resolver wallet B returned 0.0293 ETH to the collection wallet on 14 October, the day both wallets addressed the same C2 host.
 
-A linked sweep hub emptied about 1,270 more. The operator very probably holds keys to around 1,340 wallets, although whether those keys came from PolinRider's own stealer remains an inference. A batch of 1,161 of them swept in two hours on 3 November is most likely one airdrop farmer's stolen key store, as [Part 5](22-polinrider-counting-repositories.md) shows.
+A linked sweep hub emptied about 1,270 more. The operator very probably holds keys to around 1,340 wallets, although whether those keys came from PolinRider's own stealer remains an inference. A batch of 1,161 of them swept in two hours on 3 November is most likely one airdrop farmer's stolen key store, as [Part 22](22-polinrider-counting-repositories.md) shows.
 
 Three inferences stay open on the resolver side: that the transfers were thefts, that the keys came from this campaign's stealer, and that all the addresses belong to one actor. The carrier side supports the same conclusion on stronger ground, because its thefts are confirmed against the public register.
 

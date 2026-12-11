@@ -162,7 +162,7 @@ Each engine change was rescanned against every collection and diffed file by fil
 | Recent npm (2,403,437 files) | 3 files in two packages newly warned | 917 more files warned across five packages, all fully decoded |
 | Malware (41,359 files) | Detected samples 62 to 64 | Detected samples 64 to 128 |
 
-I screened the newly decoded strings in the registry collections and found nothing malicious. Neither change added an error-level finding in any collection, about 2.9 million file results in all. Recovery and warning counts rose by large factors while the error count stayed at zero, which is what a change that preserves precision looks like.
+I screened the newly decoded strings in the registry collections and found nothing malicious. Neither change added an error-level finding in any collection, about 2.9 million file results in all. Recovery and warning counts rose by large factors while the added error count stayed at zero, which is what a change that preserves precision looks like.
 
 ## Parsing: Acorn and Babel read 330,473 files
 

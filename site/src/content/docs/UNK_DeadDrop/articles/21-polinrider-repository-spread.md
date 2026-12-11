@@ -36,7 +36,7 @@ I found loader artifacts in nineteen of the 26 public repositories of the develo
 
 - Nineteen of 26 repositories on one account carried the PolinRider kit; thirteen of the eighteen non-lure repositories are small business websites built for clients.
 - The kit is written by amending existing commits under their real authors' names and force-pushing them, so author dates and author fields mislead.
-- The platform's push time is the reliable clock: an author date can read as 2022 to 2024 for an infection in 2026, and an unsigned commit under the owner's own address is not evidence that the owner wrote it.
+- The platform's push time is the reliable clock, read from push events or audit logs rather than a repository's last-push field: an author date can read as 2022 to 2024 for an infection in 2026, and an unsigned commit under the owner's own address is not evidence that the owner wrote it.
 - A second account carries the kit in about 101 of its 148 repositories, pushed in two waves on 14 August and 29 October 2026.
 - Defenders should remove persistence before rotating credentials, disable automatic editor tasks globally and check every repository the account can push to without opening it in the editor.
 
@@ -120,7 +120,7 @@ In the forks the injection arrives in a single commit under the upstream maintai
 
 ### Dating: push time, not author date
 
-A compromise cannot be dated by a commit's author date. The kit inherits that date from the commit it amends, and it can read as 2022 to 2024 for an infection in 2026. The platform's push time records when the hosting service received the commits and is the reliable clock. A recent push can carry an apparently ancient malicious change.
+A compromise cannot be dated by a commit's author date. The kit inherits that date from the commit it amends, and it can read as 2022 to 2024 for an infection in 2026. The platform's push time records when the hosting service received the commits and is the reliable clock. It has to come from the push events or an audit log: a repository's `pushed_at` field records only its most recent push, which a later unchanged re-push such as that of 1 November overwrites, and the public event feed keeps push events only for a limited time. A recent push can carry an apparently ancient malicious change.
 
 The take-home copy shows two reading rules at once:
 
@@ -133,7 +133,7 @@ For the same reason I quote no date for the compromise of the client websites. T
 
 ### The fork of the UNK_DeadDrop lure
 
-One fork looks at first like an UNK_DeadDrop identity authoring a PolinRider commit. Its folder-open task is the lure's original weaponization inherited from upstream, not part of this kit. The PolinRider commit carries the upstream name only because the worm amends whatever it finds. The repository joins the two operations through the victim's disk and nowhere else, so I keep them apart, as [Part 1](../18-polinrider-following-a-developer/) and [Part 17](../17-two-operations-one-ecosystem/) explain.
+One fork looks at first like an UNK_DeadDrop identity authoring a PolinRider commit. Its folder-open task is the lure's original weaponization inherited from upstream, not part of this kit. The PolinRider commit carries the upstream name only because the worm amends whatever it finds. The repository joins the two operations through the victim's disk and nowhere else, so I keep them apart, as [Part 18](../18-polinrider-following-a-developer/) and [Part 17](../17-two-operations-one-ecosystem/) explain.
 
 ## Launchers: where the kit hides and what starts it
 
@@ -149,7 +149,7 @@ The executed files carry names such as `fa-solid-*`, `fa-brand-400.*` and `fa-br
 - a nested inline form whose file sits deep in the tree under paths containing spaces, route-group parentheses and ampersands;
 - an argument form that passes the path separately to a `node` command.
 
-The trait common to every form is an automatically triggered task, directly or through a `dependsOn` chain, that runs a file under `public/fonts/` with Node. A rule keyed to one font name or to the root path therefore ages out. For the same reason [Part 5](../22-polinrider-counting-repositories/) counts by that trait rather than by a filename.
+The trait common to every form is an automatically triggered task, directly or through a `dependsOn` chain, that runs a file under `public/fonts/` with Node. A rule keyed to one font name or to the root path therefore ages out. For the same reason [Part 22](../22-polinrider-counting-repositories/) counts by that trait rather than by a filename.
 
 ![The launcher tasks.json of build 4de8b6d6, in which a hidden folder-open task depends on a separate eslint-check task that runs a helper script](../assets/21-launcher-dependson.png)
 
@@ -159,14 +159,14 @@ The trait common to every form is an automatically triggered task, directly or t
 
 The configuration route that OpenSourceMalware reported first has not gone away. A public scanning service links seven files to one of the branch's older sink addresses. Three of them are `craco.config.js`, `tailwind.config.js` and `appconfig.js` launchers from October 2025 and February 2026.
 
-A reviewer who checks only dependencies would miss both routes. A reviewer who opens an unfamiliar workspace in an editor that trusts it would run the editor task before reading it, which is the whole point of the design. Jamf's [account of workspace-task abuse](https://www.jamf.com/blog/threat-actors-expand-abuse-of-visual-studio-code/) describes the same mechanism in other campaigns, and [Part 6](../23-polinrider-detection/) turns the shared trait into a review rule.
+A reviewer who checks only dependencies would miss both routes. A reviewer who opens an unfamiliar workspace in an editor that trusts it would run the editor task before reading it, which is the whole point of the design. Jamf's [account of workspace-task abuse](https://www.jamf.com/blog/threat-actors-expand-abuse-of-visual-studio-code/) describes the same mechanism in other campaigns, and [Part 23](../23-polinrider-detection/) turns the shared trait into a review rule.
 
 ## Persistence: a machine that stays infected
 
 A second account shows the same mechanism at a larger scale and over a longer time. It carries the kit in about 101 of its 148 repositories, written in two waves of pushes two and a half months apart:
 
 - The 81 repositories pushed on 14 August 2026 carry an older launcher and no fake font.
-- The 29 repositories of a bulk re-push on 29 October carry the launcher identical to the one in my analyzed loader, this time together with a fake font.
+- The 29 repositories of a bulk re-push on 29 October carry the launcher identical to the one on the first developer's account, this time together with a fake font.
 
 | Push day | Repositories | Launcher build | Fake font |
 |---|---:|---|---|
@@ -179,7 +179,7 @@ A second account shows the same mechanism at a larger scale and over a longer ti
 
 Those are push-day counts. Together they come to 132 repositories, more than the roughly 101 that carry the kit today, and I have not reconciled the two from the spread data. They do not divide the infected repositories neatly between the waves, but they show a machine that stayed infected across a change in the operator's tooling. Its compromise falls on or before 14 August, with either a reinfection or a tooling update in October.
 
-The two waves also straddle the hand-over between the Ethereum resolver wallets of [Part 3](../20-polinrider-wallets-and-hosts/): the August wave sits in the era of wallet B and the October wave in that of wallet C. Two and a half months apart, however, the waves do not date the hand-over itself. A build made before a hand-over keeps pointing at the retired wallet and is never retrofitted, so a victim's build dates the infection but does not tell which wallet is current.
+The two waves also straddle the hand-over between the Ethereum resolver wallets of [Part 20](../20-polinrider-wallets-and-hosts/): the August wave sits in the era of wallet B and the October wave in that of wallet C. Two and a half months apart, however, the waves do not date the hand-over itself. A build made before a hand-over keeps pointing at the retired wallet and is never retrofitted, so a victim's build dates the infection but does not tell which wallet is current.
 
 The 32 accounts that appear in both my inline-launcher and my helper-script searches show the same persistence across the wider population. Their machines wrote the kit into repositories under two different launcher generations.
 
@@ -198,7 +198,7 @@ A comparison with Miasma, the other repository worm of 2026, makes the commit me
 
 ## Exposure: write access, not audience
 
-These repositories are not lures aimed at the public, and their audience shows it. Across the 177 public repositories of the three victims I studied in detail, the combined audience is two stars, four forks and two watchers. All eighteen infected repositories on the first account have no stars, forks or watchers at all. All four forks across the three accounts predate the injections and are clean, because a fork does not receive later commits from its source.
+These repositories are not lures aimed at the public, and their audience shows it. Across the 177 public repositories of the three victims I studied in detail, the combined audience is two stars, four forks and two watchers. All eighteen infected repositories on the first account other than the take-home copy have no stars, forks or watchers at all. All four forks across the three accounts predate the injections and are clean, because a fork does not receive later commits from its source.
 
 That negative is only as strong as the instrument. Stars and forks bound the visible audience and say nothing about the actual one: anyone who received the code privately, as a client does, is invisible from public data.
 
@@ -219,4 +219,4 @@ Response has an order that follows from this:
 
 Takedown requests need the same care, because most infected repositories belong to victims. The owner should hear about it first, and a report to the platform should describe the repository as victim-owned rather than as attacker infrastructure.
 
-How many such repositories exist is the question of Part 5, and the answer depends more on the shape of the search than I expected.
+How many such repositories exist is the question of [Part 22](../22-polinrider-counting-repositories/), and the answer depends more on the shape of the search than I expected.

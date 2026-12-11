@@ -42,7 +42,7 @@ I found that PolinRider's Ethereum resolver runs on three wallets that hand one 
 
 ## Method: a closed enumeration over the chain
 
-The step that made this possible follows directly from the encoding described in [Part 2](../19-polinrider-ethereum-address-book/). The recipient of a resolver transaction is a fixed function of the host it names: the four address bytes twice, followed by `helloipbot!!`. I can therefore compute that recipient for any host and ask the chain which wallets ever sent a transaction to it.
+The step that made this possible follows directly from the encoding described in [Part 19](../19-polinrider-ethereum-address-book/). The recipient of a resolver transaction is a fixed function of the host it names: the four address bytes twice, followed by `helloipbot!!`. I can therefore compute that recipient for any host and ask the chain which wallets ever sent a transaction to it.
 
 The enumeration ran as a loop:
 
@@ -145,15 +145,15 @@ The same four measures point the other way on the operation's money wallets, whi
 
 I grouped the 1,148 decoded beacons into 743 sessions, opening a new session after any gap longer than 90 minutes. The sessions spread almost evenly across the twenty-four hours of the UTC day. The densest ten consecutive hours hold 43% of them, against about 42% for a uniform clock.
 
-Rotation, on the other hand, follows no clock. Nine rotation events give intervals from 1.85 to 38.78 days, with a median of 11.27. The intervals are 1.85, 38.78, 6.01, 6.96, 24.40, 15.57, 2.20 and 27.78 days, with a standard deviation of 13.62, so there is no period to predict. I count a rotation as the first beacon naming a host, merging hosts first named within six hours of each other because each beacon carries two addresses. I could not distinguish any reaction to my own disclosures from chance: the forty I sent in November set a baseline lag of about two and a half days, against the two days observed. The monthly baselines were 10.5 days in August, 28.5 in September and 21.5 in October, and every rotation but the last came 11.4 to 36.3 days after the nearest preceding disclosure.
+Rotation, on the other hand, follows no clock. Nine rotation events give intervals from 1.85 to 38.78 days, with a median of 11.27. The intervals are 1.85, 38.78, 6.01, 6.96, 24.40, 15.57, 2.20 and 27.78 days, with a standard deviation of 13.62, so there is no period to predict. I count a rotation as the first beacon naming a host, merging hosts first named within six hours of each other because each beacon carries two addresses. The first event is wallet A's setup-day placeholder beacons of 12 July, so the first interval, 1.85 days, runs from setup to the first real host on 14 July; without it the median of the remaining seven intervals is 15.57 days. I could not distinguish any reaction to my own disclosures from chance: the forty I sent in November set a baseline lag of about two and a half days, against the two days observed. The monthly baselines were 10.5 days in August, 28.5 in September and 21.5 in October, and every rotation but the last came 11.4 to 36.3 days after the nearest preceding disclosure.
 
-One timing result survives these doubts because block times cannot be spoofed. Nine of the eleven hosts were first named between 00:00 and 07:00 UTC. That tells me when someone chose to rotate, not where that person sits. The money side of the operation, whose hand-started batches concentrate in a similar early-UTC window, is the subject of [Part 7](../24-polinrider-money/).
+One timing result survives these doubts because block times cannot be spoofed. Nine of the eleven hosts were first named between 00:00 and 07:00 UTC. That tells me when someone chose to rotate, not where that person sits. The money side of the operation, whose hand-started batches concentrate in a similar early-UTC window, is the subject of [Part 24](../24-polinrider-money/).
 
 ## Infrastructure: hosts that only the chain can name
 
 The eleven hosts sit on two networks: the first nine in Evoxt's AS149440 and the last two in AS399486. They defeat the usual pivots by construction:
 
-- **No certificates.** The resolver side runs its servers as bare addresses on raw ports. Across all 26 resolver-side hosts I hold, only two certificates exist, both for a domain of the separate npm cluster discussed in [Part 6](../23-polinrider-detection/), so there is no certificate clock to read.
+- **No certificates.** The resolver side runs its servers as bare addresses on raw ports. Across all 26 resolver-side hosts I hold, only two certificates exist, both for a domain of the separate npm cluster discussed in [Part 23](../23-polinrider-detection/), so there is no certificate clock to read.
 - **No scan pivot.** Fingerprint scanning across the shared hosting networks, with roughly 1,300 hosts answering on port 443 in AS399486 alone, never produced a host that the on-chain dead drop had not already named. The chain rather than the internet is the authoritative host list.
 - **Feeds.** Five of the hosts were already in public abuse feeds when I found them, and none is in the public maltrail Lazarus list.
 
@@ -184,15 +184,15 @@ Each beacon costs gas, which turns a wallet's balance into a forecast. I divided
 Where the gas comes from is more informative than how much it costs:
 
 - Wallets B and C were partly funded from a FixedFloat payout address, a no-registration swap service, so the shared payout reflects a habit rather than common control. It sent 0.017637 ETH to wallet B on 25 July and 0.020671 ETH to wallet C on 14 October, and on each of those dates it made more than 500 payouts to hundreds of recipients. The proof of common control is the shared hosts, not the funding.
-- Wallet C's first gas came on BNB Smart Chain from the paymaster `0xe6a869f1`, which also paid 410 USDT to wallet A's funder. [Part 2](../19-polinrider-ethereum-address-book/) shows the same account seeding a TRON-branch payload store one minute earlier.
+- Wallet C's first gas came on BNB Smart Chain from the paymaster `0xe6a869f1`, which also paid 410 USDT to wallet A's funder. [Part 19](../19-polinrider-ethereum-address-book/) shows the same account seeding a TRON-branch payload store one minute earlier.
 - The wallet that pays the resolver fees, `0xf97062cb`, is a drain collection address. About twenty-two established personal wallets sent into it what for most of them was their last transaction.
-- Wallet B returned its remaining 0.0293 ETH to it on 14 October, the same day both wallets announced `23.27.13[.]72`.
+- Wallet B returned 0.0293 ETH to it on 14 October, the same day both wallets announced `23.27.13[.]72`.
 
 The collection address first moved on 3 September at 02:01 UTC, a day before wallet C's first beacon. Of the roughly thirty addresses that sent it ETH by 3 November, about twenty-two were established personal wallets, first active between 2021 and 2025 and with up to 533 transactions, for which that transfer was their last outgoing transaction; nine were emptied within eleven minutes on 3 September. What came in left at once, tokens through the 1inch router within the hour and about 2.47 ETH into the LI.FI bridge contract in September.
 
 The funding rails are non-custodial throughout. The intermediate funders are fresh, unlabeled accounts and EIP-7702 delegated smart accounts whose counterparties are bridges and decentralized-exchange routers, and wallet C's first Ethereum gas was bridged in through Across. No labeled centralized-exchange deposit address appears anywhere in the funder cluster, so the only provider-held record on this side is FixedFloat's order data, which only law enforcement can request.
 
-That the transfers into the collection address were thefts by this operation is an inference I hold open. Part 7 sets it out with the rest of the money.
+That the transfers into the collection address were thefts by this operation is an inference I hold open. [Part 24](../24-polinrider-money/) sets it out with the rest of the money.
 
 ## Prior reporting: two of three wallets are public
 
@@ -205,7 +205,7 @@ Two of these three wallets are now public:
 
 JFrog's and StepSecurity's reports also give wallet B a public face: a fake company, `accurasofthire[.]com`, with hidden GitHub hiring accounts, the recruiter persona `oleksandr3201`, ten look-alike npm packages and a delivery through a camera driver and a browser extension. Sonatype's ten hijacked npm packages read wallet C.
 
-For the eleventh host the outside record is thinner than it looks. The only public label calling `95.135.181[.]84` NullReceiver is a ThreatFox entry I filed myself, which I exclude from every corroboration count, and urlscan holds no scan of it. The only outside evidence touching that host is the single undetected sample described in [Part 2](../19-polinrider-ethereum-address-book/).
+For the eleventh host the outside record is thinner than it looks. The only public label calling `95.135.181[.]84` NullReceiver is a ThreatFox entry I filed myself, which I exclude from every corroboration count, and urlscan holds no scan of it. The only outside evidence touching that host is the single undetected sample described in [Part 19](../19-polinrider-ethereum-address-book/).
 
 Wallet A and the enumeration that ties all three together appeared in no publication I found.
 
@@ -215,4 +215,4 @@ The three wallets are one pool run by a scheduler and paid for out of a drain co
 
 For defenders, the practical consequence is to take host lists from the chain and to treat each address as a dated association. Watching the resolver wallets shows each rotation with its block time, and a wallet's balance and refunds forecast how long it will keep beaconing.
 
-The chain told me which servers the loaders were told to use and when; [Part 4](../21-polinrider-repository-spread/) returns to the repositories to show how the same loader reached thousands of projects whose owners never spoke to a recruiter.
+The chain told me which servers the loaders were told to use and when; [Part 21](../21-polinrider-repository-spread/) returns to the repositories to show how the same loader reached thousands of projects whose owners never spoke to a recruiter.

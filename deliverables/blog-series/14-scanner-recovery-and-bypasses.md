@@ -122,7 +122,7 @@ After recording those results, I changed the engine to cover the structures the 
 ### Evaluator and rule changes
 
 - The evaluator now follows `var` and `let` bindings when it can show they are never reassigned in the declaring scope.
-- It handles constant `atob` and `Buffer.from` calls, known-array spreads into functions such as `String.fromCharCode`, and `eval` when the argument is a constant function name. It still leaves other dynamic text unevaluated.
+- It handles constant `atob` and `Buffer.from` calls, known-array spreads into functions such as `String.fromCharCode`, and resolves `eval` symbolically, without running it, when the argument is a constant function name. It still leaves other dynamic text unevaluated.
 - Clipboard analysis now follows values assigned to mutable variables, copy handlers written as object methods, and the hidden-textarea `execCommand('copy')` flow.
 - Electron checks resolve split or decoded environment-variable names and encoded PowerShell.
 - Loader analysis follows recognized ciphers to code-compilation sinks such as `Module._compile`, `vm`, `eval` and `Function`, including bindings inside functions.

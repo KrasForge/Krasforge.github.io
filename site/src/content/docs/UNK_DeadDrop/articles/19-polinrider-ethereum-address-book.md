@@ -150,7 +150,7 @@ The routing says which host a tag class used, not which victims carried which ta
 
 Every build also dates itself. The stage's version string is a date plus a build counter, running from `260519` in May 2026 to `2601104` in November, and the same convention appears in the marker comments it stamps on files it infects, from `/*C250617A*/` to `/*RS261003*/`. A sample from this kit therefore carries a build date even where no upload record, push date or certificate exists.
 
-From October the embedded addresses are defaults rather than facts about any victim. The stage answers a `connect_info` event that can overwrite its upload host while it runs, and its command set has always included an `ss_connect:<host>` re-homing command. The October builds move their socket and upload pair in four steps over sixteen days, from `154.91.0[.]20` through `95.135.181[.]15` and `95.135.181[.]25` to `2.56.123[.]203`, still the configuration of the last build on 4 November. Its request paths, `/verify-human/<tag>` for logging, `/u/f` for stolen files and `/0x/patch/` for host profiles, stayed constant across every rotation, which is why [Part 6](../23-polinrider-detection/) builds detection on them rather than on addresses.
+From October the embedded addresses are defaults rather than facts about any victim. The stage answers a `connect_info` event that can overwrite its upload host while it runs, and its command set has always included an `ss_connect:<host>` re-homing command. The October builds move their socket and upload pair in four steps over sixteen days, from `154.91.0[.]20` through `95.135.181[.]15` and `95.135.181[.]25` to `2.56.123[.]203`, still the configuration of the last build on 4 November. Its request paths, `/verify-human/<tag>` for logging, `/u/f` for stolen files and `/0x/patch/` for host profiles, stayed constant across every rotation, which is why [Part 23](../23-polinrider-detection/) builds detection on them rather than on addresses.
 
 ### Sibling carriers
 
@@ -277,4 +277,4 @@ The same design leaves a complete public record of the operator's instructions a
 
 The record also ends earlier than the operation. The chain stops giving evidence when the operator stops writing payloads to it, while the servers carry on, so the last write is not the last day of activity. Request paths that stayed constant across every rotation are the better long-term anchor.
 
-[Part 3](../20-polinrider-wallets-and-hosts/) follows that record for the Ethereum branch: three resolver wallets, eleven hosts, and the shared destinations that show the wallets to be one pool.
+[Part 20](../20-polinrider-wallets-and-hosts/) follows that record for the Ethereum branch: three resolver wallets, eleven hosts, and the shared destinations that show the wallets to be one pool.

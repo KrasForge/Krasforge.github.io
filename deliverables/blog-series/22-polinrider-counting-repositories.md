@@ -36,7 +36,7 @@ The number carries meaning only together with the definition that produced it an
 
 ## Method: counting by behavior, not filename
 
-Counting by filename would have failed from the start, for the reasons [Part 4](21-polinrider-repository-spread.md) describes, so every pass counts by behavior. An editor task is a launcher when it meets two conditions:
+Counting by filename would have failed from the start, for the reasons [Part 21](21-polinrider-repository-spread.md) describes, so every pass counts by behavior. An editor task is a launcher when it meets two conditions:
 
 - it is triggered automatically on folder open, directly or through a `dependsOn` chain from such a task;
 - it runs with Node, directly or through a helper script it calls, a file whose path contains `public/fonts/` at any depth.
@@ -119,7 +119,7 @@ Within the third pass the most common executed file was `fa-brand-400.orc`, in 2
 
 A later pass that finds more repositories is not automatically evidence of new spread. Splitting queries by file size recovered candidates that a single capped query could not, and searching nested paths recovered repositories that earlier signatures could not match. None of those improvements dates the original malicious change.
 
-The repositories' own push dates, which I read separately, do show a rise: launcher pushes went from about fifty a week in calendar weeks 39 to 41 of 2026 to about two hundred a week in weeks 42, 43 and 45. A push date is only a repository's last push, however, so an old infection pushed again later appears as new. Code search itself returns no push times at all, and [Part 4](21-polinrider-repository-spread.md) shows push time to be the only reliable clock for this kit. Without stable definitions and retained timestamps, a better search looks like an outbreak and a worse one looks like a successful cleanup.
+The repositories' own push dates, which I read separately, do show a rise: launcher pushes went from about fifty a week in calendar weeks 39 to 41 of 2026 to about two hundred a week in weeks 42, 43 and 45. A push date is only a repository's last push, however, so an old infection pushed again later appears as new. Code search itself returns no push times at all, and [Part 21](21-polinrider-repository-spread.md) shows push time to be the only reliable clock for this kit. Without stable definitions and retained timestamps, a better search looks like an outbreak and a worse one looks like a successful cleanup.
 
 ## Comparison: public counts measure a different net
 
@@ -143,7 +143,7 @@ Counting the launcher files themselves raises a parallel trap. A 67-repository s
 |---|---|---|
 | `5e226620` | 26 March to 4 November 2026 | the long-running workhorse |
 | `5b08e3cd` | September 2026 | still carries resolver wallet B |
-| `d8d23107` | 10 October to 6 November 2026 | the build of my analyzed loader |
+| `d8d23107` | 10 October to 6 November 2026 | the launcher build on the first developer's account |
 | `4de8b6d6` | from 4 November 2026 | first build with the helper scripts |
 | `dc23e7fe` | appeared 6 November 2026 | current at the time of the passes |
 
@@ -198,4 +198,4 @@ Wallet keys, repository accounts and infected machines are three different popul
 
 For anyone measuring a campaign like this, the lesson is to count by behavior, keep the definition stable, retain timestamps and take the union of differently shaped queries. A single capped search samples the index, not the population.
 
-[Part 6](23-polinrider-detection.md) uses what the counting taught me about forms and disguises to describe detection that does not depend on a filename, and [Part 7](24-polinrider-money.md) returns to the drained wallets.
+[Part 23](23-polinrider-detection.md) uses what the counting taught me about forms and disguises to describe detection that does not depend on a filename, and [Part 24](24-polinrider-money.md) returns to the drained wallets.

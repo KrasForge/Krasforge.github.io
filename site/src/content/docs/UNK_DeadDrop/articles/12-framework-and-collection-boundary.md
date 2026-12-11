@@ -175,7 +175,7 @@ Overlord is a public framework that many unrelated parties run, so a practical t
 
 The same rule applies to public sample collections. The `overlord` tags there are dominated by other operators' deployments of the framework on its default port 5173 and by unrelated builds sharing the name, so they cannot isolate this actor ([Part 11](../11-detection-engineering/)).
 
-For file hunting, the wallet-agent rule and [capture-agent rule](https://github.com/KrasForge/unk-scanner/blob/main/rules/yara/deaddrop_capture_agent.yar) select different marker combinations. Both remain experimental. A hit identifies content for inspection, and can include source or research material containing those strings.
+For file hunting, the wallet-agent rule and [capture-agent rule](https://github.com/KrasForge/unk-scanner/blob/main/rules/yara/deaddrop_capture_agent.yar) select different marker combinations. Both remain experimental. A hit identifies content for inspection. The wallet-agent rule requires ELF magic at byte zero, so plain text cannot match it ([Part 11](../11-detection-engineering/)); the capture-agent rule has no header check, so a hit on it can still be source or research material containing those strings.
 
 ## Limitations
 
