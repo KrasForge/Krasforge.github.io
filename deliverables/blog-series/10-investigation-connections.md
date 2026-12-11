@@ -95,7 +95,7 @@ On 25 July my own watch recorded a further commit that cut the file to `api.ches
 
 A certificate naming `api.cklomino[.]ink` and a Subtensor sign-in panel observed at `207.241.172[.]222` connect that address to the historical service. Passive DNS and related research-service records supplied further pivots. These observations date service associations.
 
-Every serving and command address I observed from July to November sits with one shared-hosting provider, Advin, so exclusive ownership of any address remains unverified. Before July the pattern did not hold: the first Overlord server stood at RouterHosting from 26 May, and the dashboard spent part of June at Liga Hosting ([Part 16](16-control-layer-after-october.md)). Client refresh behavior and connections after the configuration change remain unknown.
+Every serving and command address I observed from July to November sits with one shared-hosting provider, Advin, so exclusive ownership of any address remains unverified. Before July the pattern held with one exception: the first Overlord server was already at Advin from 26 May, but the dashboard spent part of June at Liga Hosting ([Part 16](16-control-layer-after-october.md)). Client refresh behavior and connections after the configuration change remain unknown.
 
 ### The late-July lures
 
