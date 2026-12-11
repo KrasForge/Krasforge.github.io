@@ -81,7 +81,8 @@ export default defineConfig({
         PageTitle: './src/components/PageTitle.astro',
         Hero: './src/components/Hero.astro',
         Footer: './src/components/Footer.astro',
-        LastUpdated: './src/components/LastUpdated.astro'
+        LastUpdated: './src/components/LastUpdated.astro',
+        ThemeProvider: './src/components/ThemeProvider.astro'
       },
       credits: false,
       // One top-level group per blog. src/routeData.ts shows a blog's pages only

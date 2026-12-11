@@ -127,7 +127,7 @@ main { padding: 0; }
   letter-spacing: -0.01em;
 }
 .sl-markdown-content h4 {
-  font: 600 15px/1.4 var(--font-sans);
+  font: italic 400 20px/1.35 var(--font-serif);
   color: var(--fg-2);
 }
 /* The number hangs in the margin so wrapped titles stay aligned. */
@@ -413,7 +413,7 @@ mobile-starlight-toc .isMobile a {
   border-bottom: 1px solid var(--border-1);
 }
 [data-has-hero] .sl-markdown-content h3 {
-  font: 600 15px/1.4 var(--font-sans);
+  font: italic 400 20px/1.35 var(--font-serif);
   color: var(--accent-text);
 }
 [data-has-hero] .sl-markdown-content .level-h3 + ol {
