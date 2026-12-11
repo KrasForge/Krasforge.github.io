@@ -5,20 +5,17 @@ description: Papers, evidence reports, detection rules, and the downloadable sou
 
 The site ships with the public materials needed to review the series without depending on the original workspace layout.
 
-## Papers and source edition
+## Paper and source edition
 
-The nine papers of *Recruitment Malware Against Software Developers, 2024–2026*, preprints dated 19 November 2026:
-
-- Paper I: [UNK_DeadDrop: An Overview of a Recruitment-Malware Operation Against Software Developers, from Target Harvesting to Cash-Out](__BASE_PATH__/papers/Paper-01-I-Overview.pdf)
-- Paper II: [Initial Access in UNK_DeadDrop: ClickFix Pages, a Malicious Editor Extension and Auto-Executing Repositories](__BASE_PATH__/papers/Paper-02-II-Initial-Access.pdf)
-- Paper III: [The UNK_DeadDrop Implant: Credential Collection, Screen Streaming and COM-Based Privilege Elevation in an Overlord-Derived Toolkit](__BASE_PATH__/papers/Paper-03-III-Implant.pdf)
-- Paper IV: [Command-and-Control Infrastructure of UNK_DeadDrop, 2025–2026: GitLab Dead Drops, Administration Panels and Hosting](__BASE_PATH__/papers/Paper-04-IV-C2-Infrastructure.pdf)
-- Paper V: [Financial Flows Behind Blockchain-Resolved Command and Control: Funding, Laundering and Cash-Out in PolinRider, with Observations on UNK_DeadDrop](__BASE_PATH__/papers/Paper-05-V-Financial-Flows.pdf)
-- Paper VI: [The TronzitVeca Persona Farm: Fabricated Developer Identities and Copied Commit Histories on GitHub](__BASE_PATH__/papers/Paper-06-VI-Persona-Farm.pdf)
-- Paper VII: [PolinRider: Repository Propagation and Blockchain-Resolved Command and Control Across TRON, BNB Smart Chain and Ethereum](__BASE_PATH__/papers/Paper-07-VII-PolinRider.pdf)
-- Paper VIII: [Distinguishing UNK_DeadDrop, PolinRider and the Contagious Interview Ecosystem: Linking Criteria and External Attribution](__BASE_PATH__/papers/Paper-08-VIII-Separation-and-Attribution.pdf)
-- Paper IX: [Static Detection of Developer-Targeted Lures: String Recovery, Configuration-Initiated Execution and the Limits of Source Scanning](__BASE_PATH__/papers/Paper-09-IX-Static-Detection.pdf)
-
+- Paper I, overview: [PDF](__BASE_PATH__/papers/Paper-01-I-Overview.pdf).
+- Paper II, initial access: [PDF](__BASE_PATH__/papers/Paper-02-II-Initial-Access.pdf).
+- Paper III, implant: [PDF](__BASE_PATH__/papers/Paper-03-III-Implant.pdf).
+- Paper IV, command-and-control infrastructure: [PDF](__BASE_PATH__/papers/Paper-04-IV-C2-Infrastructure.pdf).
+- Paper V, financial flows: [PDF](__BASE_PATH__/papers/Paper-05-V-Financial-Flows.pdf).
+- Paper VI, persona farm: [PDF](__BASE_PATH__/papers/Paper-06-VI-Persona-Farm.pdf).
+- Paper VII, PolinRider: [PDF](__BASE_PATH__/papers/Paper-07-VII-PolinRider.pdf).
+- Paper VIII, separation and attribution: [PDF](__BASE_PATH__/papers/Paper-08-VIII-Separation-and-Attribution.pdf).
+- Paper IX, static detection: [PDF](__BASE_PATH__/papers/Paper-09-IX-Static-Detection.pdf).
 - [Blog series source package](__SERIES_PATH__/downloads/UNK_DeadDrop-Blog-Series.zip)
 
 ## Evidence reports

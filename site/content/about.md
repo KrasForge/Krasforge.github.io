@@ -24,43 +24,41 @@ hero:
 
 ## Papers
 
-*Recruitment Malware Against Software Developers, 2024–2026* is a series of nine papers on UNK_DeadDrop and the separate PolinRider operation. Paper I connects the stages, and Papers II to IX treat each one in depth. All nine are preprints dated 19 November 2026, with an evidence cutoff of 17 November 2026.
-
 - [UNK_DeadDrop: An Overview of a Recruitment-Malware Operation Against Software Developers, from Target Harvesting to Cash-Out](__BASE_PATH__/papers/Paper-01-I-Overview.pdf)
 
-  Paper I · Preprint · 19 November 2026 · PDF, 15 pages
+  Preprint · 2026
 
 - [Initial Access in UNK_DeadDrop: ClickFix Pages, a Malicious Editor Extension and Auto-Executing Repositories](__BASE_PATH__/papers/Paper-02-II-Initial-Access.pdf)
 
-  Paper II · Preprint · 19 November 2026 · PDF, 20 pages
+  Preprint · 2026
 
 - [The UNK_DeadDrop Implant: Credential Collection, Screen Streaming and COM-Based Privilege Elevation in an Overlord-Derived Toolkit](__BASE_PATH__/papers/Paper-03-III-Implant.pdf)
 
-  Paper III · Preprint · 19 November 2026 · PDF, 20 pages
+  Preprint · 2026
 
 - [Command-and-Control Infrastructure of UNK_DeadDrop, 2025–2026: GitLab Dead Drops, Administration Panels and Hosting](__BASE_PATH__/papers/Paper-04-IV-C2-Infrastructure.pdf)
 
-  Paper IV · Preprint · 19 November 2026 · PDF, 23 pages
+  Preprint · 2026
 
 - [Financial Flows Behind Blockchain-Resolved Command and Control: Funding, Laundering and Cash-Out in PolinRider, with Observations on UNK_DeadDrop](__BASE_PATH__/papers/Paper-05-V-Financial-Flows.pdf)
 
-  Paper V · Preprint · 19 November 2026 · PDF, 22 pages
+  Preprint · 2026
 
 - [The TronzitVeca Persona Farm: Fabricated Developer Identities and Copied Commit Histories on GitHub](__BASE_PATH__/papers/Paper-06-VI-Persona-Farm.pdf)
 
-  Paper VI · Preprint · 19 November 2026 · PDF, 16 pages
+  Preprint · 2026
 
 - [PolinRider: Repository Propagation and Blockchain-Resolved Command and Control Across TRON, BNB Smart Chain and Ethereum](__BASE_PATH__/papers/Paper-07-VII-PolinRider.pdf)
 
-  Paper VII · Preprint · 19 November 2026 · PDF, 24 pages
+  Preprint · 2026
 
 - [Distinguishing UNK_DeadDrop, PolinRider and the Contagious Interview Ecosystem: Linking Criteria and External Attribution](__BASE_PATH__/papers/Paper-08-VIII-Separation-and-Attribution.pdf)
 
-  Paper VIII · Preprint · 19 November 2026 · PDF, 22 pages
+  Preprint · 2026
 
 - [Static Detection of Developer-Targeted Lures: String Recovery, Configuration-Initiated Execution and the Limits of Source Scanning](__BASE_PATH__/papers/Paper-09-IX-Static-Detection.pdf)
 
-  Paper IX · Preprint · 19 November 2026 · PDF, 21 pages
+  Preprint · 2026
 
 ## Tools and code
 
