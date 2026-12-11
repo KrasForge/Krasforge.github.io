@@ -161,7 +161,7 @@ Continuity also runs through configuration. An agent token in the workspace sett
 
 Beside the Overlord panel and the phishing-operations console of [Part 8](../08-administration-platform/) stands a third system. Cortex, captured on port 8080 of `207.241.172[.]222` on 11 November, opens a WebSocket to its own host with a GUI role, uses its own login and contains no plugin references.
 
-I tested it against Overlord's plugin model. In that model, a plugin is an archive with a panel interface and a native library that rides a plugin-event channel on the existing Overlord connection. Cortex does none of that, so it is a distinct command-and-control system rather than a theme or plugin.
+I tested it against Overlord's plugin model. In that model, a plugin is an archive with a panel interface and a WebAssembly module that rides a plugin-event channel on the existing Overlord connection. Cortex does none of that, so it is a distinct command-and-control system rather than a theme or plugin.
 
 ### Command set
 

@@ -72,7 +72,7 @@ The Linux difference points to per-platform tailoring over time. The streaming d
 
 Diffing the July Linux build's dependency set against the public framework's own module file shows the size of the cut. The framework's WebRTC transport, audio capture, webcam capture, video encoding, screen capture, Windows pseudoconsole and desktop bus are all absent, while the operators' own SQLite driver for reading browser databases was already present in May. The July Linux agent is therefore provisioned as a credential-theft and shell tool rather than a surveillance tool. Noise reduction on Linux is a plausible motive, but that motive is my inference.
 
-A build's symbol table is also not the end of its capability. The Go agent speaks the framework's protocol, which includes a `screenshot` command and a plugin channel through which the server can stream a native library into a running agent. Any capability set read from a Go build is a floor rather than a ceiling. [Part 16](16-control-layer-after-october.md) describes the Cortex console, whose own agent I do not hold.
+A build's symbol table is also not the end of its capability. The Go agent speaks the framework's protocol, which includes a `screenshot` command and a plugin channel through which the server can stream a WebAssembly plugin module into a running agent, which the agent loads with its embedded `wazero` runtime. Any capability set read from a Go build is a floor rather than a ceiling. [Part 16](16-control-layer-after-october.md) describes the Cortex console, whose own agent I do not hold.
 
 ### TLS key logging, not keystrokes
 

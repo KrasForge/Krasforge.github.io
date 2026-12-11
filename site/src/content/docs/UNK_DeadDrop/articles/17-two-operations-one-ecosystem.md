@@ -294,7 +294,7 @@ Two pieces of outside telemetry corroborate my decodes rather than my attributio
 
 Public sample services add a narrower layer. Of the fourteen hashes MalwareBazaar holds for my samples, four were cataloged by other parties before my own uploads. Read in full rather than by their tags, the third-party records offer no reasoned independent attribution: one accurate mechanism-level reading that draws no attribution, one bare `lazarus` tag with no stated reasoning, two automated pipelines, and one automatic label whose "payload hashes" include an AES-256-GCM key a vendor had printed. I never count an entry filed from my own account.
 
-At the scale of the whole record the result is the same. Of 2,138 documents I analyzed for source independence, 1,605 could not be placed with a reporting origin, and after a per-link review only two claims count as independently supported. That is expected for a record made mostly of my own analysis, and it is why the separation is my analysis of my own evidence, checked against outside reporting where it exists.
+At the scale of the whole record the result is the same. Of 2,138 documents I analyzed for source independence, 1,605 could not be placed with a reporting origin, and an automated review of the 6,035 claims linked to UNK_DeadDrop found only two independently supported by a source of separate origin, and eleven contradicted. That review measures origin across the whole record, not the per-source reading behind Table 1, so the two do not conflict. That is expected for a record made mostly of my own analysis, and it is why the separation is my analysis of my own evidence, checked against outside reporting where it exists.
 
 ## Consistency: the North Korean fit and where it stops
 

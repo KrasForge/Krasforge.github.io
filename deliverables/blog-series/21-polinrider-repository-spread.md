@@ -161,6 +161,8 @@ A second account shows the same mechanism at a larger scale and over a longer ti
 
 *Table 2. Push days of the second account's infected repositories.*
 
+Where the table shows no fake font, the `5e226620` launcher still has a target: it runs `fa-solid-400.woff2`, a JavaScript loader with no font header kept beside the genuine font files.
+
 Those are push-day counts. Together they come to 132 repositories, more than the roughly 101 that carry the kit today, and I have not reconciled the two from the spread data. They do not divide the infected repositories neatly between the waves, but they show a machine that stayed infected across a change in the operator's tooling. Its compromise falls on or before 14 August, with either a reinfection or a tooling update in October.
 
 The two waves also straddle the hand-over between the Ethereum resolver wallets of [Part 20](20-polinrider-wallets-and-hosts.md): the August wave sits in the era of wallet B and the October wave in that of wallet C. Two and a half months apart, however, the waves do not date the hand-over itself. A build made before a hand-over keeps pointing at the retired wallet and is never retrofitted, so a victim's build dates the infection but does not tell which wallet is current.

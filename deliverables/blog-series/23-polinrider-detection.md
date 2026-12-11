@@ -113,7 +113,7 @@ The results are the reusable part:
 
 The Miasma check was an out-of-sample test. [SafeDep](https://safedep.io/inside-the-miasma-supply-chain-attack-toolkit) describes that kit as wired to run automatically through five developer tools, four of them agent or editor configurations and the fifth the npm test script. The five repositories were those still serving the kit on 7 November among the first eighteen I checked from the published list, with payloads of 4.6 MB under three hashes, and only two of the five carried a `package.json` with the test script.
 
-The evaluation also found its own gap. Eight further repositories, whose paths contain both spaces and parentheses, were missed on the first run, and the reader was fixed to handle them the same day.
+The evaluation also found its own gap. The 300-file test set had no miss. The gap appeared in a separate run, the confirmation pass over the 5,480 third-pass candidates of [Part 22](22-polinrider-counting-repositories.md): eight repositories whose paths contain both spaces and parentheses were missed at first, and the reader was fixed to handle them the same day.
 
 Those figures are bounded by their samples, and they say nothing about endpoint behavior. They show that a check whose selection step does not trust the filename reached payloads that string recovery could not decode and that multi-engine scanning did not flag. Both of those act only after a file has been chosen, and the disguise defeats the choosing.
 
@@ -186,7 +186,7 @@ Four further observations favor the same reading:
 
 - it carries local test endpoints, a loopback relay and a private address;
 - the genuine dead drops it reads were last updated in June, and nothing was updated for this cluster's October and November activity;
-- its commits run on a clock three hours ahead of UTC, where every git host of the real operation runs at UTC;
+- its commits run on a clock three hours ahead of UTC, where every UNK_DeadDrop git host runs at UTC, although I hold no comparable clock for PolinRider's own operators;
 - its nine publisher addresses are fresh and never breached.
 
 The cluster's own server is distinctive in a different way. `node-js[.]dev` was registered on 13 October 2026 (an older registration date in one scanning service belongs to a lapsed earlier registration), runs on the name servers of one privacy provider and resolves to an address at that same provider's hosting company. Only two certificates were ever issued for it, for `cdn.` on 14 October and `npm.` on 15 October. Captures from 2 to 4 November show its root serving a fake "Chrome Update Required" page of 2,465 bytes that was unique in urlscan's index, which makes the page body a usable fingerprint.

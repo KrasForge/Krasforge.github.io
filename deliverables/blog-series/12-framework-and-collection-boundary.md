@@ -98,8 +98,9 @@ The dotted numbers in their strings are ASN.1 object identifiers, not addresses.
 The `browserlogin` package holds Chromium master-key derivation, Safari keychain export, Firefox NSS decryption and a credential vault. The same layer carries:
 
 - a thirty-five-entry wallet-extension list;
-- a bypass of Chrome's App-Bound Encryption;
 - an environment namespace prefixed `GUS_`, whereas every upstream variable is prefixed `OVERLORD_`.
+
+Chrome's App-Bound Encryption, which exists only on Windows, is not in these builds: its bypass sits in the Windows stage three of [Part 4](04-credential-wallet-collection.md), whose newest build adds App-Bound master-key derivation and calls to the browser's elevation service.
 
 Collection targets in these builds are Firefox `key4.db`, the wallets MetaMask, Phantom, Backpack, Solflare, TronLink and Enkrypt, the macOS keychain, Chrome and Edge profiles including Edge Beta, and a keyword file search.
 
@@ -109,7 +110,7 @@ An earlier August macOS build, held among public sources only by VirusTotal and 
 
 ### The agent protocol is the framework's
 
-The agent speaks Overlord's own protocol: a WebSocket at `/api/clients/<id>/stream/ws?role=client` with an `X-Agent-Token` header, and snake_case commands including `file_list`, `file_download`, `file_upload`, `file_zip`, `process_list`, `process_kill`, `screenshot`, `silent_exec`, the `plugin_*` family and `uninstall`. Through the plugin channel the server can stream a native library into a running agent, so a build's recovered capability set is a floor rather than a ceiling. No plugin files sit on the serving host, because plugins travel over the agent connection.
+The agent speaks Overlord's own protocol: a WebSocket at `/api/clients/<id>/stream/ws?role=client` with an `X-Agent-Token` header, and snake_case commands including `file_list`, `file_download`, `file_upload`, `file_zip`, `process_list`, `process_kill`, `screenshot`, `silent_exec`, the `plugin_*` family and `uninstall`. Through the plugin channel the server can stream a WebAssembly plugin module into a running agent, so a build's recovered capability set is a floor rather than a ceiling. No plugin files sit on the serving host, because plugins travel over the agent connection.
 
 The C2 panel these agents report to is built from an early-March public Overlord base with only cosmetic changes, which [Part 16](16-control-layer-after-october.md) shows by diffing captured assets against the framework's history. The panel's self-signed certificate also comes from the framework's generator, which writes the machine's own interface addresses into it.
 
