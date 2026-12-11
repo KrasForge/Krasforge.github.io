@@ -7,11 +7,11 @@ import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import { Icon } from '@astrojs/starlight/components';
 
 const githubUrl = 'https://github.com/KrasForge';
-/** `match(id)` marks the current section: everything but the personal page is the blog. */
+/** `match(id)` marks the current section: the blog home and every series page are the blog. */
 const headerNav = [
-  { label: 'Blog', href: '/', match: (id: string) => !['about', '404'].includes(id) },
-  { label: 'Papers', href: '/about/#papers', match: () => false },
-  { label: 'Tools', href: '/about/#tools-and-code', match: () => false },
+  { label: 'Blog', href: '/blog/', match: (id: string) => !['', 'about', '404'].includes(id) },
+  { label: 'Projects', href: '/#projects', match: () => false },
+  { label: 'Papers', href: '/#papers', match: () => false },
   { label: 'About me', href: '/about/', match: (id: string) => id === 'about' }
 ];
 

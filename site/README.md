@@ -1,6 +1,6 @@
 # Site
 
-Astro + Starlight source for Ilja Krasnjanski's blog at `https://krasforge.github.io/`. The root is the blog home page (`content/blog.md`), which lists every series; the personal page with papers, tools and contact details is at `/about/` (`content/about.md`). The UNK_DeadDrop series lives under `/UNK_DeadDrop/`, the addresses it was first published at, with its overview in `content/index.md`. The editable article sources remain in `deliverables/blog-series/`; the site generates its article collection from them before every local or CI build.
+Astro + Starlight source for Ilja Krasnjanski's site at `https://krasforge.github.io/`. The root is the personal homepage (`content/home.md`) with projects, writing, papers, tools and contact; the blog home is at `/blog/` (`content/blog.md`), which lists every series grouped as in the sidebar; `/about/` (`content/about.md`) holds the background and the analytics notice. The UNK_DeadDrop series lives under `/UNK_DeadDrop/`, the addresses it was first published at, with its overview in `content/index.md`. The editable article sources remain in `deliverables/blog-series/`; the site generates its article collection from them before every local or CI build.
 
 ## Local preview
 

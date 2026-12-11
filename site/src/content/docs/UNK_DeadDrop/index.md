@@ -32,7 +32,7 @@ hero:
       link: /UNK_DeadDrop/articles/01-clickfix-clipboard-manipulation/
       icon: right-arrow
     - text: Read the nine papers
-      link: /about/#papers
+      link: /#papers
       variant: minimal
     - text: Open Source Detection Rules
       link: https://github.com/KrasForge/unk-scanner

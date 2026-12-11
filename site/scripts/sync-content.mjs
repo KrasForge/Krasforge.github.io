@@ -38,9 +38,8 @@ const sourceFiles = (await readdir(seriesRoot))
 const fillPaths = (text) => text.replaceAll('__SERIES_PATH__', seriesPrefix).replaceAll('__BASE_PATH__', basePrefix);
 
 await mkdir(docsRoot, { recursive: true });
-// The site root is the blog home page. A `<!-- series-list: Folder -->` marker
-// takes the hand-written article list ("Read the investigation") from that
-// series' overview, so each list is maintained in one place.
+// The blog home (/blog/) carries a `<!-- series-list: Folder -->` marker per
+// series, filled from that series' hand-written list ("Read the investigation").
 const seriesOverview = await readFile(resolve(contentRoot, 'index.md'), 'utf8');
 const seriesList = (() => {
   const start = seriesOverview.indexOf('## Read the investigation');
@@ -73,7 +72,10 @@ const blogList = await (async () => {
 })();
 const blogHome = (await readFile(resolve(contentRoot, 'blog.md'), 'utf8'))
   .replace(`<!-- series-list: ${seriesFolder} -->`, blogList);
-await writeFile(resolve(siteDocsRoot, 'index.md'), fillPaths(blogHome));
+// The site root is the author's personal homepage; the blog home is /blog/.
+await writeFile(resolve(siteDocsRoot, 'index.md'), fillPaths(await readFile(resolve(contentRoot, 'home.md'), 'utf8')));
+await mkdir(resolve(siteDocsRoot, 'blog'), { recursive: true });
+await writeFile(resolve(siteDocsRoot, 'blog', 'index.md'), fillPaths(blogHome));
 // The author's personal page.
 await writeFile(resolve(siteDocsRoot, 'about.md'), fillPaths(await readFile(resolve(contentRoot, 'about.md'), 'utf8')));
 // Series pages under /UNK_DeadDrop/.

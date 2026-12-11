@@ -1,80 +1,127 @@
 ---
-title: Blog
-description: Investigations of developer-targeted malware by Ilja Krasnjanski, published with the evidence behind each finding.
+title: Home
+description: Ilja Krasnjanski's projects, writing, papers and tools, from operating systems and knowledge tools to audio hardware, game engines and security research.
 template: splash
 hero:
-  title: Security research on attacks <em>aimed at developers.</em>
-  tagline: Long-form investigations that start from the artifacts, with the evidence, papers and detections behind each finding published alongside.
+  title: Ilja Krasnjanski
+  tagline: I build systems and study how they fail, from operating systems, knowledge tools and audio hardware to game engines and security research. This is where the projects, the writing and the papers come together.
   actions:
-    - text: Start with UNK_DeadDrop
-      link: /UNK_DeadDrop/
-    - text: About me
-      link: /about/
+    - text: Read the blog
+      link: /blog/
+    - text: Projects
+      link: '#projects'
+    - text: GitHub
+      link: https://github.com/KrasForge
 ---
 
-## UNK_DeadDrop
+## Projects
 
-Developer-targeted recruitment malware followed from three phishing emails through delivery, collection, infrastructure, personas and attribution, and on to PolinRider, a separate operation. 24 parts, 2026. [Series overview](/UNK_DeadDrop/) · [Research materials](/UNK_DeadDrop/research-materials/)
+- [Noesis](https://github.com/KrasForge/Noesis)
 
-### Delivery and collection
+  Knowledge and agents · Python
 
-1. [Anatomy of a Developer Lure: ClickFix Clipboard Manipulation](/UNK_DeadDrop/articles/01-clickfix-clipboard-manipulation/)
-   <span class="q-dek">How a fake recruitment verification page replaces a copied command with one that also runs an installer, how the kit changed between July and November 2026, and what that means for detection.</span>
-2. [How a Malicious VSIX Uses the Signed Editor Runtime](/UNK_DeadDrop/articles/02-vsix-editor-execution/)
-   <span class="q-dek">How a fake Google Update Support extension installs collection components, elevates silently through an auto-elevating COM object and turns the editor's own Electron binary into a Node interpreter on Windows.</span>
-3. [Parsing Without Executing: JavaScript Deobfuscation with Acorn](/UNK_DeadDrop/articles/03-acorn-deobfuscation/)
-   <span class="q-dek">Rebuilding an AES key from sixteen obfuscated fragments with Acorn, and proving it with authenticated decryption without ever running the malicious extension.</span>
-4. [Inside the Collector: Browser Credentials and Wallet Files](/UNK_DeadDrop/articles/04-credential-wallet-collection/)
-   <span class="q-dek">How the collector defeats Chrome's App-Bound Encryption, sweeps the user's folders for wallet material and recovery files, and what limits its reach.</span>
-5. [Beyond Screenshot Strings: Reconstructing Screen Capture](/UNK_DeadDrop/articles/05-screen-capture-analysis/)
-   <span class="q-dek">Frame-comparison symbols in the Go agents, a mandatory Windows capture bundle, and why the screen, not only the disk, is the unit of incident scoping.</span>
+  A generative knowledge engine. It ingests documents, mines arguments and evidence, and exposes everything through a generative interface planned at run time from intent, with an MCP capability plane that agents compose against. A [Firefox extension](https://github.com/KrasForge/noesis-browser-capture) captures pages, selections and tab groups into it.
 
-### Infrastructure and operations
+- [Modulo](https://github.com/KrasForge/Modulo)
 
-6. [Following the GitLab Dead Drop: Configuration Changes and C2 History](/UNK_DeadDrop/articles/06-gitlab-dead-drop-infrastructure/)
-   <span class="q-dek">How a GitLab-hosted configuration file let the UNK_DeadDrop operators change servers without new payloads, what its revision history reveals, and how the dead drop was rebuilt twice after it went dark in October.</span>
-7. [From Commit Metadata to a Developer Target List](/UNK_DeadDrop/articles/07-developer-target-harvesting/)
-   <span class="q-dek">Reconstructing the harvester, sender configuration and aggregate counts behind two SQLite targeting pools.</span>
-8. [Inside rms-platform: Delivery Monitoring and Wallet Administration](/UNK_DeadDrop/articles/08-administration-platform/)
-   <span class="q-dek">What seventy recovered frontend modules reveal about repository monitoring, wallet workflows and authorization limits.</span>
-9. [Tracing the ECHOES Archive: Payload Lineage and Image Provenance](/UNK_DeadDrop/articles/09-echoes-lineage-image-provenance/)
-   <span class="q-dek">Four revisions of the ECHOES lure archive, a final payload that was never recovered, and C2PA data in its poster that records an AI image pipeline.</span>
+  Knowledge and agents · TypeScript
 
-### Synthesis and defense
+  A self-hosted personal operating system: a small, fixed knowledge core of notes, links, tags and users, with everything else delivered as plugins and packs, and visual automations whose every run is recorded, bounded by explicit capability grants and stoppable at a signed human approval.
 
-10. [From Three Phishing Emails to a Connected Investigation](/UNK_DeadDrop/articles/10-investigation-connections/)
-   <span class="q-dek">The pivots linking recruitment messages, delivery artifacts, payload configuration and supporting software.</span>
-11. [Building and Testing Detections for UNK_DeadDrop](/UNK_DeadDrop/articles/11-detection-engineering/)
-   <span class="q-dek">Thirty-three YARA rules replayed against retained artifacts, followed by a separate noise review, a static scanner evaluation and a look at what source scanning cannot see.</span>
-12. [Where Overlord Ends and the Collection Toolchain Begins](/UNK_DeadDrop/articles/12-framework-and-collection-boundary/)
-   <span class="q-dek">Overlord build metadata, browser-store selectors, wallet-upload markers and capture components in the Linux agent.</span>
-13. [What 2.8 Million Files Revealed About unk-scanner](/UNK_DeadDrop/articles/13-scanner-registry-benchmark/)
-   <span class="q-dek">Two false alarms in recently changed npm packages, low coverage of public malware, and the limits of a larger static-analysis benchmark.</span>
-14. [When a Decoder Returns the Wrong Strings](/UNK_DeadDrop/articles/14-scanner-recovery-and-bypasses/)
-   <span class="q-dek">A changed array-rotation loop exposed incorrect recovery, while eighteen of nineteen small variants evaded a rule, lowered severity or defeated decoding.</span>
+- [Praxis](https://github.com/KrasForge/Praxis)
 
-### Personas, control and attribution
+  Knowledge and agents · Python
 
-15. [The TronzitVeca Persona Farm: Borrowed Histories and Manufactured Developers](/UNK_DeadDrop/articles/15-persona-farm/)
-   <span class="q-dek">How a persona farm behind UNK_DeadDrop built developer reputations from other people's commits, how its operator identity ties together, and how a direction-and-date test separates its personas from the developers it copied.</span>
-16. [After October: Dead-Drop Successors, Panel Lineage and One Hosting Provider](/UNK_DeadDrop/articles/16-control-layer-after-october/)
-   <span class="q-dek">How UNK_DeadDrop rebuilt its GitLab dead drop twice after a 22 October outage, what a watch on a known path could not see, and what panel code, Cortex and the Advin hosting concentration do and do not establish.</span>
-17. [Two Operations, One Ecosystem: Separating UNK_DeadDrop from PolinRider](/UNK_DeadDrop/articles/17-two-operations-one-ecosystem/)
-   <span class="q-dek">Why UNK_DeadDrop and PolinRider are two operations, why shared techniques, hosting and victims do not link them, and which publisher makes each attribution.</span>
+  A process execution kernel that refuses to call unverified work successful. It runs native programs, shell commands, agent adapters and remote workers, and keeps exit codes apart from verified results all the way to the commit boundary. Its [agent harness](https://github.com/KrasForge/praxis-harness) adds confined workers and an authority-filtered MCP bridge.
 
-### PolinRider
+- [Laplace](https://github.com/KrasForge/Laplace)
 
-18. [Following a Developer from UNK_DeadDrop to PolinRider](/UNK_DeadDrop/articles/18-polinrider-following-a-developer/)
-   <span class="q-dek">A second take-home assessment in one developer's account ran an extra file before the application started, and that file belonged to a different operation with its own delivery, resolver and hosting.</span>
-19. [How PolinRider Uses Blockchains as an Address Book](/UNK_DeadDrop/articles/19-polinrider-ethereum-address-book/)
-   <span class="q-dek">The Hiring777 loader finds its server in the recipient field of an Ethereum transfer, while PolinRider's older TRON branch keeps payloads on BNB Smart Chain behind a succession of on-chain pointers.</span>
-20. [Three Resolver Wallets and Eleven Hosts](/UNK_DeadDrop/articles/20-polinrider-wallets-and-hosts/)
-   <span class="q-dek">A closed enumeration of PolinRider's Ethereum resolver found three wallets handing one pool of hosts between them, run by a scheduler and paid for out of a drain collection wallet.</span>
-21. [When One Assessment Reaches Nineteen Repositories](/UNK_DeadDrop/articles/21-polinrider-repository-spread/)
-   <span class="q-dek">An infected workstation writes the PolinRider kit into every repository it can push to by amending existing commits under their authors' names, so author dates mislead and write access becomes the exposure.</span>
-22. [What 2,300 Affected Accounts Actually Means](/UNK_DeadDrop/articles/22-polinrider-counting-repositories/)
-   <span class="q-dek">Five code-search passes give a floor of at least 2,300 GitHub accounts whose repositories carry PolinRider's launcher, and the differences between the passes say as much about search as about spread.</span>
-23. [Detecting PolinRider Beyond a Filename](/UNK_DeadDrop/articles/23-polinrider-detection/)
-   <span class="q-dek">Multi-engine scanners and a JavaScript-only source scanner saw almost none of PolinRider, while a check on what a repository runs automatically and on asset files that parse as JavaScript reached every launcher in a real-world test.</span>
-24. [Following PolinRider's Money: Gas, Bridges, Laundering and Cash-Out](/UNK_DeadDrop/articles/24-polinrider-money/)
-   <span class="q-dek">What PolinRider's on-chain C2 costs, how stolen money pays for it, where the proceeds cross chains and cash out, and why UNK_DeadDrop's cash-out stays out of sight.</span>
+  Systems · C
+
+  A time-traveling debugger built as an operating system: record a session, then scrub the whole machine backward. An x86_64 microkernel with orthogonal persistence, gdb reverse execution and an MCP interface for AI agents.
+
+- [Tessera](https://github.com/KrasForge/Tessera)
+
+  Systems · C
+
+  A microkernel audio operating system for ARM Cortex-A in which every plugin runs in its own MMU-isolated address space.
+
+- [Radian](https://github.com/KrasForge/Radian)
+
+  Audio hardware · VHDL
+
+  A 2D finite-difference physical-modeling synthesis engine in structural VHDL: a vibrating membrane, plate or gong solved on FPGA fabric, with a nonlinear chaos term, playable polyphonically over MIDI and CV.
+
+- [Charta](https://github.com/KrasForge/Charta)
+
+  Graphics and games · C++
+
+  From paper to playable: a C++17 and OpenGL engine that turns drawings, floor plans and map data into living, rewindable 3D worlds, with a deterministic, replay-verifiable simulation and Doodlebound, a game that makes a hand-drawn dungeon playable.
+
+## Writing
+
+- [UNK_DeadDrop](/UNK_DeadDrop/)
+
+  Blog series · 24 parts · 2026
+
+  Developer-targeted recruitment malware followed from three phishing emails through delivery, collection, infrastructure, personas and attribution, and on to PolinRider, a separate operation.
+
+- [The blog](/blog/)
+
+  Posts and series
+
+  New posts and series about these projects will appear on the blog.
+
+## Papers
+
+- [UNK_DeadDrop: An Overview of a Recruitment-Malware Operation Against Software Developers, from Target Harvesting to Cash-Out](/papers/Paper-01-I-Overview.pdf)
+
+  Preprint · 2026
+
+- [Initial Access in UNK_DeadDrop: ClickFix Pages, a Malicious Editor Extension and Auto-Executing Repositories](/papers/Paper-02-II-Initial-Access.pdf)
+
+  Preprint · 2026
+
+- [The UNK_DeadDrop Implant: Credential Collection, Screen Streaming and COM-Based Privilege Elevation in an Overlord-Derived Toolkit](/papers/Paper-03-III-Implant.pdf)
+
+  Preprint · 2026
+
+- [Command-and-Control Infrastructure of UNK_DeadDrop, 2025–2026: GitLab Dead Drops, Administration Panels and Hosting](/papers/Paper-04-IV-C2-Infrastructure.pdf)
+
+  Preprint · 2026
+
+- [Financial Flows Behind Blockchain-Resolved Command and Control: Funding, Laundering and Cash-Out in PolinRider, with Observations on UNK_DeadDrop](/papers/Paper-05-V-Financial-Flows.pdf)
+
+  Preprint · 2026
+
+- [The TronzitVeca Persona Farm: Fabricated Developer Identities and Copied Commit Histories on GitHub](/papers/Paper-06-VI-Persona-Farm.pdf)
+
+  Preprint · 2026
+
+- [PolinRider: Repository Propagation and Blockchain-Resolved Command and Control Across TRON, BNB Smart Chain and Ethereum](/papers/Paper-07-VII-PolinRider.pdf)
+
+  Preprint · 2026
+
+- [Distinguishing UNK_DeadDrop, PolinRider and the Contagious Interview Ecosystem: Linking Criteria and External Attribution](/papers/Paper-08-VIII-Separation-and-Attribution.pdf)
+
+  Preprint · 2026
+
+- [Static Detection of Developer-Targeted Lures: String Recovery, Configuration-Initiated Execution and the Limits of Source Scanning](/papers/Paper-09-IX-Static-Detection.pdf)
+
+  Preprint · 2026
+
+## Tools and code
+
+- [unk-scanner](https://github.com/KrasForge/unk-scanner)
+
+  Security · JavaScript
+
+  A static scanner that parses JavaScript without executing it, recovers obfuscated strings for review and checks the configuration that runs when a folder is opened. It ships with 33 experimental YARA rules and inert fixtures for defensive analysis of developer-targeting lures.
+
+## Talks and appearances
+
+None listed yet.
+
+## Contact and profiles
+
+[GitHub: KrasForge](https://github.com/KrasForge) · [ORCID: 0009-0007-1039-5930](https://orcid.org/0009-0007-1039-5930)
