@@ -108,7 +108,7 @@ When `0xade999f5` stopped on 21 May 2026, a successor payer, `0x5fb6f15a`, had a
 
 ### A paymaster that links the two resolver branches
 
-The Ethereum resolver wallets are funded from a paymaster on BSC, `0xe6a869f1`, and from a drain collection wallet. The paymaster seeded resolver wallet C and, a minute earlier, a BSC payload store of the TRON branch whose calldata decrypts with NullReceiver keys. That is a direct financial link between PolinRider's two resolver branches, a relationship that infrastructure alone had left unsettled. The same paymaster paid wallet A's funder and the recipients of the drain collection wallet. None of its other nine gas grants became a resolver wallet, so that batch hides no unknown fourth resolver.
+The Ethereum resolver wallets are funded from a paymaster on BSC, `0xe6a869f1`, and from a drain collection wallet. The paymaster seeded resolver wallet C and, a minute earlier, a BSC payload store of the TRON branch whose calldata decrypts with the two XOR keys recovered from an Ethereum-branch (NullReceiver) sample. That is a direct financial link between PolinRider's two resolver branches, a relationship that infrastructure alone had left unsettled. The same paymaster paid wallet A's funder and the recipients of the drain collection wallet. None of its other nine gas grants became a resolver wallet, so that batch hides no unknown fourth resolver.
 
 | Role | Wallet | Behavior | Confidence |
 |---|---|---|---|

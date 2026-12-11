@@ -237,7 +237,7 @@ That account, `0x96b097c3`, began as a pointer: its first fourteen writes in Jul
 The evidence that the two branches belong to one operation is mostly financial:
 
 - On 3 July 2026 the account `0xe6a869f1` sent 0.04 BNB to the address of the Ethereum resolver wallet that the Hiring777 loader hard-codes. That was two months before that wallet sent its first resolver transaction.
-- One minute earlier, the same account had seeded `0xfee5a75b`, the TRON branch's payload store for July 2026. Its 34 writes decrypt with the two XOR keys recovered from my own NullReceiver sample, and the decoded loaders name the known host `166.88.134[.]62` with the path `/$/boot` and the header `Sec-V`.
+- One minute earlier, the same account had seeded `0xfee5a75b`, the TRON branch's payload store for July 2026. Its 34 writes decrypt with the two XOR keys recovered from my own sample of the Ethereum (NullReceiver) branch, and the decoded loaders name the known host `166.88.134[.]62` with the path `/$/boot` and the header `Sec-V`.
 - The same paymaster paid the funder of another resolver wallet, and it pays the same recipients as the wallet that collects the resolvers' fees.
 
 The two branches and their payroll therefore form one money network, and I hold the on-chain facts behind that statement with high confidence.
