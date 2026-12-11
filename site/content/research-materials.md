@@ -7,7 +7,7 @@ The site ships with the public materials needed to review the series without dep
 
 ## Papers and source edition
 
-The nine papers of *Recruitment Malware Against Software Developers, 2024–2026*, preprints dated 19 November 2026, six of them revised on 11 December 2026:
+The nine papers of *Recruitment Malware Against Software Developers, 2024–2026*, preprints dated 19 November 2026:
 
 - Paper I: [UNK_DeadDrop: An Overview of a Recruitment-Malware Operation Against Software Developers, from Target Harvesting to Cash-Out](__BASE_PATH__/papers/Paper-01-I-Overview.pdf)
 - Paper II: [Initial Access in UNK_DeadDrop: ClickFix Pages, a Malicious Editor Extension and Auto-Executing Repositories](__BASE_PATH__/papers/Paper-02-II-Initial-Access.pdf)
