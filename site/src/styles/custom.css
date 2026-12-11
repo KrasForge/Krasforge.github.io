@@ -444,6 +444,13 @@ mobile-starlight-toc .isMobile a {
   text-decoration: none;
 }
 [data-has-hero] .sl-markdown-content .level-h3 + ol > li > a:hover { color: var(--accent-hover); }
+[data-has-hero] .sl-markdown-content .level-h3 + ol > li > .q-dek {
+  display: block;
+  margin-top: 6px;
+  font: 400 16px/1.5 var(--font-serif);
+  color: var(--fg-3);
+  text-wrap: pretty;
+}
 
 /* ---------- Series sidebar ---------- */
 /* Entries in the reading serif, group labels in the interface sans; no rules

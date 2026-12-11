@@ -28,7 +28,7 @@ const rows = docs.map((doc) => ({
 }));
 
 // Most recently published part; the latest part number breaks ties.
-const latest = isPersonalPage ? undefined : [...rows].sort((a, b) => (b.published ?? '').localeCompare(a.published ?? '') || b.part.localeCompare(a.part))[0];
+const latest = isPersonalPage || isBlogHome ? undefined : [...rows].sort((a, b) => (b.published ?? '').localeCompare(a.published ?? '') || b.part.localeCompare(a.part))[0];
 ---
 
 <section class="q-hero">

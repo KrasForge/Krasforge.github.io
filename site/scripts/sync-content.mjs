@@ -48,8 +48,31 @@ const seriesList = (() => {
   if (start < 0) throw new Error('content/index.md has no "## Read the investigation" section');
   return seriesOverview.slice(seriesOverview.indexOf('\n', start) + 1, end < 0 ? undefined : end).trim();
 })();
+// The blog home groups the articles as the sidebar does (astro.config.mjs),
+// with the titles of the hand-written list and each article's description as
+// its subtitle.
+const blogList = await (async () => {
+  const titles = new Map();
+  for (const m of seriesList.matchAll(/^\d+\. \[(.+)\]\(__SERIES_PATH__\/articles\/([^/)]+)\/\)$/gm)) titles.set(m[2], m[1]);
+  const config = await readFile(new URL('../astro.config.mjs', import.meta.url), 'utf8');
+  const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  const sections = [];
+  for (const group of config.matchAll(/label: '([^']+)',\s*items: \[((?:(?!items:)[\s\S])*?)\]/g)) {
+    const slugs = [...group[2].matchAll(new RegExp(`/${seriesFolder}/articles/([^/']+)/`, 'g'))].map((m) => m[1]);
+    if (!slugs.length) continue;
+    const items = [];
+    for (const slug of slugs) {
+      const source = await readFile(resolve(seriesRoot, `${slug}.md`), 'utf8');
+      const description = JSON.parse(source.match(/^description: (".*")$/m)[1]);
+      if (!titles.has(slug)) throw new Error(`No title for ${slug} in the hand-written list`);
+      items.push(`${Number(slug.slice(0, 2))}. [${titles.get(slug)}](__SERIES_PATH__/articles/${slug}/)\n   <span class="q-dek">${escape(description)}</span>`);
+    }
+    sections.push(`### ${group[1]}\n\n${items.join('\n')}`);
+  }
+  return sections.join('\n\n');
+})();
 const blogHome = (await readFile(resolve(contentRoot, 'blog.md'), 'utf8'))
-  .replace(`<!-- series-list: ${seriesFolder} -->`, seriesList);
+  .replace(`<!-- series-list: ${seriesFolder} -->`, blogList);
 await writeFile(resolve(siteDocsRoot, 'index.md'), fillPaths(blogHome));
 // The author's personal page.
 await writeFile(resolve(siteDocsRoot, 'about.md'), fillPaths(await readFile(resolve(contentRoot, 'about.md'), 'utf8')));
