@@ -1,6 +1,6 @@
 ---
 // Page frame: sticky blurred header, Starlight's series sidebar (a popover
-// menu on small screens) restyled for the Quaesitor design, the content frame
+// menu on small screens) restyled for the site's design, the content frame
 // and the site footer.
 import MobileMenuToggle from 'virtual:starlight/components/MobileMenuToggle';
 
@@ -47,7 +47,7 @@ const { hasSidebar } = Astro.locals.starlightRoute;
     <slot />
     <footer class="q-site-footer print:hidden">
       <div class="q-site-footer-inner">
-        <span>Ilja Krasnjanski · Quaesitor</span>
+        <span>Ilja Krasnjanski · Berlin</span>
         <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/about/#site-analytics`}>Analytics and privacy</a>
         <a href="https://starlight.astro.build">Built with Starlight</a>
       </div>

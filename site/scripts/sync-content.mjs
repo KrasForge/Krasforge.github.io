@@ -76,6 +76,8 @@ const blogHome = (await readFile(resolve(contentRoot, 'blog.md'), 'utf8'))
 await writeFile(resolve(siteDocsRoot, 'index.md'), fillPaths(await readFile(resolve(contentRoot, 'home.md'), 'utf8')));
 await mkdir(resolve(siteDocsRoot, 'blog'), { recursive: true });
 await writeFile(resolve(siteDocsRoot, 'blog', 'index.md'), fillPaths(blogHome));
+// The papers list.
+await writeFile(resolve(siteDocsRoot, 'papers.md'), fillPaths(await readFile(resolve(contentRoot, 'papers.md'), 'utf8')));
 // The author's personal page.
 await writeFile(resolve(siteDocsRoot, 'about.md'), fillPaths(await readFile(resolve(contentRoot, 'about.md'), 'utf8')));
 // Series pages under /UNK_DeadDrop/.

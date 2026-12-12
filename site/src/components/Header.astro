@@ -9,9 +9,9 @@ import { Icon } from '@astrojs/starlight/components';
 const githubUrl = 'https://github.com/KrasForge';
 /** `match(id)` marks the current section: the blog home and every series page are the blog. */
 const headerNav = [
-  { label: 'Blog', href: '/blog/', match: (id: string) => !['', 'about', '404'].includes(id) },
+  { label: 'Blog', href: '/blog/', match: (id: string) => !['', 'about', 'papers', '404'].includes(id) },
   { label: 'Projects', href: '/#projects', match: () => false },
-  { label: 'Papers', href: '/#papers', match: () => false },
+  { label: 'Papers', href: '/papers/', match: (id: string) => id === 'papers' },
   { label: 'About me', href: '/about/', match: (id: string) => id === 'about' }
 ];
 

@@ -33,9 +33,10 @@ const latest = isPersonalPage || isBlogHome ? undefined : [...rows].sort((a, b) 
 ---
 
 <section class="q-hero">
-  <p class="q-kicker">{isHomePage ? 'Quaesitor · Projects, writing and research' : isBlogHome ? 'Ilja Krasnjanski · Blog' : isPersonalPage ? 'Quaesitor · Independent security research' : data.title}</p>
+  <p class="q-kicker">{data.eyebrow ?? (isBlogHome ? 'Ilja Krasnjanski · Blog' : isPersonalPage ? 'Independent security research' : data.title)}</p>
   <h1 id="_top" data-page-title set:html={title} />
   {tagline && <p class="q-hero-dek" set:html={tagline} />}
+  {data.availability && <p class="q-availability">{data.availability}</p>}
   {
     actions.length > 0 && (
       <div class="q-actions">
@@ -100,6 +101,15 @@ const latest = isPersonalPage || isBlogHome ? undefined : [...rows].sort((a, b) 
     font: 400 20px/1.55 var(--font-serif);
     color: var(--fg-3);
     text-wrap: pretty;
+  }
+
+  .q-availability {
+    margin: 18px 0 0;
+    max-width: 600px;
+    padding-inline-start: 12px;
+    border-inline-start: 2px solid var(--accent);
+    font: 400 15px/1.5 var(--font-sans);
+    color: var(--fg-2);
   }
 
   .q-actions {

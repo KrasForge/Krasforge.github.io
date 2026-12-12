@@ -1,10 +1,10 @@
 ---
 title: About me
-description: About Ilja Krasnjanski, independent security researcher publishing as Quaesitor.
+description: About Ilja Krasnjanski, independent security researcher based in Berlin.
 template: splash
 hero:
   title: Ilja Krasnjanski
-  tagline: I'm an independent security researcher publishing as Quaesitor. I study developer recruitment lures, malware and detection methods, and publish the evidence behind each finding.
+  tagline: I'm an independent security researcher based in Berlin. I study developer recruitment lures, malware and detection methods, and publish the evidence behind each finding.
   actions:
     - text: Home
       link: /
