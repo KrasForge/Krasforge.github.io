@@ -1,20 +1,23 @@
 ---
 // Icon links to email, GitHub, LinkedIn, ORCID and the CV (src/lib/profiles.ts).
-// Used under the name in the homepage hero and in the header's top-right corner.
+// All of them sit under the name in the homepage hero; the header shows GitHub and LinkedIn.
 import { Icon } from '@astrojs/starlight/components';
 import { profiles } from '../lib/profiles';
 
 interface Props {
   size?: string;
   class?: string;
+  /** Profile ids to show; all of them when omitted. */
+  only?: string[];
 }
-const { size = '18px', class: className } = Astro.props;
+const { size = '18px', class: className, only } = Astro.props;
+const shown = only ? profiles.filter((p) => only.includes(p.id)) : profiles;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const href = (h: string) => (h.startsWith('/') ? `${base}${h}` : h);
 ---
 
 <ul class:list={['q-profiles', className]} aria-label="Contact and profiles">
-  {profiles.map((p) => (
+  {shown.map((p) => (
     <li>
       <a
         href={href(p.href)}

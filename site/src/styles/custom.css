@@ -305,7 +305,7 @@ site-search button[data-open-modal] kbd {
   site-search button[data-open-modal] { width: 13rem; max-width: none; }
 }
 /* Mid widths: the header also carries the profile icons, so search shrinks to its icon. */
-@media (min-width: 50rem) and (max-width: 71.99rem) {
+@media (min-width: 50rem) and (max-width: 59.99rem) {
   site-search button[data-open-modal] {
     width: var(--control-h);
     justify-content: center;
