@@ -13,8 +13,6 @@ hero:
   actions:
     - text: Security Research
       link: '#security-research'
-    - text: Download CV
-      link: /cv.pdf
 ---
 
 ## Security Research

@@ -146,6 +146,12 @@ const nav = headerNav.map((item) => ({
   @media (max-width: 49.99rem) {
     .q-header { gap: 16px; }
   }
+  /* Narrow desktop: tighter spacing so the profile icons and CV fit. */
+  @media (min-width: 50rem) and (max-width: 63.99rem) {
+    .q-header { gap: 20px; }
+    .q-nav { gap: 16px !important; }
+    .q-tools { gap: 0; }
+  }
 
   .q-menu summary { list-style: none; }
   .q-menu summary::-webkit-details-marker { display: none; }

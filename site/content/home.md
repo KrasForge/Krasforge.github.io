@@ -13,8 +13,6 @@ hero:
   actions:
     - text: Security Research
       link: '#security-research'
-    - text: Download CV
-      link: __BASE_PATH__/cv.pdf
 ---
 
 ## Security Research
