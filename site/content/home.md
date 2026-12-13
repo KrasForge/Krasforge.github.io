@@ -45,7 +45,7 @@ hero:
 
 ## Projects
 
-### Infrastructure for AI agents
+### Verified execution and evidence
 
 - [Noesis](https://github.com/KrasForge/Noesis)
 
