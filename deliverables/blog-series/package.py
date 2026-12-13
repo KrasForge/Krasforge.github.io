@@ -33,7 +33,7 @@ with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED) as z:
         z.writestr(relative,data)
         checks.append(hashlib.sha256(data).hexdigest()+'  '+relative)
     z.writestr('SHA256SUMS','\n'.join(checks)+'\n')
-    z.writestr('README.md','# UNK_DeadDrop technical blog series\n\nStart with [the series index](blog-series/README.md).\n\nTwenty-four articles with their diagrams and supporting PDFs. The hosted edition is at https://krasforge.github.io/UNK_DeadDrop/.\n')
+    z.writestr('README.md','# UNK_DeadDrop technical blog series\n\nStart with [the series index](blog-series/README.md).\n\nTwenty-four articles with their diagrams and supporting PDFs. The hosted edition is at https://krasforge.github.io/blog/.\n')
 with zipfile.ZipFile(output) as z:
     assert z.testzip() is None
     for line in z.read('SHA256SUMS').decode().splitlines():
