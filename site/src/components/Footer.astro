@@ -19,13 +19,13 @@ const partOf = (href: string) => href.match(/\/articles\/(\d{2})-/)?.[1];
         <nav class="q-pager print:hidden" aria-label="Series">
           {prev ? (
             <a href={prev.href} rel="prev">
-              <span class="q-pager-label">← Previous{partOf(prev.href) && ` · Part ${partOf(prev.href)}`}</span>
+              <span class="q-pager-label">Previous{partOf(prev.href) && ` · Part ${partOf(prev.href)}`}</span>
               <span class="q-pager-title">{strip(prev.label)}</span>
             </a>
           ) : <span />}
           {next && (
             <a href={next.href} rel="next" class="q-pager-next">
-              <span class="q-pager-label">Next{partOf(next.href) && ` · Part ${partOf(next.href)}`} →</span>
+              <span class="q-pager-label">Next{partOf(next.href) && ` · Part ${partOf(next.href)}`}</span>
               <span class="q-pager-title">{strip(next.label)}</span>
             </a>
           )}

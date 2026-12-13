@@ -8,7 +8,7 @@
       "id": "E01",
       "title": "E01. Master investigation report",
       "markdown": "reports/E01.md",
-      "markdown_sha256": "9bb519957bd105ec0693315cfb0f09a994118a733c1567dc7f964bea1c0db9ed",
+      "markdown_sha256": "96f4efae03d71a4bca3164392da88daac480e516a6788a3080ce2128dd115470",
       "sources": [
         {
           "id": "S1",
@@ -99,7 +99,7 @@
       "exhibit_files": [
         {
           "path": "exhibits/E01.md",
-          "sha256": "dbf55e8cd88fd41d7d6684c3a409556d745838eaac460d4ac14bcfbeaa115f27"
+          "sha256": "6a4c1099d2c76dd3dc92a3a66b04f765f0b61d9b0deeef58e64210e1db941178"
         },
         {
           "path": "exhibits/E01.artifacts.json",
@@ -149,7 +149,7 @@
       "exhibit_files": [
         {
           "path": "exhibits/E02.md",
-          "sha256": "52d03a8385942ed3576fd9f7b2dc13d4b083d4dcb5475519d5d143baf10976e5"
+          "sha256": "08cce80a43bbbef336e0a85a534e4690ddb52f7639f711d972ab9d4cd1302987"
         },
         {
           "path": "exhibits/E02.artifacts.json",
@@ -219,7 +219,7 @@
       "exhibit_files": [
         {
           "path": "exhibits/E03.md",
-          "sha256": "6fb197fc6a086598a4d553c03617d6b75f8ecf7fca0b965e65e11c354e7023ba"
+          "sha256": "ba692021b62c18443a7546a0db889e85b032f55293f1f8b3392b56960acccc07"
         },
         {
           "path": "exhibits/E03.artifacts.json",
@@ -268,7 +268,7 @@
       "exhibit_files": [
         {
           "path": "exhibits/E04.md",
-          "sha256": "9120ec2951d93a76df3a6d5d6b488f9debc1eaf939b2dfc9cd159bd7c78e2e99"
+          "sha256": "e7d3a615a9ea83fe031a638e458dfcbeb5b78d66017cded29b567a4ab2f43350"
         },
         {
           "path": "exhibits/E04.artifacts.json",
@@ -333,7 +333,7 @@
       "exhibit_files": [
         {
           "path": "exhibits/E05.md",
-          "sha256": "7dfe035e81e8aa8c8a6892a3d882a3105ae260664534bdec7109d1df483c7d80"
+          "sha256": "cb75b22f85703d61833160ad339262b11da2ddedad89501b7e41b0f2ae3991d5"
         },
         {
           "path": "exhibits/E05.artifacts.json",
@@ -359,37 +359,37 @@
       "exhibits": 7,
       "exhibit_inputs": [
         {
-          "name": "rms-platform admin client — src/api/admin.tsx (dev-mode module)",
+          "name": "rms-platform admin client: src/api/admin.tsx (dev-mode module)",
           "bytes": 19103,
           "sha256": "eb3aa4f90ee3add3494d56e3c252ad4174080848f29946c8beee7f61b3907a1f"
         },
         {
-          "name": "rms-platform admin client — src/pages/StatsPage/GithubCheckPage.tsx",
+          "name": "rms-platform admin client: src/pages/StatsPage/GithubCheckPage.tsx",
           "bytes": 81876,
           "sha256": "4267ff2fb31a951c9d0d5ea771c7e4ba98ff170918b31d2242898dd1836715a8"
         },
         {
-          "name": "rms-platform admin client — src/components/ecommerce/EmailStatusMetrics.tsx",
+          "name": "rms-platform admin client: src/components/ecommerce/EmailStatusMetrics.tsx",
           "bytes": 8742,
           "sha256": "741ab0364fa1fbccdc8ca924d581b96992d03153c61d944b6d41011a5329edac"
         },
         {
-          "name": "rms-platform admin client — src/pages/Admin/WalletBalancesPage.tsx",
+          "name": "rms-platform admin client: src/pages/Admin/WalletBalancesPage.tsx",
           "bytes": 109637,
           "sha256": "f9b1b0c3e259d90ca35e827dc84cb137335b0a79420c532d4ffa0988bd994954"
         },
         {
-          "name": "rms-platform admin client — src/utils/superAdmin.ts",
+          "name": "rms-platform admin client: src/utils/superAdmin.ts",
           "bytes": 1574,
           "sha256": "3a6abe7822d0807a722db687f4f0557e9fdde89f4804761b80d4b44bc8ac2116"
         },
         {
-          "name": "rms-platform admin client — src/routes/SuperAdminRoute.tsx",
+          "name": "rms-platform admin client: src/routes/SuperAdminRoute.tsx",
           "bytes": 3674,
           "sha256": "639d6bcf1507d6e9a9820dca2562b097a88bae24c8f8750d345214cf66a46512"
         },
         {
-          "name": "rms-platform admin client — src/components/auth/SignUpForm.tsx",
+          "name": "rms-platform admin client: src/components/auth/SignUpForm.tsx",
           "bytes": 62125,
           "sha256": "c39f4cbb829d0aa623a3d93bcb5798665406d72b4d1cb17552faa6e224b998ba"
         }
@@ -397,11 +397,11 @@
       "exhibit_files": [
         {
           "path": "exhibits/E06.md",
-          "sha256": "55720b20acd3b2046e5c7e41b1d60dd8b39a38b1617ef916630efecb92e016bc"
+          "sha256": "97a04c5383706565d0a1a83c38b4a34801788feb02e7e66e30798075305cca1c"
         },
         {
           "path": "exhibits/E06.artifacts.json",
-          "sha256": "4b4ee929ba89601bfae11d995123a2eacfa9260b10f1e9659ec89933b99c119a"
+          "sha256": "5dd51903c3d684814aa43c391bf98c82602c7ef8cb2e9815b1b7323c04093c4c"
         }
       ],
       "pdf": "E06.pdf",
@@ -447,7 +447,7 @@
       "exhibit_files": [
         {
           "path": "exhibits/E07.md",
-          "sha256": "c65f356e89b0b54184ca57d644b2629158c66c9b98524382d107cc1bc7fd540b"
+          "sha256": "8b91bdd9df5620ccaaa0d7eb99b84dc7e1a06d6faaa8118353aeff2b476dd190"
         },
         {
           "path": "exhibits/E07.artifacts.json",
@@ -461,7 +461,7 @@
       "id": "E08",
       "title": "E08. Target-acquisition code and database aggregates",
       "markdown": "reports/E08.md",
-      "markdown_sha256": "983f06eae219463e5747349b9f6ecb51a44b76e7080c0735b93ec2ed37dfef6b",
+      "markdown_sha256": "bb325c19830cab69a67f365acd411861bea0ab9f49afadb96cf82de52880c9a7",
       "sources": [
         {
           "id": "S1",
@@ -497,42 +497,42 @@
       "exhibits": 7,
       "exhibit_inputs": [
         {
-          "name": "Github-Fetch-Tool worker — code/1_main.py",
+          "name": "Github-Fetch-Tool worker: code/1_main.py",
           "bytes": 15996,
           "sha256": "a5fca8cb06a62e8bcbe88c3966de608afc5c861359e02517135be81815cb28bf"
         },
         {
-          "name": "Github-Fetch-Tool worker config — code/config.json",
+          "name": "Github-Fetch-Tool worker config: code/config.json",
           "bytes": 103,
           "sha256": "8a6e5865ff398087a272d2316b410ca185d94d7510eeecd56e4e19102d73c053"
         },
         {
-          "name": "Github-Fetch-Tool worker config — code/2_config.json",
+          "name": "Github-Fetch-Tool worker config: code/2_config.json",
           "bytes": 103,
           "sha256": "35472cfd1a99c046c57769e2da297255bbe2a96a445e28a4c5aad35c0ef9426b"
         },
         {
-          "name": "Github-Fetch-Tool worker config — code/3_config.json",
+          "name": "Github-Fetch-Tool worker config: code/3_config.json",
           "bytes": 103,
           "sha256": "dc4825bea2866f391e25ea3555d029f1019668bcb9d76c9c62b8b890e146e5bf"
         },
         {
-          "name": "Github-Fetch-Tool — code/merge.py",
+          "name": "Github-Fetch-Tool: code/merge.py",
           "bytes": 3009,
           "sha256": "cb642220331f16af6b31d2b9bc9114cb61df6487512f1654ba6081de310a1960"
         },
         {
-          "name": "Github-Fetch-Tool — scheduler.log",
+          "name": "Github-Fetch-Tool: scheduler.log",
           "bytes": 3334,
           "sha256": "e1cc50c11671ebf43a0310bf9085e9c3388341cdb62fde443c86674f92d82091"
         },
         {
-          "name": "Harvested safe pool (withheld PII) — results_safe.db",
+          "name": "Harvested safe pool (withheld PII): results_safe.db",
           "bytes": 6922240,
           "sha256": "a84cee4ce20e0d40177b750a2692acd37ae6cd30a4e303790c6eb1ecf6348187"
         },
         {
-          "name": "Harvested antispam pool (withheld PII) — results_antispam.db",
+          "name": "Harvested antispam pool (withheld PII): results_antispam.db",
           "bytes": 5496832,
           "sha256": "7eff7dac7119b6b4462e685855a3e81269ecf9ecb1f392fa4e51282825d4429c"
         }
@@ -540,11 +540,11 @@
       "exhibit_files": [
         {
           "path": "exhibits/E08.md",
-          "sha256": "4ca8d933baba193a08cbbcbf18ef0aa2b4aa877fc7502ee1af72d12b85decaf1"
+          "sha256": "3d8f9cae7298e8b8d5a0966d842475a606fc6b62fe9b02ce455af8af4126cf94"
         },
         {
           "path": "exhibits/E08.artifacts.json",
-          "sha256": "975064a10696fa2a648c3ab29c51866f1e2463ec4ad28430c278a37a9757de27"
+          "sha256": "3b8eefa6a2782baaf2f85dee4eac4b5bf6fd0b5d9dd206ebc278a0208ba23d8d"
         }
       ],
       "pdf": "E08.pdf",
@@ -566,12 +566,12 @@
       "exhibits": 5,
       "exhibit_inputs": [
         {
-          "name": "rms-platform admin client — GuidePage.tsx",
+          "name": "rms-platform admin client: GuidePage.tsx",
           "bytes": 7950,
           "sha256": "1b0fb8d05894eb3fda903005cc09521bdc8a63bcf323530db123d1cfe3dbb787"
         },
         {
-          "name": "Operator internal runbook — guide.html (unauthenticated /guide/ body)",
+          "name": "Operator internal runbook: guide.html (unauthenticated /guide/ body)",
           "bytes": 13192,
           "sha256": "918b9e4f132bea24215fdb5005e6ac32e61cc745fc9318a81b2f801981f64746"
         }
@@ -579,11 +579,11 @@
       "exhibit_files": [
         {
           "path": "exhibits/E09.md",
-          "sha256": "16a41fe679fb497842cbe960ddea2635294195e39d57c32d6c562dacebf48a10"
+          "sha256": "33d165cf31f3ceefeff7a3813c6248e89f283aa4bb29ba3359fbf51635a7a2bd"
         },
         {
           "path": "exhibits/E09.artifacts.json",
-          "sha256": "133847066f92f3e663496a49b229f20b9d21719bb61db8a1c3fd0516a9ac5d2d"
+          "sha256": "8f9dfcd8fd5f82c53efff99cff67ca04288052df8034d866e04b1234fd66767a"
         }
       ],
       "pdf": "E09.pdf",
@@ -696,7 +696,7 @@
       "exhibit_files": [
         {
           "path": "exhibits/E11.md",
-          "sha256": "730355b0148400d832b6a3e6a71ba6400b759526123377b00d30327d895e38ce"
+          "sha256": "08f2686e5798d3b914852f5b8b3df9e153406d40acc451cc5edface27ed677ad"
         },
         {
           "path": "exhibits/E11.artifacts.json",
@@ -710,7 +710,7 @@
       "id": "E12",
       "title": "E12. Attribution and build-artifact assessment",
       "markdown": "reports/E12.md",
-      "markdown_sha256": "1582d3e630238fb1a4dd0c67eade034cf2769a2568429f4cd904a87abf46573e",
+      "markdown_sha256": "048293c3456ebd72d991f59ffe2492b670b70345516ab6a35c6f5bfeebb4115d",
       "sources": [
         {
           "id": "S1",
@@ -767,7 +767,7 @@
       "exhibit_files": [
         {
           "path": "exhibits/E12.md",
-          "sha256": "a2bc0f3cceed01b7ed57f880bf9fae9ec31d88d1b79dd252bb18e4508dac1c1d"
+          "sha256": "d626ac1624da7475697c2ebc9c5b92bd1b9baf21f1acc96e244915bc41b995d1"
         },
         {
           "path": "exhibits/E12.artifacts.json",
@@ -793,7 +793,7 @@
       "exhibits": 4,
       "exhibit_inputs": [
         {
-          "name": "Operator launchpad encrypted environment archive — HoldNow-env.rar (sealed .env member)",
+          "name": "Operator launchpad encrypted environment archive: HoldNow-env.rar (sealed .env member)",
           "bytes": 486,
           "sha256": "3ff402b45f3b8548841fcbeb2e5189b9d5373b838f0462195489288614b658ac"
         }
@@ -801,11 +801,11 @@
       "exhibit_files": [
         {
           "path": "exhibits/E13.md",
-          "sha256": "c71602afb0987526f21cc671d8c9d4ff58ab5a7caf4d8d0227ff1a69e3c9870a"
+          "sha256": "8c9286b0c0284984623ae5bd187622d219d9c32197a215407718dc80d0c8d44f"
         },
         {
           "path": "exhibits/E13.artifacts.json",
-          "sha256": "e602b8889731c10f56d675b957bcef2b615f81da1a02f1f3347f4e8887bf593d"
+          "sha256": "94db791fb5c047626606e288af9d5468673c48f9e81263d6690ab23f5e988082"
         }
       ],
       "pdf": "E13.pdf",
@@ -855,7 +855,7 @@
       "exhibit_files": [
         {
           "path": "exhibits/E14.md",
-          "sha256": "f899aa3bdc5b799ac737ec705875b3758b1b5c17ef397e8c1722908ad49227d0"
+          "sha256": "3bbd2a86fdf3f088de2a5adf58ad9f9c2c99fc6f9c983d5df2aeaf7d748d1de9"
         },
         {
           "path": "exhibits/E14.artifacts.json",
@@ -869,7 +869,7 @@
       "id": "E15",
       "title": "E15. Companion tooling and validation record",
       "markdown": "reports/E15.md",
-      "markdown_sha256": "64de00cffc464b502a9948ae4784c1220145425a039f81ecc73abdc7fde2aab4",
+      "markdown_sha256": "311a03267e5afe7f341024ce931f39bbad8b8bfdbe5bd6e2045d573ee93c7832",
       "sources": [
         {
           "id": "S1",
@@ -976,7 +976,7 @@
       "exhibit_files": [
         {
           "path": "exhibits/E15.md",
-          "sha256": "9b014228f56dcbfebf08abaa0534d371caebf37ef3e30dca08b3bf8ccbb0a9d5"
+          "sha256": "c71b39cebc8d9b9fbc48fc1cc290ada4e538f67d88f883d0b0b08a3452aac010"
         },
         {
           "path": "exhibits/E15.artifacts.json",
@@ -1015,7 +1015,7 @@
       "exhibit_files": [
         {
           "path": "exhibits/E16.md",
-          "sha256": "8b7659d8c1feb40b3deb2bbc2207f9d2a6f9fd47538803f4dbbcdfa3c68b3999"
+          "sha256": "4a9e7ab56fe2ed0b842cc976eeff24664dd26bcb709c4eff7c6bc9a466ea23e4"
         },
         {
           "path": "exhibits/E16.artifacts.json",
@@ -1055,7 +1055,7 @@
       "exhibit_files": [
         {
           "path": "exhibits/E17.md",
-          "sha256": "a6da8b7f35a29ac8b0c7963ae4ba12beb513f3abad1a929b8ba2334a4ba7061f"
+          "sha256": "02fb6594e42953f133eabe07fa476e77eeb14a316398c1a3ce654d2739c4915b"
         },
         {
           "path": "exhibits/E17.artifacts.json",
@@ -1134,7 +1134,7 @@
       "exhibit_files": [
         {
           "path": "exhibits/E19.md",
-          "sha256": "9d5796c620b8b18aef8a5ad4ee7423cbd39ebe1d52a78a5ea155f2d42763a074"
+          "sha256": "25c6bd6fd4912d96fcbf63216a77afa7ceb7ca8982cde75792350fb712b91fdf"
         },
         {
           "path": "exhibits/E19.artifacts.json",
@@ -1152,7 +1152,7 @@
       "sources": [
         {
           "id": "S1",
-          "title": "Historical origin-server analysis, 23–24 July 2026",
+          "title": "Historical origin-server analysis, 23-24 July 2026",
           "sha256": "234b2b355bb32644bf73d572d4850a45560e15006d0119d72ce317a248b7d48f",
           "bytes": 7668
         }
@@ -1173,7 +1173,7 @@
       "exhibit_files": [
         {
           "path": "exhibits/E20.md",
-          "sha256": "e041b5948ff114ba0f178bbc297fcd4b8c9ee40d691c1613173351094f2bd74f"
+          "sha256": "8213b22996d897e5a0dcee204861a8b39fab2dd0aab7b787eb05f5885341be61"
         },
         {
           "path": "exhibits/E20.artifacts.json",
@@ -1187,7 +1187,7 @@
       "id": "E21",
       "title": "E21. Build and hosting chronology",
       "markdown": "reports/E21.md",
-      "markdown_sha256": "6053579208d48930384b7d7e7895674ae977b4191baaef517afe7b663c728089",
+      "markdown_sha256": "8d5b7d5372a53ab3684eebea954e1c3ebc8aa8b96937db91a1bc8095bf24612d",
       "sources": [
         {
           "id": "S1",
@@ -1203,7 +1203,7 @@
         },
         {
           "id": "S3",
-          "title": "Historical origin-server analysis, 23–24 July 2026",
+          "title": "Historical origin-server analysis, 23-24 July 2026",
           "sha256": "234b2b355bb32644bf73d572d4850a45560e15006d0119d72ce317a248b7d48f",
           "bytes": 7668
         }
@@ -1229,7 +1229,7 @@
       "exhibit_files": [
         {
           "path": "exhibits/E21.md",
-          "sha256": "671fedc5fe36ff7c0e1d80cb9ed1a8dcb7e8cab178654b59e9ce5468c42db4af"
+          "sha256": "2fa615896be541d911dc2363cd818d710e0d00174d703214499a4b5b49d561f6"
         },
         {
           "path": "exhibits/E21.artifacts.json",

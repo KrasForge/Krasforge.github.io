@@ -1,9 +1,9 @@
 # UNK_DeadDrop and PolinRider: a twenty-four-part series with indicator and artifact references
 
-Twenty-four articles, a historical indicator appendix and a sample-artifact reference by Ilja Krasnjanski, updated 26 November 2026. Parts 1–14 were brought up to the case record of 17 November 2026; Parts 15–17 add the persona farm, the control layer after October and the separation of the operations; Parts 18–24 cover PolinRider, a separate operation.
-Parts 13–14 cover the larger scanner benchmark and recovery/bypass results, including the hardened engine that closed the bypasses. Parts 3, 6, 9 and 11 have been expanded or updated to match the latest analysis.
-Parts 10–12 add the investigative connections, detection engineering and framework
-comparison. Parts 4–5 and 7–8 are the split collection/capture and targeting/admin
+Twenty-four articles, a historical indicator appendix and a sample-artifact reference by Ilja Krasnjanski, updated 26 November 2026. Parts 1-14 were brought up to the case record of 17 November 2026; Parts 15-17 add the persona farm, the control layer after October and the separation of the operations; Parts 18-24 cover PolinRider, a separate operation.
+Parts 13-14 cover the larger scanner benchmark and recovery/bypass results, including the hardened engine that closed the bypasses. Parts 3, 6, 9 and 11 have been expanded or updated to match the latest analysis.
+Parts 10-12 add the investigative connections, detection engineering and framework
+comparison. Parts 4-5 and 7-8 are the split collection/capture and targeting/admin
 articles. The hosted edition is available at [krasforge.github.io/UNK_DeadDrop](https://krasforge.github.io/UNK_DeadDrop/).
 
 1. [Anatomy of a Developer Lure: ClickFix Clipboard Manipulation](01-clickfix-clipboard-manipulation.md)

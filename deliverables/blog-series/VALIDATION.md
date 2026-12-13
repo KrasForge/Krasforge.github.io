@@ -178,7 +178,7 @@ folder retains its earlier screenshots and historical render.
 
 ## Previous standalone render, 25 October 2026
 
-Editorial update: Parts 1–12 received a series-wide prose and structure pass,
+Editorial update: Parts 1-12 received a series-wide prose and structure pass,
 including clearer openings, shorter paragraphs, stronger section progression,
 and transitions between artifacts and their evidentiary limits. The current
 heading hierarchy uses four to six main sections per article, with related
@@ -261,12 +261,12 @@ demonstration. The rebuilt ZIP passed member-integrity and SHA-256 checks.
 
 ### Blog-series validation, 24 October 2026
 
-Seven complete articles, approximately 1,550–1,850 words of prose each before code,
+Seven complete articles, approximately 1,550-1,850 words of prose each before code,
 evidence links and method notes. Total prose under that counting method: 11,385 words.
 
 The posts were revised with the claude-blog rewrite skill on 24 October 2026. Its
 format, visual and link gates (1, 2, 3 and 5) pass for all seven rendered drafts.
-Its blocking review gate (4) does not: final reviewer scores were 76–84 against a
+Its blocking review gate (4) does not: final reviewer scores were 76-84 against a
 90 threshold, with no P0 issues; the author kept long sentences and the original
 titles, which the rubric marks down. Both review rounds are kept in
 `rendered/<slug>/reviews/`.

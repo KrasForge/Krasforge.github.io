@@ -12,31 +12,31 @@ Keywords: malware analysis; recruitment phishing; developer security; credential
 
 ## 1. Introduction and related work
 
-Recruitment lures expose developers to malicious repositories, editor extensions and terminal commands presented as technical assessments; published analyses describe these delivery mechanisms, but their relationships to targeting data and administration infrastructure require additional evidence. [R1–R5]
+Recruitment lures expose developers to malicious repositories, editor extensions and terminal commands presented as technical assessments; published analyses describe these delivery mechanisms, but their relationships to targeting data and administration infrastructure require additional evidence. [R1-R5]
 
-This investigation began with three phishing messages received on 22 June and 21–22 July 2026, and their links and associated artifacts led to samples using Nodit, Category Labs, D2S AI Trade, Apex Systems, PredictTogether and ECHOES branding. The brands identify lure themes; links between samples depend on their code and configuration, together with the records of how they were obtained. [E01]
+This investigation began with three phishing messages received on 22 June and 21-22 July 2026, and their links and associated artifacts led to samples using Nodit, Category Labs, D2S AI Trade, Apex Systems, PredictTogether and ECHOES branding. The brands identify lure themes; links between samples depend on their code and configuration, together with the records of how they were obtained. [E01]
 
-Proofpoint described the repository-task and Visual Studio Code extension-package (VSIX) route, native agents and Windows browser-decryption branch before this study; Vitali's earlier case provides a direct comparison, and Jamf, Microsoft and Unit 42 describe related recruitment campaigns. The original contribution comparison covers these five publications, checked on 21 October 2026. The delivery and Windows mechanisms were already public. [R1–R5]
+Proofpoint described the repository-task and Visual Studio Code extension-package (VSIX) route, native agents and Windows browser-decryption branch before this study; Vitali's earlier case provides a direct comparison, and Jamf, Microsoft and Unit 42 describe related recruitment campaigns. The original contribution comparison covers these five publications, checked on 21 October 2026. The delivery and Windows mechanisms were already public. [R1-R5]
 
-A bounded public-source refresh through 25 October added an UNK_DeadDrop-specific passive-DNS investigation, a first-person TaikoTalent incident report and its same-origin follow-up material, later Overlord and MALFEX research, and current ATT&CK pages. Section 11.1 assesses these sources separately from the corpus collected through 24 July. [R6–R16]
+A bounded public-source refresh through 25 October added an UNK_DeadDrop-specific passive-DNS investigation, a first-person TaikoTalent incident report and its same-origin follow-up material, later Overlord and MALFEX research, and current ATT&CK pages. Section 11.1 assesses these sources separately from the corpus collected through 24 July. [R6-R16]
 
-The additional findings concern configuration resolution, capture implementation, administration interfaces and targeting databases. The contribution comparison is limited to details absent from those five publications. Proofpoint retains UNK_DeadDrop as a distinct cluster. We use G1052 for behavioural comparison; common attribution remains unresolved. [E03–E08; R1]
+The additional findings concern configuration resolution, capture implementation, administration interfaces and targeting databases. The contribution comparison is limited to details absent from those five publications. Proofpoint retains UNK_DeadDrop as a distinct cluster. We use G1052 for behavioural comparison; common attribution remains unresolved. [E03-E08; R1]
 
 The recovered links trace how targeting and delivery feed into collection and administration, while campaign prevalence and effectiveness require population and outcome data absent from this corpus.
 
 ## 2. Materials and methods
 
-The corpus combines delivery and collection artifacts with repository history, administration source and targeting data. Figure 1 maps the artifact relationships. Appendix B identifies the evidence reports and restricted source records. [E01–E21]
+The corpus combines delivery and collection artifacts with repository history, administration source and targeting data. Figure 1 maps the artifact relationships. Appendix B identifies the evidence reports and restricted source records. [E01-E21]
 
-Collection followed the case's static-analysis and passive-retrieval rules, using public resources, research services and public blockchain reads; no sample was installed or detonated, and recovered operator credentials were not used. Historical network collection was not repeated for this revision; service availability statements therefore refer to the observation date, principally June–July 2026. [E01]
+Collection followed the case's static-analysis and passive-retrieval rules, using public resources, research services and public blockchain reads; no sample was installed or detonated, and recovered operator credentials were not used. Historical network collection was not repeated for this revision; service availability statements therefore refer to the observation date, principally June-July 2026. [E01]
 
-Inspection compared source control flow, configuration, archive contents, binary symbols and file hashes. The abstract syntax tree (AST) analysis parsed JavaScript without evaluating the target. The original decryption record reports successful AES-GCM authentication of the recovered plaintexts, and this study relies on that record and uses hashes to identify the inspected bytes. [E03–E05]
+Inspection compared source control flow, configuration, archive contents, binary symbols and file hashes. The abstract syntax tree (AST) analysis parsed JavaScript without evaluating the target. The original decryption record reports successful AES-GCM authentication of the recovered plaintexts, and this study relies on that record and uses hashes to identify the inspected bytes. [E03-E05]
 
 Both targeting databases were opened read-only for counts, an equality join and UNION queries, and the latest retained aggregate check, dated 24 October 2026, reproduced all five results without exporting contact rows. Ingestion lowercased and trimmed addresses; the aggregate queries applied no additional normalisation or person-level identity resolution. Counts therefore refer to stored address strings and repository values. Appendix C specifies the queries. [E08]
 
 Source code supports conclusions about configured actions and control flow; endpoint telemetry is needed to confirm execution, and backend or transaction records to establish subsequent operations. Comments, dependencies and binary symbols offer narrower evidence than a complete implementation. These distinctions determine the strength of each capability claim.
 
-The post-cutoff refresh used the half-open window `(24 July, 25 October 2026]`, bounded public-web search and passive registry or repository access. Search results were treated as leads until the underlying page was retained, and items were classified as direct case updates, corrections, related context, derivative reporting or unverified leads. No listed lure or C2 endpoint was contacted. [R6–R16]
+The post-cutoff refresh used the half-open window `(24 July, 25 October 2026]`, bounded public-web search and passive registry or repository access. Search results were treated as leads until the underlying page was retained, and items were classified as direct case updates, corrections, related context, derivative reporting or unverified leads. No listed lure or C2 endpoint was contacted. [R6-R16]
 
 Command and control is abbreviated C2, and an indicator of compromise is abbreviated IOC. Platform mechanisms include App-Bound Encryption (ABE), the Windows Data Protection API (DPAPI), Component Object Model (COM) elevation, and macOS Transparency, Consent, and Control (TCC); their effectiveness depends on operating-system, application, policy and session conditions.
 
@@ -44,13 +44,13 @@ The detection-rule results in Section 10 come from evaluations recorded on 26 Oc
 
 ### 2.1 Corpus selection and retained records
 
-The corpus is a case-derived collection assembled from three received phishing messages and the artifacts associated with their links, and follow-up examination covered linked delivery repositories, lure bundles, staged payloads, configuration resources and related administration material. Inclusion reflects documented relationships examined during the investigation; it is not a random sample of recruitment campaigns or a complete inventory of deployed variants. Lure branding alone was not treated as evidence of common ownership. [E01–E03, E07]
+The corpus is a case-derived collection assembled from three received phishing messages and the artifacts associated with their links, and follow-up examination covered linked delivery repositories, lure bundles, staged payloads, configuration resources and related administration material. Inclusion reflects documented relationships examined during the investigation; it is not a random sample of recruitment campaigns or a complete inventory of deployed variants. Lure branding alone was not treated as evidence of common ownership. [E01-E03, E07]
 
-The starting messages date to 22 June and 21–22 July 2026, and the historical evidence cutoff is 24 July. Earlier timestamps within repository histories and build metadata describe artifact events rather than their acquisition. October aggregate checks and companion tests are reported separately from historical collection, and no single acquisition date is assigned to the entire corpus. [E01, E08, E11–E12, E15, E21]
+The starting messages date to 22 June and 21-22 July 2026, and the historical evidence cutoff is 24 July. Earlier timestamps within repository histories and build metadata describe artifact events rather than their acquisition. October aggregate checks and companion tests are reported separately from historical collection, and no single acquisition date is assigned to the entire corpus. [E01, E08, E11-E12, E15, E21]
 
-Variant identification uses SHA-256 and byte size for retained files, supplemented by configuration, source comparisons, archive members and recorded revision identifiers. A matching hash identifies byte-equivalent inputs; different hashes require content comparison before attributing the difference to configuration or behaviour (for example, the two equal-length JavaScript payloads differ in embedded ZIP timestamps rather than configuration). Separate delivery branches and the incomplete ECHOES delivery chain remain distinct where their payload relationships are unproven. [E03–E05, E11]
+Variant identification uses SHA-256 and byte size for retained files, supplemented by configuration, source comparisons, archive members and recorded revision identifiers. A matching hash identifies byte-equivalent inputs; different hashes require content comparison before attributing the difference to configuration or behaviour (for example, the two equal-length JavaScript payloads differ in embedded ZIP timestamps rather than configuration). Separate delivery branches and the incomplete ECHOES delivery chain remain distinct where their payload relationships are unproven. [E03-E05, E11]
 
-Retained inputs include messages, lure JavaScript, the VSIX, encrypted and recovered plaintext payloads, native binaries, repository material, frontend source and two SQLite databases. Availability varies within each evidence report. Some ownership, infrastructure, upstream-comparison and development-network observations are preserved only in analytical notes because the original responses or snapshots are unavailable. The ECHOES final payload and the administration backend were not recovered. These gaps constrain independent checking of the affected claims. [E01–E21]
+Retained inputs include messages, lure JavaScript, the VSIX, encrypted and recovered plaintext payloads, native binaries, repository material, frontend source and two SQLite databases. Availability varies within each evidence report. Some ownership, infrastructure, upstream-comparison and development-network observations are preserved only in analytical notes because the original responses or snapshots are unavailable. The ECHOES final payload and the administration backend were not recovered. These gaps constrain independent checking of the affected claims. [E01-E21]
 
 The supporting reports identify retained inputs by size and SHA-256 and distinguish artifact excerpts from secondary analytical records. Fingerprints describe the bytes reviewed at preparation; they do not authenticate acquisition times or certify an unbroken chain of custody. Selected excerpts omit credentials, raw contact data and personal attribution leads. The public reports therefore support review of the analysis without releasing a complete forensic corpus.
 
@@ -74,7 +74,7 @@ endpoints. The three received messages provide separate evidence of delivery. [E
 
 Mail-provider relationships derive from configured hosts and message headers rather than variable names. The guide describes Namecheap Private Email settings, while the analysis record reports Mailgun-related evidence in later messages. The retained guide also discusses spam filtering and a shared outbound relay; that relay supports a provider association without linking unrelated tenants to the campaign. [E09]
 
-Lure material includes company impersonation, portfolios, testimonials, aged accounts and functional-looking projects. The clean PredictTogether source differs from its weaponised deployment, making the delivered repository, archive and revision the relevant unit of inspection. Four payload-bearing forks and public recruitment replies provide exposure leads, but task execution and extension installation require endpoint records. Creation times and related artifacts suggest that one apparently victim-owned repository may instead have been staged by an operator; its ownership remains unresolved without provider records. [E01–E03, E10]
+Lure material includes company impersonation, portfolios, testimonials, aged accounts and functional-looking projects. The clean PredictTogether source differs from its weaponised deployment, making the delivered repository, archive and revision the relevant unit of inspection. Four payload-bearing forks and public recruitment replies provide exposure leads, but task execution and extension installation require endpoint records. Creation times and related artifacts suggest that one apparently victim-owned repository may instead have been staged by an operator; its ownership remains unresolved without provider records. [E01-E03, E10]
 
 ## 4. Delivery mechanisms and payload staging
 
@@ -88,7 +88,7 @@ The repository route uses editor metadata to invoke an installer. A `runOn: fold
 
 The ECHOES archives preserve a separate, incomplete delivery chain, where four revisions preserve lure and encoding structure while changing repository-based retrieval configuration. The third revision adds VBS persistence and an elevation request; the fourth changes only the destination and token. The referenced final PowerShell stage was unavailable through the examined unauthenticated routes and was not recovered. The revisions document changes to staging. The final payload's capabilities remain unknown. [E11]
 
-The restricted repository catalogue dated 24 July places ECHOES and the weaponised `predict-together` copy under the same account; of 172 public repositories catalogued across the examined accounts, only these two and one further assessment repository carried delivery kits. This catalogue is not reproduced in E01–E21. Common account control connects the delivery repositories. A shared final payload remains unverified.
+The restricted repository catalogue dated 24 July places ECHOES and the weaponised `predict-together` copy under the same account; of 172 public repositories catalogued across the examined accounts, only these two and one further assessment repository carried delivery kits. This catalogue is not reproduced in E01-E21. Common account control connects the delivery repositories. A shared final payload remains unverified.
 
 ECHOES adds a third entry pattern: a password-protected archive and shortcut launch PowerShell, while repository-held retrieval configuration changes between commits. It shares repository-based staging and destination rotation with other branches. Its collection capabilities remain unknown because the final payload was not recovered. [E11]
 
@@ -164,7 +164,7 @@ Certificate Transparency records provide timing context but no cross-domain cert
 
 Several dated observations suggest recurring provisioning patterns. Certificates for four bases were first issued on 13 July, when the recorded resolver configuration changed to `api.cklomino[.]ink` and `api.dsfmot[.]xyz`. On 23 July, `aazdias[.]ink` and `fallaazdis[.]ink` were registered about six minutes apart through the same registrar and privacy service, using one Cloudflare nameserver pair, and their primary-plus-`fall` naming resembles the earlier `aavzx[.]ink` and `fallbaav[.]ink` pair. Several older lure domains also received certificates that day.
 
-These enumeration and registration observations survive in restricted 23 July records, not in E01–E21. Shared automation, hosting panels or registrar defaults can produce the same timing patterns; the dates therefore supplement configuration and content links rather than independently establishing a cluster. A previously proposed domain family was withdrawn after review found the association insufficient. [E07, E16, E21]
+These enumeration and registration observations survive in restricted 23 July records, not in E01-E21. Shared automation, hosting panels or registrar defaults can produce the same timing patterns; the dates therefore supplement configuration and content links rather than independently establishing a cluster. A previously proposed domain family was withdrawn after review found the association insufficient. [E07, E16, E21]
 
 The resulting topology is a sequence of observations: configured destinations, DNS resolutions, certificates and matching content. Preserving those types and dates avoids presenting rotation, parallel service roles and changing scan coverage as one simultaneous network. [E21]
 
@@ -192,7 +192,7 @@ The retained Windows ZIP contains member timestamps spanning 18 June to 20 July,
 
 ## 10. Detection and incident response
 
-Detection benefits from combining branch-specific process context with collection and configuration markers. Framework names, folder-open tasks and updater labels occur in benign or unrelated software, while wallet-upload strings, unexpected extension installation and resolver access provide more specific context when correlated with process ancestry. ClickFix begins with a terminal interaction, whereas the VSIX route depends on editor tasks and extension behaviour. A single editor-to-shell sequence therefore does not describe both branches. [E02–E05, E15]
+Detection benefits from combining branch-specific process context with collection and configuration markers. Framework names, folder-open tasks and updater labels occur in benign or unrelated software, while wallet-upload strings, unexpected extension installation and resolver access provide more specific context when correlated with process ancestry. ClickFix begins with a terminal interaction, whereas the VSIX route depends on editor tasks and extension behaviour. A single editor-to-shell sequence therefore does not describe both branches. [E02-E05, E15]
 
 ### 10.1 File-content detection and validation
 
@@ -214,7 +214,7 @@ Automated detection of these structures without execution, and its evaluation on
 
 ### 10.3 Endpoint event correlation
 
-Relevant sequences include repository opening, task execution, script or runtime retrieval, and an editor executable subsequently acting as a Node interpreter. Browser-database access, wallet-file access and outbound transfers can provide evidence of later collection stages. Individual events remain ambiguous because developer tools routinely launch processes and access project data; correlation should account for delivery branch, operating system and alternative event ordering. [E02–E05, E19]
+Relevant sequences include repository opening, task execution, script or runtime retrieval, and an editor executable subsequently acting as a Node interpreter. Browser-database access, wallet-file access and outbound transfers can provide evidence of later collection stages. Individual events remain ambiguous because developer tools routinely launch processes and access project data; correlation should account for delivery branch, operating system and alternative event ordering. [E02-E05, E19]
 
 A task definition supplies a name and action to search for in execution logs, but those logs are needed to confirm it ran. Likewise, a wallet selector identifies files to examine for exposure, while capture-task activity and session timing are needed to assess screen exposure. Incident scoping depends on correlating these artifacts with host events.
 
@@ -228,7 +228,7 @@ The response notes record one preservation request as filed and others as drafte
 
 ## 11. Discussion and limitations
 
-The combined artifacts connect targeting, delivery maintenance and collection within a broader administration workflow; the resolver shows how destination selection can change independently of payload bytes, while wallet interfaces correspond to selectors in collection code. These relationships extend the examined literature beyond the already reported VSIX and Windows mechanisms. Their contribution is an implementation-level account of dependencies, with no inference of successful end-to-end operation. [E06–E08; R1–R5]
+The combined artifacts connect targeting, delivery maintenance and collection within a broader administration workflow; the resolver shows how destination selection can change independently of payload bytes, while wallet interfaces correspond to selectors in collection code. These relationships extend the examined literature beyond the already reported VSIX and Windows mechanisms. Their contribution is an implementation-level account of dependencies, with no inference of successful end-to-end operation. [E06-E08; R1-R5]
 
 The evidence varies substantially in completeness. Retained source supports control-flow inspection, whereas symbols and dependencies support narrower capability assessments. Some infrastructure, upstream-comparison and development-network findings survive only in analytical notes; the ECHOES final payload remains unavailable, and authenticated decryption is reported from the original record. Restricted inputs further prevent independent public replication of the database totals and several artifact analyses.
 
@@ -242,9 +242,9 @@ Technique mappings must follow the implemented behaviour: encrypted payload stor
 
 Hopkins's UNK_DeadDrop-specific passive-DNS investigation was published on 23 July and updated on 16 August, and it reports `api.chestsoi[.]ink` in the same GitLab dead-drop sequence examined here. The original publication predates the evidence cutoff, although it was identified during the later review. The retained July capture lacks that resolver generation, so the domain is listed separately as a source-reported lead. [E07; R6]
 
-On 9 October, a first-person TaikoTalent report described a recruitment lure whose launcher used the `deepfake_guard` name, the same POSIX double-fork form, `/var/tmp/.kdm.XXXXXX`, and `/guard-launcher-result`, with paired primary and fallback `.ink` hosts. That combination is sufficiently distinctive to treat the incident as a probable UNK_DeadDrop continuation lead. The article, Gist, repository and mailing-list follow-up nevertheless share one reporting origin; the reported sample was not independently obtained in this refresh. The mailing-list exchange also disputed the claimed disclosure history, which the author subsequently corrected. The new domains and hash therefore remain research leads rather than independently verified operational indicators. [E01, E02; R7–R11]
+On 9 October, a first-person TaikoTalent report described a recruitment lure whose launcher used the `deepfake_guard` name, the same POSIX double-fork form, `/var/tmp/.kdm.XXXXXX`, and `/guard-launcher-result`, with paired primary and fallback `.ink` hosts. That combination is sufficiently distinctive to treat the incident as a probable UNK_DeadDrop continuation lead. The article, Gist, repository and mailing-list follow-up nevertheless share one reporting origin; the reported sample was not independently obtained in this refresh. The mailing-list exchange also disputed the claimed disclosure history, which the author subsequently corrected. The new domains and hash therefore remain research leads rather than independently verified operational indicators. [E01, E02; R7-R11]
 
-Later WatchGuard reporting documents an Overlord deployment through Brazilian legal-notice lures and a Windows VBS chain, while SafeDep describes the MALFEX `imgdecode` native Node add-on. A September MalwareBazaar record supplies another Overlord sample with distinct infrastructure. These sources document other uses of the framework and related tooling. Shared operators or campaign identity with UNK_DeadDrop remain unverified. [E18; R12–R14]
+Later WatchGuard reporting documents an Overlord deployment through Brazilian legal-notice lures and a Windows VBS chain, while SafeDep describes the MALFEX `imgdecode` native Node add-on. A September MalwareBazaar record supplies another Overlord sample with distinct infrastructure. These sources document other uses of the framework and related tooling. Shared operators or campaign identity with UNK_DeadDrop remain unverified. [E18; R12-R14]
 
 The G1052 page, last modified 31 July, did not list `T1102.001`, `T1566.002` or `T1552.001` when checked on 25 October; the separate T1102.001 page likewise did not name G1052. This is a bounded page-state observation, not evidence that MITRE considered and rejected the case mappings. [R15, R16]
 
@@ -252,7 +252,7 @@ The G1052 page, last modified 31 July, did not list `T1102.001`, `T1566.002` or 
 
 The UNK_DeadDrop artifacts connect recruitment delivery to a mutable C2 resolver, browser and wallet collection, screen-capture implementation and an administration frontend. Read-only queries reproduce 142,365 distinct stored address strings. That is the size of the targeting corpus; victim counts remain unknown. The resolver history, capture artifacts, frontend source and database aggregates extend the examined reporting, while the VSIX and Windows branches reproduce known mechanisms.
 
-Resolver revisions identify destination changes. Installed extensions and staged runtimes provide host artifacts to correlate with process events, while collection selectors bound the files at risk. Successful execution and wallet transfers require endpoint and backend records; operator identity remains unresolved. Later public reports provide a probable continuation lead and framework comparisons, kept separate from the historical corpus. [R6–R16]
+Resolver revisions identify destination changes. Installed extensions and staged runtimes provide host artifacts to correlate with process events, while collection selectors bound the files at risk. Successful execution and wallet transfers require endpoint and backend records; operator identity remains unresolved. Later public reports provide a probable continuation lead and framework comparisons, kept separate from the historical corpus. [R6-R16]
 
 ## Data availability and ethical handling
 
@@ -301,7 +301,7 @@ They include `api.chestsoi[.]ink`, `taikotalent[.]xyz`,
 `c7c22e322c17bda8198257342d4034af6250a5c433242461b870879ba9aa285d`.
 The TaikoTalent values come from one reporting origin and the sample was not
 independently recovered in this refresh. These entries are research leads, not
-a current blocklist or an extension of the 24 July evidence corpus. [R6–R11]
+a current blocklist or an extension of the 24 July evidence corpus. [R6-R11]
 
 Useful content and host artifacts include the extension identity,
 `GoogleUpdateSupporterNode`, `google-agent.service`, wallet-upload endpoint
@@ -311,7 +311,7 @@ account identifiers are intentionally omitted to protect sensitive data.
 
 ## Appendix B. Supporting evidence register
 
-The supporting reports E01–E21 were prepared on 24 October 2026 from restricted case records, principally from June–July 2026, and the October companion engineering record. Each report presents the relevant observations, methods and limitations and identifies its source records by descriptive title and SHA-256. They are edited analytical reports, not independent literature sources or original forensic exports. The underlying restricted archive is not included.
+The supporting reports E01-E21 were prepared on 24 October 2026 from restricted case records, principally from June-July 2026, and the October companion engineering record. Each report presents the relevant observations, methods and limitations and identifies its source records by descriptive title and SHA-256. They are edited analytical reports, not independent literature sources or original forensic exports. The underlying restricted archive is not included.
 
 [E01] Master investigation report. Scope, staging, infrastructure, corrections and historical response record.
 
@@ -428,7 +428,7 @@ GitHub source snapshot, commit `ae74de8a927a8eda1b0cf5bd9136ffc86ed0f522`, 26 Oc
 [R18] Ilja Krasnjanski. Static AST-Based Triage of Socially-Engineered Developer Lures: Proving Obfuscator Rotations Without Execution. Companion preprint, 29 October 2026. Software: [`unk-scanner`](https://github.com/KrasForge/unk-scanner).
 
 The five-source contribution comparison was checked on 21 October 2026.
-References R6–R16 were added by a separate bounded refresh on 25 October. It did not re-open the
+References R6-R16 were added by a separate bounded refresh on 25 October. It did not re-open the
 historical evidence cutoff or contact listed lure or C2 infrastructure. The
 new web references were retained in a dated Noesis refresh; dedicated citation-
 archive operations were unavailable to the current principal, so the paper does

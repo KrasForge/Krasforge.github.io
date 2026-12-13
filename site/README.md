@@ -22,7 +22,7 @@ The build is written to `site/dist/` for the site root. Set `SITE_URL` and `BASE
 
 ## Publishing
 
-GitHub serves `https://krasforge.github.io/` only from a repository named `KrasForge.github.io`, so this repository carries that name. `.github/workflows/deploy-pages.yml` builds the site on every push to `main` and deploys it to GitHub Pages (Settings → Pages → Source: GitHub Actions). Pull requests only check the build, and the deploy job is skipped if the repository has any other name.
+GitHub serves `https://krasforge.github.io/` only from a repository named `KrasForge.github.io`, so this repository carries that name. `.github/workflows/deploy-pages.yml` builds the site on every push to `main` and deploys it to GitHub Pages (Settings, Pages, Source: GitHub Actions). Pull requests only check the build, and the deploy job is skipped if the repository has any other name.
 
 ## Adding another blog
 

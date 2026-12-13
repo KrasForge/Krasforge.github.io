@@ -5,8 +5,8 @@ separate decoding. This companion provides a smaller, newly implemented triage
 tool; it is not the original full deobfuscator and does not claim equivalent
 coverage.
 
-Input bytes → UTF-8 validation → Acorn AST → iterative tree traversal → literal
-folding / member-call recognition → JSON findings with locations and hash.
+The pipeline runs in order: input bytes, UTF-8 validation, Acorn AST, iterative tree
+traversal, literal folding / member-call recognition, and JSON findings with locations and hash.
 
 The scanner accepts JavaScript module syntax, falling back to script syntax. It
 recognises clipboard writes through `navigator.clipboard.writeText(...)`-shaped

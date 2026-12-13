@@ -1,6 +1,6 @@
-# Evidence-report validation — 24 October 2026
+# Evidence-report validation: 24 October 2026
 
-Created 21 edited analytical reports, E01–E21, totaling 79 PDF pages.
+Created 21 edited analytical reports, E01-E21, totaling 79 PDF pages.
 Each contains substantive observations, method context, interpretation limits and
 source-record fingerprints. They are derived reports, not original forensic exports
 or independent verification of all findings in the underlying case records.
