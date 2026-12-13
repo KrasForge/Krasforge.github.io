@@ -45,7 +45,7 @@ hero:
 
 ## Projects
 
-### Verified execution and evidence
+### Agentic infrastructure
 
 - [Noesis](https://github.com/KrasForge/Noesis)
 
