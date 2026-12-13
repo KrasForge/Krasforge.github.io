@@ -40,7 +40,7 @@ hero:
     <li><a href="__BASE_PATH__/papers/Paper-01-I-Overview.pdf">UNK_DeadDrop: An Overview of a Recruitment-Malware Operation Against Software Developers, from Target Harvesting to Cash-Out</a> <span>Preprint · 2026</span></li>
     <li><a href="__BASE_PATH__/papers/Paper-09-IX-Static-Detection.pdf">Static Detection of Developer-Targeted Lures: String Recovery, Configuration-Initiated Execution and the Limits of Source Scanning</a> <span>Preprint · 2026</span></li>
   </ul>
-  <p class="q-papers-all"><a href="__BASE_PATH__/papers/">View all 9 preprints</a></p>
+  <p class="q-papers-all"><a href="__BASE_PATH__/papers/">View all papers</a></p>
 </div>
 
 ## Projects
