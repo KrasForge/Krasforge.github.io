@@ -98,6 +98,4 @@ hero:
 
 ## Contact and profiles
 
-[Email: ikey168@proton.me](mailto:ikey168@proton.me) · [CV](__BASE_PATH__/cv.pdf) · [GitHub: KrasForge](https://github.com/KrasForge) · [ORCID: 0009-0007-1039-5930](https://orcid.org/0009-0007-1039-5930)
-
-<!-- TODO_LINKEDIN: add " · [LinkedIn](https://www.linkedin.com/in/…)" to the line above once the profile URL is known. -->
+[Email: ikey168@proton.me](mailto:ikey168@proton.me) · [CV](__BASE_PATH__/cv.pdf) · [GitHub: KrasForge](https://github.com/KrasForge) · [LinkedIn](https://www.linkedin.com/in/ikey) · [ORCID: 0009-0007-1039-5930](https://orcid.org/0009-0007-1039-5930)
