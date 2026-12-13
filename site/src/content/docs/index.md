@@ -15,10 +15,6 @@ hero:
       link: '#security-research'
     - text: Download CV
       link: /cv.pdf
-    - text: Email me
-      link: mailto:ikey168@proton.me
-    - text: GitHub
-      link: https://github.com/KrasForge
 ---
 
 ## Security Research
@@ -95,7 +91,3 @@ hero:
   Systems & sandboxing · Java · TypeScript · WASM
 
   A self-hosted workspace (Spring Boot, PostgreSQL, Keycloak, React/Electron/Android) with a fixed knowledge core, ~130 plugins, and 37 transactional packs. Runs custom code in QuickJS-on-WASM sandboxes and out-of-process gRPC plugins, enforcing capability-bounded automations and signed human-approval gates.
-
-## Contact and profiles
-
-[Email: ikey168@proton.me](mailto:ikey168@proton.me) · [CV](/cv.pdf) · [GitHub: KrasForge](https://github.com/KrasForge) · [LinkedIn](https://www.linkedin.com/in/ikey) · [ORCID: 0009-0007-1039-5930](https://orcid.org/0009-0007-1039-5930)
