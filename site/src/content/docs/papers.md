@@ -5,7 +5,7 @@ template: splash
 eyebrow: Ilja Krasnjanski · Papers
 hero:
   title: Papers
-  tagline: Recruitment Malware Against Software Developers, 2024–2026, a series of nine preprints on UNK_DeadDrop, the separate PolinRider operation and the static detection of developer-targeted lures.
+  tagline: Recruitment Malware Against Software Developers, 2024-2026, a series of nine preprints on UNK_DeadDrop, the separate PolinRider operation and the static detection of developer-targeted lures.
   actions:
     - text: Security research
       link: /#security-research
@@ -13,7 +13,7 @@ hero:
       link: /blog/
 ---
 
-## Recruitment Malware Against Software Developers, 2024–2026
+## Recruitment Malware Against Software Developers, 2024-2026
 
 - [UNK_DeadDrop: An Overview of a Recruitment-Malware Operation Against Software Developers, from Target Harvesting to Cash-Out](/papers/Paper-01-I-Overview.pdf)
 
@@ -27,7 +27,7 @@ hero:
 
   Preprint · 2026
 
-- [Command-and-Control Infrastructure of UNK_DeadDrop, 2025–2026: GitLab Dead Drops, Administration Panels and Hosting](/papers/Paper-04-IV-C2-Infrastructure.pdf)
+- [Command-and-Control Infrastructure of UNK_DeadDrop, 2025-2026: GitLab Dead Drops, Administration Panels and Hosting](/papers/Paper-04-IV-C2-Infrastructure.pdf)
 
   Preprint · 2026
 

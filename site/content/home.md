@@ -3,13 +3,13 @@ title: Home
 description: Ilja Krasnjanski, Berlin. Systems and security research, from static analysis and developer-targeting malware research to microkernels and real-time audio hardware. Open to Security Research, Detection Engineering and Systems Engineering roles.
 head:
   - tag: title
-    content: Ilja Krasnjanski — Systems & Security Research
+    content: Ilja Krasnjanski · Systems & Security Research
 template: splash
 eyebrow: Berlin · Systems & Security Research
 availability: Open to Security Research, Detection Engineering, and Systems Engineering roles (Berlin / EU remote).
 hero:
   title: Ilja Krasnjanski
-  tagline: I build systems and study how they fail—from static analysis and developer-targeting malware research to isolated microkernels and real-time audio hardware. Speaking at CARO Workshop 2027 (Brussels) on static triage of AI-editor recruitment lures.
+  tagline: I build systems and study how they fail, from static analysis and developer-targeting malware research to isolated microkernels and real-time audio hardware. Speaking at CARO Workshop 2027 (Brussels) on static triage of AI-editor recruitment lures.
   actions:
     - text: Security Research
       link: '#security-research'
@@ -20,7 +20,7 @@ hero:
 <div class="q-feature">
   <p class="q-feature-label">Featured talk</p>
   <p class="q-feature-title"><a href="https://caro2027.org/programme/">Before the Agent Opens the Folder: Static Triage of AI-Editor Recruitment Lures</a></p>
-  <p class="q-feature-meta">Talk · CARO Workshop 2027 · Brussels · 9–11 March 2027</p>
+  <p class="q-feature-meta">Talk · CARO Workshop 2027 · Brussels · 9 to 11 March 2027</p>
   <p class="q-feature-desc">How recruitment lures reach developers through the configuration an editor or coding agent acts on when a folder is opened, and what static triage can catch before anything runs.</p>
 </div>
 
@@ -58,7 +58,7 @@ hero:
 
   Systems & reverse engineering · C · x86-64
 
-  A time-traveling debugger built as an x86-64 microkernel: journals nondeterministic inputs between persistent keyframes so the whole machine rewinds byte-exact (1.04–1.33× KVM overhead). Runs unmodified Linux binaries with anti-debug transparency, driven backward from stock gdb or an AI agent over MCP.
+  A time-traveling debugger built as an x86-64 microkernel: journals nondeterministic inputs between persistent keyframes so the whole machine rewinds byte-exact (1.04 to 1.33× KVM overhead). Runs unmodified Linux binaries with anti-debug transparency, driven backward from stock gdb or an AI agent over MCP.
 
 - [Tessera](https://github.com/KrasForge/Tessera)
 
@@ -76,13 +76,13 @@ hero:
 
   Systems & graphics · C++17 · OpenGL
 
-  From paper to playable: a C++17/OpenGL engine that turns OpenStreetMap/GeoJSON, SVG floor plans, and photos of hand-drawn dungeons into navigable 3D worlds. Built around a headless, std-only simulation core, an archetype/SoA ECS (benchmarked to 1M entities), a solvability checker, and digest-verified rewind and rollback netcode—powering Doodlebound on desktop and Android.
+  From paper to playable: a C++17/OpenGL engine that turns OpenStreetMap/GeoJSON, SVG floor plans, and photos of hand-drawn dungeons into navigable 3D worlds. Built around a headless, std-only simulation core, an archetype/SoA ECS (benchmarked to 1M entities), a solvability checker, and digest-verified rewind and rollback netcode, powering Doodlebound on desktop and Android.
 
 - [Noesis](https://github.com/KrasForge/Noesis)
 
   Evidence & agents · Python · DuckDB
 
-  A headless, local-first evidence engine for AI agents over embedded DuckDB. Serves versioned, replayable knowledge across 31 domain packs via CLI, MCP, and REST—citing exact source offsets, refusing insufficient evidence, and exporting offline-verifiable evidence bundles.
+  A headless, local-first evidence engine for AI agents over embedded DuckDB. Serves versioned, replayable knowledge across 31 domain packs via CLI, MCP, and REST, citing exact source offsets, refusing insufficient evidence, and exporting offline-verifiable evidence bundles.
 
 - [Modulo](https://github.com/KrasForge/Modulo)
 

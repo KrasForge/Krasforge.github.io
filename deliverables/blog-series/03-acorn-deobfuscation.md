@@ -114,9 +114,9 @@ A small bounded evaluator concatenated string literals and already-decoded value
 The loader specified the encrypted blob layout directly:
 
 ```text
-bytes  0–11    initialization vector
-bytes 12–27    authentication tag
-bytes 28–end   ciphertext
+bytes  0-11    initialization vector
+bytes 12-27    authentication tag
+bytes 28-end   ciphertext
 ```
 
 My initial `openssl enc` attempt failed because that command lacked the required GCM authentication check. I switched to [Node's cryptographic library](https://nodejs.org/api/crypto.html) to verify the stored tag. The failure was in the chosen tool.
