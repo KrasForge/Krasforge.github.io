@@ -45,7 +45,7 @@ hero:
 
 ## Projects
 
-### Agentic
+### Infrastructure for AI agents
 
 - [Noesis](https://github.com/KrasForge/Noesis)
 
@@ -65,7 +65,7 @@ hero:
 
   A self-hosted workspace (Spring Boot, PostgreSQL, Keycloak, React/Electron/Android) with a fixed knowledge core, plugins and transactional packs. Runs custom code in QuickJS-on-WASM sandboxes and out-of-process gRPC plugins, enforcing capability-bounded automations and signed human-approval gates.
 
-### Systems
+### Low-level systems
 
 - [Tessera](https://github.com/KrasForge/Tessera)
 
