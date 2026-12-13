@@ -10,9 +10,6 @@ availability: Open to Security Research, Detection Engineering, and Systems Engi
 hero:
   title: Ilja Krasnjanski
   tagline: I build systems and study how they fail, from static analysis and developer-targeting malware research to isolated microkernels and real-time audio hardware. Speaking at CARO Workshop 2027 (Brussels) on static triage of AI-editor recruitment lures.
-  actions:
-    - text: Security Research
-      link: '#security-research'
 ---
 
 ## Security Research
