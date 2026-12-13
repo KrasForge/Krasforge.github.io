@@ -26,16 +26,16 @@ I found that a fake recruitment verification page copies a different command tha
 - A later build widened the roles on offer to designers, product managers, marketers, HR and technical writers, and added a 524,918-byte "How it works" video that walks the applicant through pasting the command. The kit is not aimed at developers alone.
 - Defenders should hunt for a shell or PowerShell download shortly after a terminal paste, from a host the browser had just been visiting.
 
-The chain in four steps:
+## Context: one entry point in a larger cluster
+
+The recruitment site asks the candidate to copy a verification command, run it in a terminal, and paste back the result. This is the ClickFix technique: a web page persuades someone to paste and run a command, which shifts execution from the browser to the user's terminal.
+
+The chain runs in four steps:
 
 1. **Lure page.** A recruitment site asks the candidate to copy a verification command and run it in a terminal.
 2. **Copy event.** Pressing copy puts a different command on the clipboard than the one on screen.
 3. **Origin fetch.** The pasted command downloads `verify_m` or `verify_w` from the lure site's own origin.
 4. **Two results.** The terminal prints the expected `VERIFY-` code while an installer runs in the background.
-
-## Context: one entry point in a larger cluster
-
-The recruitment site asks the candidate to copy a verification command, run it in a terminal, and paste back the result. This is the ClickFix technique: a web page persuades someone to paste and run a command, which shifts execution from the browser to the user's terminal.
 
 Three phishing messages received in June and July 2026 led me to several delivery branches, collection payloads, a GitLab configuration resolver and exposed administration software. In the browser branch, the verification step conceals the install attempt.
 
