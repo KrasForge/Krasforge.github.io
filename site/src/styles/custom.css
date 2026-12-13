@@ -513,34 +513,36 @@ mobile-starlight-toc .isMobile a {
 /* ---------- Personal pages (/, /about/, /papers/): hand-written entries in content/home.md, about.md and papers.md ----------
    Each entry is a list item of up to three paragraphs: title link, a mono
    meta line, then a description. */
-[data-has-hero] .sl-markdown-content .level-h2 + ul {
+[data-has-hero] .sl-markdown-content :is(.level-h2, .level-h3) + ul {
   margin-top: 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--border-1);
 }
-[data-has-hero] .sl-markdown-content .level-h2 + ul > li {
+/* under a subsection heading, the heading's rule already separates the list */
+[data-has-hero] .sl-markdown-content .level-h3 + ul { border-top: 0; }
+[data-has-hero] .sl-markdown-content :is(.level-h2, .level-h3) + ul > li {
   margin: 0;
   padding: 22px 0;
   border-bottom: 1px solid var(--border-1);
 }
-[data-has-hero] .sl-markdown-content .level-h2 + ul > li > p { margin: 0; }
-[data-has-hero] .sl-markdown-content .level-h2 + ul > li > p:first-child,
-[data-has-hero] .sl-markdown-content .level-h2 + ul > li > p:first-child a {
+[data-has-hero] .sl-markdown-content :is(.level-h2, .level-h3) + ul > li > p { margin: 0; }
+[data-has-hero] .sl-markdown-content :is(.level-h2, .level-h3) + ul > li > p:first-child,
+[data-has-hero] .sl-markdown-content :is(.level-h2, .level-h3) + ul > li > p:first-child a {
   font: 400 24px/1.25 var(--font-display);
   letter-spacing: -0.01em;
   color: var(--fg-1);
   text-decoration: none;
   text-wrap: balance;
 }
-[data-has-hero] .sl-markdown-content .level-h2 + ul > li > p:first-child a:hover { color: var(--accent-hover); }
-[data-has-hero] .sl-markdown-content .level-h2 + ul > li > p:nth-child(2) {
+[data-has-hero] .sl-markdown-content :is(.level-h2, .level-h3) + ul > li > p:first-child a:hover { color: var(--accent-hover); }
+[data-has-hero] .sl-markdown-content :is(.level-h2, .level-h3) + ul > li > p:nth-child(2) {
   margin-top: 8px;
   font: 400 13px/1.6 var(--font-mono);
   color: var(--fg-4);
 }
-[data-has-hero] .sl-markdown-content .level-h2 + ul > li > p:nth-child(2) a { color: var(--fg-3); }
-[data-has-hero] .sl-markdown-content .level-h2 + ul > li > p:nth-child(3) {
+[data-has-hero] .sl-markdown-content :is(.level-h2, .level-h3) + ul > li > p:nth-child(2) a { color: var(--fg-3); }
+[data-has-hero] .sl-markdown-content :is(.level-h2, .level-h3) + ul > li > p:nth-child(3) {
   margin-top: 8px;
   font: 400 17px/1.6 var(--font-serif);
   color: var(--fg-3);
