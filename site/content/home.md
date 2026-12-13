@@ -58,7 +58,7 @@ hero:
 
   Systems & reverse engineering · C · x86-64
 
-  A time-traveling debugger built as an x86-64 microkernel: journals nondeterministic inputs between persistent keyframes so the whole machine rewinds byte-exact (1.04 to 1.33× KVM overhead). Runs unmodified Linux binaries with anti-debug transparency, driven backward from stock gdb or an AI agent over MCP.
+  A time-traveling debugger built as an x86-64 microkernel: journals nondeterministic inputs between persistent keyframes so the whole machine rewinds byte-exact. Runs unmodified Linux binaries with anti-debug transparency, driven backward from stock gdb or an AI agent over MCP.
 
 - [Tessera](https://github.com/KrasForge/Tessera)
 
@@ -70,22 +70,22 @@ hero:
 
   Audio hardware & FPGA · VHDL · KiCad
 
-  Computed, not recorded: a polyphonic 2D physical-modeling synthesizer in structural VHDL solving a CFL-clamped nonlinear wave equation in Q1.23 fixed point (270 ns compute latency, playable over MIDI/CV). Verified bit-exact across 31 GHDL testbenches with Verilator audio renders, plus routed 6-layer Artix-7 and panel boards in KiCad 10.
+  Computed, not recorded: a polyphonic 2D physical-modeling synthesizer in structural VHDL solving a CFL-clamped nonlinear wave equation in fixed point, playable over MIDI/CV. Verified bit-exact across GHDL testbenches with Verilator audio renders, plus routed Artix-7 and panel boards in KiCad.
 
 - [Charta](https://github.com/KrasForge/Charta)
 
   Systems & graphics · C++17 · OpenGL
 
-  From paper to playable: a C++17/OpenGL engine that turns OpenStreetMap/GeoJSON, SVG floor plans, and photos of hand-drawn dungeons into navigable 3D worlds. Built around a headless, std-only simulation core, an archetype/SoA ECS (benchmarked to 1M entities), a solvability checker, and digest-verified rewind and rollback netcode, powering Doodlebound on desktop and Android.
+  From paper to playable: a C++17/OpenGL engine that turns OpenStreetMap/GeoJSON, SVG floor plans, and photos of hand-drawn dungeons into navigable 3D worlds. Built around a headless, std-only simulation core, an archetype/SoA ECS, a solvability checker, and digest-verified rewind and rollback netcode, powering Doodlebound on desktop and Android.
 
 - [Noesis](https://github.com/KrasForge/Noesis)
 
   Evidence & agents · Python · DuckDB
 
-  A headless, local-first evidence engine for AI agents over embedded DuckDB. Serves versioned, replayable knowledge across 31 domain packs via CLI, MCP, and REST, citing exact source offsets, refusing insufficient evidence, and exporting offline-verifiable evidence bundles.
+  A headless, local-first evidence engine for AI agents over embedded DuckDB. Serves versioned, replayable knowledge across domain packs via CLI, MCP, and REST, citing exact source offsets, refusing insufficient evidence, and exporting offline-verifiable evidence bundles.
 
 - [Modulo](https://github.com/KrasForge/Modulo)
 
   Systems & sandboxing · Java · TypeScript · WASM
 
-  A self-hosted workspace (Spring Boot, PostgreSQL, Keycloak, React/Electron/Android) with a fixed knowledge core, ~130 plugins, and 37 transactional packs. Runs custom code in QuickJS-on-WASM sandboxes and out-of-process gRPC plugins, enforcing capability-bounded automations and signed human-approval gates.
+  A self-hosted workspace (Spring Boot, PostgreSQL, Keycloak, React/Electron/Android) with a fixed knowledge core, plugins and transactional packs. Runs custom code in QuickJS-on-WASM sandboxes and out-of-process gRPC plugins, enforcing capability-bounded automations and signed human-approval gates.
