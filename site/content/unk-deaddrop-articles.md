@@ -1,27 +1,5 @@
----
-title: UNK_DeadDrop technical series
-description: Twenty-four articles tracing developer-targeted recruitment malware from delivery artifacts through collection, infrastructure, personas, attribution and the separate PolinRider operation.
-template: splash
-hero:
-  title: From three phishing emails <em>to two operations.</em>
-  tagline: Twenty-four articles following developer-targeted recruitment malware through its lures, collection tooling, infrastructure and personas, with detections built from the retained artifacts.
-  actions:
-    - text: Start with Part 1
-      link: __SERIES_PATH__/articles/01-clickfix-clipboard-manipulation/
-      icon: right-arrow
-    - text: Read the nine papers
-      link: __BASE_PATH__/#papers
-      variant: minimal
-    - text: Open Source Detection Rules
-      link: https://github.com/KrasForge/unk-scanner
-      variant: minimal
----
-
-The series starts with three recruitment messages received in June and July 2026. It follows the evidence through clipboard substitution, a malicious editor extension, credential and wallet collection, mutable infrastructure, targeting databases, administration software and experimental detections, then on to the persona farm behind the operators' credibility, the control layer after October, and PolinRider, a separate operation that the investigation ran into along the way.
-
-Parts 1 to 14 began with evidence ending on 24 July 2026 and have been brought up to the case record of 17 November 2026; Parts 15 to 24 rest on that record. Public reporting was checked through 18 November 2026. Each article distinguishes static capability from observed execution and identifies where the retained artifacts stop.
-
-## Read the investigation
+<!-- Hand-written article titles for the UNK_DeadDrop list on the blog home (/blog/).
+     scripts/sync-content.mjs reads this file; the grouping comes from the sidebar in astro.config.mjs. -->
 
 ### UNK_DeadDrop: delivery, collection and infrastructure
 
@@ -55,11 +33,3 @@ Parts 1 to 14 began with evidence ending on 24 July 2026 and have been brought u
 22. [What 2,300 Affected Accounts Actually Means](__SERIES_PATH__/articles/22-polinrider-counting-repositories/)
 23. [Detecting PolinRider Beyond a Filename](__SERIES_PATH__/articles/23-polinrider-detection/)
 24. [Following PolinRider's Money: Gas, Bridges, Laundering and Cash-Out](__SERIES_PATH__/articles/24-polinrider-money/)
-
-## Scope
-
-The published material excludes raw contact databases, credentials, and a complete forensic sample set. Supporting PDFs are edited evidence reports derived from the restricted case material. The series does not claim successful compromise, financial loss, or real-world attribution where the artifacts do not establish those outcomes.
-
-## About the author
-
-Ilja Krasnjanski is an independent security researcher based in Berlin. He studies developer recruitment lures, malware and detection methods. [More about the author](__BASE_PATH__/about/).

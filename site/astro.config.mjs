@@ -26,7 +26,8 @@ export default defineConfig({
   site,
   base,
   // The author page moved from the series to the site root.
-  redirects: { '/UNK_DeadDrop/about': '/about/' },
+  // The blog home is the series' landing page; /UNK_DeadDrop/ was the old overview.
+  redirects: { '/UNK_DeadDrop': '/blog/', '/UNK_DeadDrop/about': '/about/' },
   integrations: [
     starlight({
       title: 'Ilja Krasnjanski',
@@ -91,7 +92,7 @@ export default defineConfig({
         {
           label: 'UNK_DeadDrop',
           items: [
-            { label: 'Series overview', link: '/UNK_DeadDrop/' },
+            { label: 'All articles', link: '/blog/' },
             {
               label: 'Delivery and collection',
               items: [

@@ -25,7 +25,7 @@ hero:
 </div>
 
 <div class="q-cards">
-  <a class="q-card" href="/UNK_DeadDrop/">
+  <a class="q-card" href="/blog/">
     <span class="q-card-title">UNK_DeadDrop &amp; PolinRider Investigation</span>
     <span class="q-card-meta">Blog series · 24 parts · 2026</span>
     <span class="q-card-desc">Developer-targeted recruitment malware followed from three phishing emails through delivery, collection, infrastructure, personas and attribution, and on to PolinRider, a separate operation.</span>

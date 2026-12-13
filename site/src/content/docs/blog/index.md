@@ -6,15 +6,15 @@ hero:
   title: Security research on attacks <em>aimed at developers.</em>
   tagline: Long-form investigations that start from the artifacts, with the evidence, papers and detections behind each finding published alongside.
   actions:
-    - text: Start with UNK_DeadDrop
-      link: /UNK_DeadDrop/
+    - text: Start with Part 1
+      link: /UNK_DeadDrop/articles/01-clickfix-clipboard-manipulation/
     - text: About me
       link: /about/
 ---
 
 ## UNK_DeadDrop
 
-Developer-targeted recruitment malware followed from three phishing emails through delivery, collection, infrastructure, personas and attribution, and on to PolinRider, a separate operation. 24 parts, 2026. [Series overview](/UNK_DeadDrop/) · [Research materials](/UNK_DeadDrop/research-materials/)
+Developer-targeted recruitment malware followed from three phishing emails through delivery, collection, infrastructure, personas and attribution, and on to PolinRider, a separate operation. 24 parts, 2026. [Research materials, evidence and scope](/UNK_DeadDrop/research-materials/)
 
 ### Delivery and collection
 

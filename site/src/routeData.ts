@@ -12,11 +12,10 @@ export const onRequest = defineRouteMiddleware((context) => {
   const folder = route.id.includes('/') ? route.id.split('/')[0] : route.id;
   const prefix = `${base}/${folder}/`.toLowerCase();
 
-  const blog = route.sidebar.find(
-    (entry) =>
-      entry.type === 'group' &&
-      entry.entries.some((child) => child.type === 'link' && child.href.toLowerCase() === prefix)
-  );
+  // A blog's sidebar group is labelled with its folder name.
+  const blog = route.id.includes('/')
+    ? route.sidebar.find((entry) => entry.type === 'group' && entry.label.toLowerCase() === folder.toLowerCase())
+    : undefined;
 
   if (!blog || blog.type !== 'group') {
     route.hasSidebar = false;

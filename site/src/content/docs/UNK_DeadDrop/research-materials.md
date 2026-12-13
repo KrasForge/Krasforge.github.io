@@ -55,6 +55,12 @@ The [historical indicator reference](/UNK_DeadDrop/indicators/) collects defange
 
 The [companion repository](https://github.com/KrasForge/unk-scanner) contains the parse-only AST scanner and 33 named YARA rules across 28 files. A read-only replay matched every rule against retained case artifacts; a separate scan of 1,914 local software files produced no hits. The paper distinguishes the published rule snapshot from a later local YARA noise review. The installable scanner is now available on [npm](https://www.npmjs.com/package/unk-scanner) and [PyPI](https://pypi.org/project/unk-scanner/); its expanded registry evaluation and bypass study are described in [Part 13](/UNK_DeadDrop/articles/13-scanner-registry-benchmark/) and [Part 14](/UNK_DeadDrop/articles/14-scanner-recovery-and-bypasses/). The rules remain experimental and the small baselines do not establish fleet-wide false-positive rates. Sigma rules are omitted because authentic endpoint event logs were unavailable for replay.
 
+## Scope
+
+Parts 1 to 14 began with evidence ending on 24 July 2026 and have been brought up to the case record of 17 November 2026; Parts 15 to 24 rest on that record. Public reporting was checked through 18 November 2026. Each article distinguishes static capability from observed execution and identifies where the retained artifacts stop.
+
+The published material excludes raw contact databases, credentials, and a complete forensic sample set. Supporting PDFs are edited evidence reports derived from the restricted case material. The series does not claim successful compromise, financial loss, or real-world attribution where the artifacts do not establish those outcomes.
+
 ## Citation boundary
 
 The scanner experiments are dated 29 October 2026. The case evidence runs through 24 July 2026. The public-literature refresh runs through 25 October 2026. Later reporting is used to assess context and novelty, while case-specific technical claims remain tied to retained evidence.

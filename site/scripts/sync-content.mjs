@@ -38,15 +38,11 @@ const sourceFiles = (await readdir(seriesRoot))
 const fillPaths = (text) => text.replaceAll('__SERIES_PATH__', seriesPrefix).replaceAll('__BASE_PATH__', basePrefix);
 
 await mkdir(docsRoot, { recursive: true });
-// The blog home (/blog/) carries a `<!-- series-list: Folder -->` marker per
-// series, filled from that series' hand-written list ("Read the investigation").
-const seriesOverview = await readFile(resolve(contentRoot, 'index.md'), 'utf8');
-const seriesList = (() => {
-  const start = seriesOverview.indexOf('## Read the investigation');
-  const end = seriesOverview.indexOf('\n## ', start + 1);
-  if (start < 0) throw new Error('content/index.md has no "## Read the investigation" section');
-  return seriesOverview.slice(seriesOverview.indexOf('\n', start) + 1, end < 0 ? undefined : end).trim();
-})();
+// The blog home (/blog/) carries a `<!-- series-list: Folder -->` marker per from that series' hand-written list ("Read the investigation").
+// series, filled from that series' hand-written list of article titles.
+// The blog home is also the series' landing page: /UNK_DeadDrop/ redirects to it
+// (astro.config.mjs).
+const seriesList = await readFile(resolve(contentRoot, 'unk-deaddrop-articles.md'), 'utf8');
 // The blog home groups the articles as the sidebar does (astro.config.mjs),
 // with the titles of the hand-written list and each article's description as
 // its subtitle.
@@ -80,15 +76,14 @@ await writeFile(resolve(siteDocsRoot, 'blog', 'index.md'), fillPaths(blogHome));
 await writeFile(resolve(siteDocsRoot, 'papers.md'), fillPaths(await readFile(resolve(contentRoot, 'papers.md'), 'utf8')));
 // The author's personal page.
 await writeFile(resolve(siteDocsRoot, 'about.md'), fillPaths(await readFile(resolve(contentRoot, 'about.md'), 'utf8')));
-// Series pages under /UNK_DeadDrop/.
+// Series pages under /UNK_DeadDrop/ (the folder itself redirects to /blog/).
 // Starlight lowercases folder names in URLs; an explicit slug keeps the
 // original /UNK_DeadDrop/ capitalisation that published links use.
-const seriesSlug = (path) => `slug: ${path ? `${seriesFolder}/${path}` : seriesFolder}\n`;
-for (const page of ['index.md', 'research-materials.md']) {
-  let template = fillPaths(await readFile(resolve(contentRoot, page), 'utf8'));
-  template = template.replace(/^---\n/, `---\n${seriesSlug(page === 'index.md' ? '' : page.replace(/\.md$/, ''))}`);
-  if (page === 'index.md') template = template.replace(/^---\n/, `---\n${previewHead('home.png', 'UNK_DeadDrop technical series')}`);
-  await writeFile(resolve(docsRoot, page), template);
+const seriesSlug = (path) => `slug: ${seriesFolder}/${path}\n`;
+await rm(resolve(docsRoot, 'index.md'), { force: true });
+for (const page of ['research-materials.md']) {
+  const template = fillPaths(await readFile(resolve(contentRoot, page), 'utf8'));
+  await writeFile(resolve(docsRoot, page), template.replace(/^---\n/, `---\n${seriesSlug(page.replace(/\.md$/, ''))}`));
 }
 
 await rm(generatedRoot, { recursive: true, force: true });
@@ -110,7 +105,7 @@ const rewriteLinks = (body) => body
   .replaceAll('](../public-repository/', '](../../companion/')
   .replaceAll('```yara', '```text')
   .replace(/\]\((\d{2}-[a-z0-9-]+)\.md\)/g, '](../$1/)')
-  .replaceAll('](README.md)', `](${seriesPrefix}/)`);
+  .replaceAll('](README.md)', `](${basePrefix}/blog/)`);
 
 for (const [index, fileName] of sourceFiles.entries()) {
   const source = await readFile(resolve(seriesRoot, fileName), 'utf8');
