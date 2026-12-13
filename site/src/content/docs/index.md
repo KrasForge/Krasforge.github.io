@@ -45,7 +45,13 @@ hero:
 
 ## Projects
 
-### Kernels and isolation
+### Agentic
+
+- [Noesis](https://github.com/KrasForge/Noesis)
+
+  Evidence & agents · Python · DuckDB
+
+  A headless, local-first evidence engine for AI agents over embedded DuckDB. Serves versioned, replayable knowledge across domain packs via CLI, MCP, and REST, citing exact source offsets, refusing insufficient evidence, and exporting offline-verifiable evidence bundles.
 
 - [Praxis](https://github.com/KrasForge/Praxis)
 
@@ -53,19 +59,13 @@ hero:
 
   A sandboxed execution kernel that separates exit codes from verified results. Runs native programs, shell commands, and AI agents inside confined workers behind an authority-filtered MCP bridge, blocking commits until output passes verification.
 
-- [Laplace](https://github.com/KrasForge/Laplace)
-
-  Systems & reverse engineering · C · x86-64
-
-  A time-traveling debugger built as an x86-64 microkernel: journals nondeterministic inputs between persistent keyframes so the whole machine rewinds byte-exact. Runs unmodified Linux binaries with anti-debug transparency, driven backward from stock gdb or an AI agent over MCP.
-
 - [Modulo](https://github.com/KrasForge/Modulo)
 
   Systems & sandboxing · Java · TypeScript · WASM
 
   A self-hosted workspace (Spring Boot, PostgreSQL, Keycloak, React/Electron/Android) with a fixed knowledge core, plugins and transactional packs. Runs custom code in QuickJS-on-WASM sandboxes and out-of-process gRPC plugins, enforcing capability-bounded automations and signed human-approval gates.
 
-### Real-time audio
+### Systems
 
 - [Tessera](https://github.com/KrasForge/Tessera)
 
@@ -79,15 +79,11 @@ hero:
 
   Computed, not recorded: a polyphonic 2D physical-modeling synthesizer in structural VHDL solving a CFL-clamped nonlinear wave equation in fixed point, playable over MIDI/CV. Verified bit-exact across GHDL testbenches with Verilator audio renders, plus routed Artix-7 and panel boards in KiCad.
 
-### Agents and evidence
+- [Laplace](https://github.com/KrasForge/Laplace)
 
-- [Noesis](https://github.com/KrasForge/Noesis)
+  Systems & reverse engineering · C · x86-64
 
-  Evidence & agents · Python · DuckDB
-
-  A headless, local-first evidence engine for AI agents over embedded DuckDB. Serves versioned, replayable knowledge across domain packs via CLI, MCP, and REST, citing exact source offsets, refusing insufficient evidence, and exporting offline-verifiable evidence bundles.
-
-### Graphics and games
+  A time-traveling debugger built as an x86-64 microkernel: journals nondeterministic inputs between persistent keyframes so the whole machine rewinds byte-exact. Runs unmodified Linux binaries with anti-debug transparency, driven backward from stock gdb or an AI agent over MCP.
 
 - [Charta](https://github.com/KrasForge/Charta)
 
