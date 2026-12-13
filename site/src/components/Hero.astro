@@ -4,6 +4,7 @@
 // article) and the about page. Their content is in content/home.md,
 // content/blog.md, content/index.md and content/about.md.
 import { getCollection } from 'astro:content';
+import ProfileLinks from './ProfileLinks.astro';
 import { isArticleId, isoDate, readingMinutes } from '../lib/meta';
 
 const { entry, id } = Astro.locals.starlightRoute;
@@ -35,6 +36,7 @@ const latest = isPersonalPage || isBlogHome ? undefined : [...rows].sort((a, b) 
 <section class="q-hero">
   <p class="q-kicker">{data.eyebrow ?? (isBlogHome ? 'Ilja Krasnjanski · Blog' : isPersonalPage ? 'Independent security research' : data.title)}</p>
   <h1 id="_top" data-page-title set:html={title} />
+  {isHomePage && <ProfileLinks size="22px" class="q-hero-profiles" />}
   {tagline && <p class="q-hero-dek" set:html={tagline} />}
   {data.availability && <p class="q-availability">{data.availability}</p>}
   {
@@ -94,6 +96,9 @@ const latest = isPersonalPage || isBlogHome ? undefined : [...rows].sort((a, b) 
   .q-hero h1 :global(em) {
     font-style: italic;
     color: var(--accent-text);
+  }
+  .q-hero :global(.q-hero-profiles) {
+    margin: 16px 0 0 -10px;
   }
   .q-hero-dek {
     margin: 28px 0 0;

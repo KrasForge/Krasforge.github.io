@@ -1,12 +1,13 @@
 ---
-// Header: name wordmark, section navigation, search, theme and GitHub.
+// Header: name wordmark, section navigation, search, theme and profile icons.
 // On small screens Starlight's menu button (in PageFrame) opens the sidebar;
 // pages without a sidebar (the home page) get a small menu of the same links.
 import Search from 'virtual:starlight/components/Search';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import { Icon } from '@astrojs/starlight/components';
+import ProfileLinks from './ProfileLinks.astro';
+import { profiles } from '../lib/profiles';
 
-const githubUrl = 'https://github.com/KrasForge';
 /** `match(id)` marks the current section: the blog home and every series page are the blog. */
 const headerNav = [
   { label: 'Blog', href: '/blog/', match: (id: string) => !['', 'about', 'papers', '404'].includes(id) },
@@ -39,9 +40,7 @@ const nav = headerNav.map((item) => ({
   <div class="q-tools print:hidden">
     <Search />
     <div class="q-theme"><ThemeSelect /></div>
-    <a class="q-icon-button q-github" href={githubUrl} aria-label="GitHub profile">
-      <Icon name="github" size="18px" />
-    </a>
+    <ProfileLinks class="q-header-profiles" />
     {!hasSidebar && (
     <details class="q-menu">
         <summary class="q-icon-button" aria-label="Menu">
@@ -53,7 +52,7 @@ const nav = headerNav.map((item) => ({
             {nav.map((item) => (
               <a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a>
             ))}
-            <a href={githubUrl}>GitHub</a>
+            {profiles.map((p) => <a href={p.href}>{p.label}</a>)}
           </nav>
           <div class="q-menu-theme"><ThemeSelect /></div>
         </div>
@@ -109,6 +108,7 @@ const nav = headerNav.map((item) => ({
     color: var(--fg-3);
     text-decoration: none;
     padding: 6px 0;
+    white-space: nowrap;
     border-bottom: 1px solid transparent;
     transition: color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
   }
@@ -141,7 +141,7 @@ const nav = headerNav.map((item) => ({
   }
 
   .q-theme,
-  .q-github { display: none; }
+  .q-tools :global(.q-header-profiles) { display: none; }
 
   @media (max-width: 49.99rem) {
     .q-header { gap: 16px; }
@@ -176,9 +176,8 @@ const nav = headerNav.map((item) => ({
 
   @media (min-width: 50rem) {
     .q-nav { display: flex; }
-    .q-theme,
-    .q-github { display: inline-grid; }
     .q-theme { display: block; }
+    .q-tools :global(.q-header-profiles) { display: flex; }
     .q-menu { display: none; }
   }
 </style>

@@ -1,0 +1,56 @@
+---
+// Icon links to email, GitHub, LinkedIn and ORCID (src/lib/profiles.ts).
+// Used under the name in the homepage hero and in the header's top-right corner.
+import { Icon } from '@astrojs/starlight/components';
+import { profiles } from '../lib/profiles';
+
+interface Props {
+  size?: string;
+  class?: string;
+}
+const { size = '18px', class: className } = Astro.props;
+---
+
+<ul class:list={['q-profiles', className]} aria-label="Contact and profiles">
+  {profiles.map((p) => (
+    <li>
+      <a href={p.href} aria-label={p.label} title={p.label} rel={p.id === 'email' ? undefined : 'me'}>
+        {p.id === 'orcid' ? (
+          <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z" />
+          </svg>
+        ) : (
+          <Icon name={p.id} size={size} />
+        )}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .q-profiles {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .q-profiles li { margin: 0; }
+  .q-profiles a {
+    display: inline-grid;
+    place-items: center;
+    width: var(--control-h);
+    height: var(--control-h);
+    border-radius: var(--radius-2);
+    color: var(--fg-3);
+    transition: color var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out);
+  }
+  .q-profiles a:hover {
+    color: var(--fg-1);
+    background-color: var(--surface-2);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .q-profiles a { transition: none; }
+  }
+</style>
