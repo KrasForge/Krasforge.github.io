@@ -136,7 +136,7 @@ Workspace-file signatures remain absent because neither the original `.vscode/ta
 
 Event rules were removed because there are no authentic Windows process, Linux audit or comparable endpoint logs in the retained set. For the same reason the companion has no Sigma rules, and I have submitted none to the public Sigma repository; that waits until real target logs exist.
 
-The companion's [artifact-validation report](https://github.com/KrasForge/unk-scanner/blob/main/docs/actual-artifact-validation.md) lists per-rule match counts and corpus limits. Its [detection notes](https://github.com/KrasForge/unk-scanner/blob/main/docs/detection-notes.md) explain each condition and its limits.
+The companion's [artifact-validation report](https://github.com/KrasForge/unk-scanner/blob/145ee42c82657f3a886a8de44adcbba4f8cbd67c/docs/actual-artifact-validation.md) lists per-rule match counts and corpus limits. Its [detection notes](https://github.com/KrasForge/unk-scanner/blob/main/docs/detection-notes.md) explain each condition and its limits.
 
 ## Noise: no matches in 1,914 local software files
 
